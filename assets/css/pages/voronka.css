@@ -1,0 +1,272 @@
+/* =========================================================
+   Интенсив «Воронка с нуля» — лендинг в брендбуке сайта
+   Фон #ebebeb, белые карточки, Manrope (тонкий + жирный), синий #0061FE.
+   Второй акцент — тёплый оранжевый (деньги и результат).
+   Логика блоков: Сайт-на-GitHub/АНАЛИЗ_ЛЕНДИНГОВ_КУРСОВ.md
+   ========================================================= */
+.vr-page { --acc: #ff6a2b; --acc-soft: #ffe8dc; }
+.vr-sec { padding-top: var(--section); }
+.vr-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 40px; }
+.vr-head--center { align-items: center; text-align: center; }
+.vr-h1 { margin-top: 22px; font-size: clamp(56px, 7.4vw, 108px); font-weight: 300; line-height: .98; letter-spacing: -0.05em; }
+.vr-h1 b { display: block; font-weight: 700; color: var(--blue); }
+.vr-h2 { font-size: clamp(32px, 3.9vw, 56px); font-weight: 300; line-height: 1.05; letter-spacing: -0.04em; max-width: 900px; }
+.vr-h2 b { font-weight: 700; }
+.vr-sub { max-width: 640px; font-size: 17px; line-height: 1.55; color: var(--grey); }
+.vr-label { margin: 8px 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.vr-btn-lg { padding: 17px 28px; font-size: 16px; }
+.vr-center { margin-top: 32px; display: flex; justify-content: center; }
+
+/* ---------- 01 Первый экран ---------- */
+.vr-hero { padding: 40px 0 56px; }
+.vr-hero__row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.vr-hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+.vr-anchors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 32px; }
+.vr-anchors a { padding: 8px 14px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; color: var(--grey); transition: background-color .2s ease, color .2s ease; }
+.vr-anchors a:hover { background: var(--blue-soft); color: var(--ink); }
+.vr-hero__lead { margin-top: 24px; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--grey); }
+.vr-hero__lead b { color: var(--ink); font-weight: 700; }
+.vr-hero__btns { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.vr-hero__meta { margin-top: 18px; font-size: 15px; color: var(--grey); }
+.vr-hero__meta b { color: var(--acc); font-weight: 800; }
+.vr-hero__media { position: relative; justify-self: center; width: min(100%, 440px); }
+.vr-hero__photo { aspect-ratio: 4 / 5; border-radius: 32px; overflow: hidden; background: #fff; }
+.vr-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.vr-bubble { position: absolute; z-index: 2; padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.3; box-shadow: 0 18px 40px rgba(10, 26, 77, .16); }
+.vr-bubble small { display: block; font-size: 11px; opacity: .75; }
+.vr-bubble--in { top: 12%; left: -44px; background: var(--blue); color: #fff; font-weight: 700; letter-spacing: .03em; border-bottom-left-radius: 6px; }
+.vr-bubble--out { top: 44%; right: -32px; display: flex; align-items: center; gap: 10px; background: #fff; border-bottom-right-radius: 6px; }
+.vr-bubble--out i { width: 30px; height: 36px; border-radius: 7px; background: var(--blue-soft); }
+.vr-bubble--out b { display: block; font-size: 14px; }
+.vr-bubble--pay { bottom: 7%; left: 50%; transform: translateX(-50%); background: var(--acc); color: #fff; font-weight: 700; white-space: nowrap; }
+
+/* ---------- 02 Бегущая строка ---------- */
+.vr-marquee { padding: 18px 0; overflow: hidden; background: var(--blue); color: #fff; }
+.vr-marquee__track { display: flex; align-items: center; gap: 28px; width: max-content; animation: vr-run 40s linear infinite; font-size: 22px; font-weight: 300; letter-spacing: -0.01em; white-space: nowrap; }
+.vr-marquee__track i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+@keyframes vr-run { to { transform: translateX(-50%); } }
+
+/* ---------- 03 До / После ---------- */
+.vr-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vr-ba__col { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 28px; background: #fff; }
+.vr-ba__col--after { background: var(--blue); color: #fff; }
+.vr-ba__tag { align-self: flex-start; padding: 7px 16px; border-radius: 999px; background: var(--card-2); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); }
+.vr-ba__col--after .vr-ba__tag { background: #fff; color: var(--blue); }
+.vr-chat { display: flex; flex-direction: column; gap: 8px; min-height: 320px; padding: 20px; border-radius: 20px; background: var(--card-2); }
+.vr-ba__col--after .vr-chat { background: rgba(255, 255, 255, .14); }
+.vr-chat__msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.4; }
+.vr-chat__msg--in { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 5px; }
+.vr-ba__col--after .vr-chat__msg--in { background: #fff; color: var(--blue); font-weight: 700; }
+.vr-chat__msg--out { align-self: flex-start; background: #fff; color: var(--ink); border-bottom-left-radius: 5px; }
+.vr-chat__msg--late { opacity: .55; }
+.vr-chat__wait { align-self: center; margin: 4px 0; font-size: 12px; font-weight: 600; color: var(--acc); }
+.vr-chat__lost { margin-top: auto; padding: 10px 14px; border-radius: 12px; background: var(--acc-soft); color: #b8431a; font-size: 13px; font-weight: 600; text-align: center; }
+.vr-chat__file { align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 14px; background: #fff; color: var(--ink); }
+.vr-chat__file i { width: 30px; height: 36px; border-radius: 7px; background: var(--blue-soft); }
+.vr-chat__file b { display: block; font-size: 13px; }
+.vr-chat__file small { font-size: 11px; color: var(--grey); }
+.vr-chat__pay { align-self: flex-start; padding: 10px 18px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 13px; font-weight: 700; }
+.vr-chat__time { margin-top: auto; text-align: center; font-size: 12px; color: rgba(255, 255, 255, .75); }
+.vr-ba__list { display: flex; flex-direction: column; gap: 10px; }
+.vr-ba__list li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.45; }
+.vr-ba__list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--grey); }
+.vr-ba__col--after .vr-ba__list li::before { background: #fff; }
+
+/* ---------- 04 Для кого ---------- */
+.vr-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vr-who__card { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 28px; background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+.vr-who__card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.vr-who__tag { align-self: flex-start; padding: 7px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; }
+.vr-who__pain { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.45; color: var(--grey); }
+.vr-who__pain::before { content: "✕"; position: absolute; left: 0; top: 0; font-size: 12px; font-weight: 700; color: var(--acc); }
+.vr-who__gain { margin-top: auto; padding: 14px 16px; border-radius: 16px; background: var(--card-2); font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+
+/* ---------- 05 История автора ---------- */
+.vr-creds { display: flex; flex-wrap: wrap; gap: 8px; }
+.vr-creds li { padding: 8px 14px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; }
+.vr-author { display: flex; flex-direction: column; gap: 16px; }
+.vr-author__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-radius: 28px; overflow: hidden; background: #fff; }
+.vr-author__row--blue { background: var(--blue); color: #fff; }
+.vr-author__text { padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+.vr-author__cap { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+.vr-author ul { display: flex; flex-direction: column; gap: 12px; }
+.vr-author li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+.vr-author li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.vr-author__pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+.vr-author__pics img { width: 100%; height: 100%; min-height: 260px; max-height: 340px; object-fit: cover; border-radius: 18px; }
+
+/* ---------- 06 Формат ---------- */
+.vr-format { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.vr-fcard { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 22px; border-radius: 26px; background: #fff; }
+.vr-fcard__img { aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; margin-bottom: 8px; }
+.vr-fcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.vr-fcard:hover .vr-fcard__img img { transform: scale(1.05); }
+.vr-fcard h3, .vr-fcard p { padding: 0 8px; }
+.vr-fcard h3 { font-size: 20px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.2; }
+.vr-fcard h3 b { font-weight: 700; }
+.vr-fcard p { font-size: 14px; line-height: 1.45; color: var(--grey); }
+
+/* ---------- 07 Программа: вкладки ---------- */
+.vr-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.vr-tab { padding: 11px 18px; border: 0; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.vr-tab:hover { background: var(--blue-soft); }
+.vr-tab.is-active { background: var(--blue); color: #fff; }
+.vr-tab[data-tab="l9"], .vr-tab[data-tab="l10"] { box-shadow: inset 0 0 0 2px var(--acc); }
+.vr-tab[data-tab="l9"].is-active, .vr-tab[data-tab="l10"].is-active { background: var(--acc); box-shadow: none; }
+.vr-lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding: 32px; border-radius: 32px; background: #fff; }
+.vr-lesson[hidden] { display: none; }
+.vr-lesson__body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.vr-lesson__tag { font-size: 13px; font-weight: 700; color: var(--blue); }
+.vr-lesson h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.vr-lesson ul { width: 100%; display: flex; flex-direction: column; }
+.vr-lesson li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.vr-lesson li span { font-weight: 700; color: var(--blue); }
+.vr-lesson__res { width: 100%; padding: 16px 18px; border-radius: 18px; background: var(--acc-soft); }
+.vr-lesson__res span { display: inline-block; margin-bottom: 6px; padding: 4px 10px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.vr-lesson__res p { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.vr-lesson__slide { position: relative; border-radius: 22px; overflow: hidden; background: #ebebeb; box-shadow: 0 0 0 1px var(--line); }
+.vr-lesson__slide img { width: 100%; height: auto; display: block; }
+.vr-lesson__slide span { position: absolute; left: 14px; bottom: 14px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--grey); }
+
+/* ---------- 08 А ещё ---------- */
+.vr-extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vr-extra__card { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 28px; background: #fff; }
+.vr-extra__n { font-size: 40px; font-weight: 200; letter-spacing: -0.04em; line-height: 1; color: var(--blue); }
+.vr-extra__card h3 { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.vr-extra__card p { font-size: 15px; line-height: 1.5; color: var(--grey); }
+.vr-extra__card ul { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.vr-extra__card li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.45; }
+.vr-extra__card li::before { content: ""; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.7' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.vr-extra__card--acc { background: var(--acc); color: #fff; }
+.vr-extra__card--acc .vr-extra__n { color: #fff; }
+.vr-extra__card--acc p { color: rgba(255, 255, 255, .85); }
+.vr-extra__card--acc li::before { background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.7' stroke='%23ff6a2b' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- 09 Кейсы: круглое фото, деньги первыми ---------- */
+.vr-cases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 72px 14px; margin: 64px 0 56px; }
+.vr-cases--money { grid-template-columns: repeat(4, 1fr); }
+.vr-case { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 66px 20px 22px; border-radius: 28px; background: #fff; text-align: center; color: var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
+.vr-case:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.vr-case__ava { position: absolute; top: -52px; left: 50%; width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; overflow: hidden; border: 5px solid #ebebeb; background: #fff; }
+.vr-case__ava img { width: 100%; height: 100%; object-fit: cover; }
+.vr-case__num { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--blue); }
+.vr-cases--money .vr-case__num { font-size: 34px; color: var(--acc); }
+.vr-case__unit { font-size: 13px; font-weight: 600; color: var(--ink); }
+.vr-case__who { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); width: 100%; font-size: 14px; font-weight: 700; }
+.vr-case__txt { font-size: 13px; line-height: 1.45; color: var(--grey); }
+.vr-case__more { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--blue); }
+.vr-case__more svg { width: 11px; height: 11px; }
+
+/* ---------- 10 Расчёт ---------- */
+.vr-calc { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; padding: 44px; border-radius: 32px; background: #fff; }
+.vr-calc__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.vr-calc__text p { font-size: 16px; line-height: 1.5; color: var(--grey); }
+.vr-calc__flow { display: flex; align-items: stretch; gap: 10px; }
+.vr-calc__flow > div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 22px 18px; border-radius: 22px; background: var(--card-2); }
+.vr-calc__flow b { font-size: 40px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+.vr-calc__flow span { font-size: 13px; line-height: 1.35; color: var(--grey); }
+.vr-calc__flow i { align-self: center; font-style: normal; font-size: 20px; color: var(--blue); }
+.vr-calc__flow > div.is-acc { background: var(--acc); color: #fff; }
+.vr-calc__flow > div.is-acc b { font-weight: 800; font-size: 32px; }
+.vr-calc__flow > div.is-acc span { color: rgba(255, 255, 255, .88); }
+
+/* ---------- 11 Тариф ---------- */
+.vr-ticket { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 16px; }
+.vr-ticket__l { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 40px; border-radius: 32px; background: #fff; }
+.vr-ticket__list { width: 100%; display: flex; flex-direction: column; margin-top: 6px; }
+.vr-ticket__list li { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 16px 34px; border-top: 1px solid var(--line); position: relative; }
+.vr-ticket__list li::before { content: ""; position: absolute; left: 0; top: 18px; width: 22px; height: 22px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.7' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.vr-ticket__list b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.vr-ticket__list span { font-size: 15px; line-height: 1.5; color: var(--grey); }
+.vr-ticket__r { display: flex; flex-direction: column; gap: 16px; padding: 36px; border-radius: 32px; background: var(--blue); color: #fff; }
+.vr-ticket__price { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.vr-ticket__r ul { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .25); border-bottom: 1px solid rgba(255, 255, 255, .25); }
+.vr-ticket__r li { position: relative; padding-left: 20px; font-size: 15px; }
+.vr-ticket__r li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+.vr-ticket__r .btn { margin-top: auto; background: var(--acc); border-color: var(--acc); color: #fff; }
+.vr-ticket__r .btn:hover { background: #fff; color: var(--acc); }
+.vr-ticket__r small { text-align: center; font-size: 13px; color: rgba(255, 255, 255, .8); }
+.vr-quote { margin-top: 56px; text-align: center; font-size: clamp(28px, 3.6vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -0.04em; }
+.vr-quote b { display: block; font-weight: 700; color: var(--blue); }
+
+/* ---------- 12 Вопросы ---------- */
+.vr-faq { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+.vr-faq .vr-head { margin-bottom: 0; }
+.vr-faq .faq details { border-radius: 20px; padding: 20px 24px; }
+.vr-faq .faq summary { font-size: 18px; font-weight: 600; }
+.vr-faq__btn { margin-top: 16px; }
+
+/* ---------- Сноски ---------- */
+.vr-notes { padding: 48px 0 0; }
+.vr-notes p { max-width: 900px; font-size: 12px; line-height: 1.5; color: var(--grey); }
+.vr-notes p + p { margin-top: 4px; }
+.vr-notes a { color: var(--grey); border-bottom: 1px solid var(--line); }
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .vr-cases { grid-template-columns: repeat(3, 1fr); }
+  .vr-cases--money { grid-template-columns: repeat(2, 1fr); }
+  .vr-format { grid-template-columns: repeat(2, 1fr); }
+  .vr-faq { grid-template-columns: 1fr; }
+  .vr-lesson { grid-template-columns: 1fr; }
+  .vr-bubble--in { left: -12px; } .vr-bubble--out { right: -12px; }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .vr-hero__row, .vr-ba, .vr-author__row, .vr-calc, .vr-ticket { grid-template-columns: 1fr; }
+  .vr-who, .vr-extra { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 760px) {
+  .vr-head { margin-bottom: 24px; gap: 14px; }
+  .vr-h2 { font-size: 30px; }
+  .vr-sub { font-size: 15px; }
+  .vr-hero { padding: 20px 0 40px; }
+  .vr-hero__row { grid-template-columns: 1fr; gap: 32px; }
+  .vr-anchors { margin-bottom: 22px; }
+  .vr-h1 { font-size: 56px; }
+  .vr-hero__lead { font-size: 16px; margin-top: 18px; }
+  .vr-hero__btns, .vr-hero__btns .btn { width: 100%; justify-content: center; }
+  .vr-hero__media { width: 100%; }
+  .vr-bubble { font-size: 12px; padding: 10px 12px; }
+  .vr-bubble--in { left: 10px; } .vr-bubble--out { right: 10px; }
+  .vr-marquee__track { font-size: 18px; }
+  .vr-ba, .vr-who, .vr-extra, .vr-calc, .vr-ticket, .vr-faq { grid-template-columns: 1fr; gap: 10px; }
+  .vr-ba__col { padding: 18px; border-radius: 24px; }
+  .vr-chat { min-height: 0; padding: 14px; }
+  .vr-who__card { padding: 20px; border-radius: 24px; }
+  .vr-author__row { grid-template-columns: 1fr; border-radius: 24px; }
+  .vr-author__text { padding: 22px; gap: 14px; }
+  .vr-author__cap { font-size: 24px; }
+  .vr-author__pics { padding: 0 12px 12px; }
+  .vr-author__pics img { min-height: 190px; max-height: 230px; }
+  .vr-format { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vr-fcard { padding: 8px 8px 16px; border-radius: 20px; }
+  .vr-fcard h3 { font-size: 15px; } .vr-fcard p { font-size: 12px; }
+  .vr-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 calc(var(--pad) * -1) 14px; padding: 0 var(--pad) 4px; scrollbar-width: none; }
+  .vr-tabs::-webkit-scrollbar { display: none; }
+  .vr-tab { flex: none; padding: 10px 14px; font-size: 13px; }
+  .vr-lesson { grid-template-columns: 1fr; gap: 18px; padding: 18px; border-radius: 24px; }
+  .vr-lesson__slide { order: -1; }
+  .vr-lesson h3 { font-size: 22px; }
+  .vr-extra__card { padding: 22px; border-radius: 24px; }
+  .vr-cases, .vr-cases--money { grid-template-columns: 1fr 1fr; gap: 64px 10px; margin: 56px 0 40px; }
+  .vr-case { padding: 58px 12px 18px; border-radius: 22px; }
+  .vr-case__ava { width: 88px; height: 88px; margin-left: -44px; top: -44px; }
+  .vr-case__num, .vr-cases--money .vr-case__num { font-size: 22px; }
+  .vr-case__txt { display: none; }
+  .vr-calc { padding: 22px; border-radius: 24px; gap: 18px; }
+  .vr-calc__flow { flex-direction: column; }
+  .vr-calc__flow i { transform: rotate(90deg); }
+  .vr-ticket__l, .vr-ticket__r { padding: 22px; border-radius: 24px; }
+  .vr-ticket__price { font-size: 52px; }
+  .vr-quote { margin-top: 40px; font-size: 28px; }
+  .vr-faq .faq details { padding: 16px 18px; }
+  .vr-faq .faq summary { font-size: 16px; }
+  .vr-notes { padding-top: 32px; }
+}
+.vr-ticket { align-items: start; }
+.vr-ticket__r .btn { margin-top: 8px; }
+@media (min-width: 961px) { .vr-ticket__r { position: sticky; top: 100px; } }
+.vr-notes { padding-bottom: 32px; }
+@media (max-width: 760px) { .vr-cases:not(.vr-cases--money) .vr-case:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); } }
