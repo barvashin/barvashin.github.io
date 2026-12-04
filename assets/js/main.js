@@ -143,4 +143,12 @@
   }
 
 
+
+  // Защита фото: без правой кнопки «Сохранить картинку» и без перетаскивания на рабочий стол
+  function isMedia(el) { return el && el.closest && el.closest('img, video, picture, .photo, [class*="photo"], [class*="__img"]'); }
+  document.addEventListener('contextmenu', function (e) { if (isMedia(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) {
+    var t = e.target;
+    if (isMedia(t) || (t.closest && t.closest('a') && t.closest('a').querySelector('img, video'))) e.preventDefault();
+  });
 })();
