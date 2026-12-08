@@ -122,6 +122,58 @@ def og_image(p):
             f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n')
 
 
+SITE = 'https://barvashin.github.io/'
+# Коды подтверждения Google Search Console и Яндекс Вебмастера (это публичные метки, не пароли)
+VERIFY = {'google-site-verification': '', 'yandex-verification': ''}
+# Кто такой Рахим — для поисковиков (Google, Яндекс): имя, фото, соцсети
+PERSON = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {'@type': 'Person', '@id': SITE + '#rakhim', 'name': 'Рахим Барвашин', 'alternateName': ['Rakhim Barvashin', 'Барвашин'],
+         'url': SITE, 'image': SITE + 'assets/img/1cf5b11188a0db.jpg',
+         'jobTitle': 'SMM-специалист и маркетолог',
+         'description': 'SMM-специалист и маркетолог: стратегия, Reels, таргет и воронки в директ. Кейсы в США, ОАЭ, Азербайджане и России.',
+         'sameAs': ['https://instagram.com/rakhimbarvashin', 'https://youtube.com/@rakhimbarvashin',
+                    'https://www.tiktok.com/@rakhimbarvashin', 'https://t.me/rakhimbarvashin']},
+        {'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Рахим Барвашин', 'inLanguage': 'ru',
+         'publisher': {'@id': SITE + '#rakhim'}},
+    ]}
+
+
+def url_of(p):
+    return SITE + ('' if p['out'] == 'index.html' else p['out'])
+
+
+def head_extra(p):
+    h = ''
+    if p.get('noindex'):
+        h += '<meta name="robots" content="noindex, follow">\n'
+    if p['out'] == 'index.html':
+        for k, v in VERIFY.items():
+            if v:
+                h += f'<meta name="{k}" content="{v}">\n'
+        h += '<script type="application/ld+json">' + json.dumps(PERSON, ensure_ascii=False) + '</script>\n'
+    return h
+
+
+def sitemap():
+    """sitemap.xml и robots.txt — чтобы Google и Яндекс нашли все страницы."""
+    import datetime
+    rows = []
+    for p in PAGES:
+        src = os.path.join(ROOT, 'src', p['slug'] + '.html')
+        if p.get('noindex') or not os.path.exists(src):
+            continue
+        d = datetime.date.fromtimestamp(os.path.getmtime(src)).isoformat()
+        pr = '1.0' if p['out'] == 'index.html' else ('0.6' if '/' in p['out'] else '0.8')
+        rows.append(f'  <url><loc>{url_of(p)}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>')
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '\n'.join(rows) + '\n</urlset>\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(
+        'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
+
+
 def build(p):
     src = os.path.join(ROOT, 'src', p['slug'] + '.html')
     if not os.path.exists(src):
@@ -131,7 +183,7 @@ def build(p):
     content = re.sub(r'\{\{CTA(?:\|([^}]*))?\}\}', lambda m: CTA.replace('{{CTA_TITLE}}', m.group(1) or CTA_DEFAULT), content)
     content = content.replace('{{MINI_BUY}}', MINI_BUY.replace('&', '&amp;')).replace('{{VORONKA_BUY}}', VORONKA_BUY).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{ROOT}}', root)
     html = (TPL.replace('{{LEGAL}}', legal(p)).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{CONTENT}}', content)
-               .replace('{{OUT}}', p['out'])
+               .replace('{{URL}}', url_of(p)).replace('{{HEADX}}', head_extra(p))
                .replace('{{OGIMG}}', og_image(p))
                .replace('{{TITLE}}', p['title'])
                .replace('{{DESC}}', p['desc'])
@@ -157,5 +209,6 @@ if __name__ == '__main__':
     import subprocess
     subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'strip_meta.py')], check=True)
     only = set(sys.argv[1:])
+    sitemap()
     done = [build(p) for p in PAGES if not only or p['slug'] in only]
     print('собрано:', ', '.join(d for d in done if d) or 'ничего')

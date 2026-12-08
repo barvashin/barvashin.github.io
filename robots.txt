@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barvashin.github.io/sitemap.xml
