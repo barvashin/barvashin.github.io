@@ -306,25 +306,22 @@
   .mc-price { top: auto; bottom: 24px; }
 }
 
-/* Темы курса: вместо фото — заголовок темы крупно */
-.mc-topic__head { height: 230px; border-radius: var(--radius-m); padding: 26px 26px 24px; display: flex; align-items: flex-end; background: var(--blue); color: #fff; position: relative; overflow: hidden; }
-.mc-topic__head::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
-.mc-topic__head--soft { background: var(--blue-soft); color: var(--ink); }
-.mc-topic__head--soft::after { background: rgba(0, 92, 255, .08); }
-.mc-topic__headline { position: relative; margin: 0; font-size: 30px; font-weight: 300; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+/* Темы курса: без карточек — журнальный список: номер, крупный заголовок, текст, тонкие линии */
+.mc-topics { display: block; border-bottom: 1px solid rgba(11, 11, 11, .14); }
+.mc-topic { display: grid; grid-template-columns: 90px minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 40px 0; background: none; border-radius: 0; border-top: 1px solid rgba(11, 11, 11, .14); }
+.mc-topic__num { font-size: 15px; font-weight: 600; color: var(--blue); letter-spacing: .04em; }
+.mc-topic__headline { margin: 0; font-size: 42px; font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 .mc-topic__headline b { font-weight: 700; }
-@media (max-width: 760px) {
-  .mc-topic__head { height: 200px; border-radius: 18px; padding: 20px; }
-  .mc-topic__headline { font-size: clamp(21px, 6.67vw, 26px); }
+.mc-topic .mc-card-text { font-size: 17px; line-height: 1.55; color: var(--grey); }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .mc-topic { grid-template-columns: 60px 1fr; }
+  .mc-topic .mc-card-text { grid-column: 2; }
+  .mc-topic__headline { font-size: 34px; }
 }
-
-/* 761–1000: три карточки тем и три бесплатных материала — по одной в ряд (в трёх колонках по слову в строке) */
-@media (max-width: 1000px) and (min-width: 761px) {
-  .mc-topics { grid-template-columns: 1fr; }
-  .mc-topic { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0; padding: 10px; }
-  .mc-topic__photo { height: 100%; min-height: 200px; }
-  .mc-topic__body { padding: 14px 18px; }
-  .mc-frees { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .mc-topic { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+  .mc-topic__headline { font-size: 28px; }
+  .mc-topic .mc-card-text { font-size: 15px; }
 }
 
 /* Карточка цены в шапке — компактная полоска внизу фото, чтобы не закрывать фото */
@@ -337,5 +334,6 @@
   .mc-price { left: 12px; right: 12px; bottom: 12px; padding: 12px 12px 12px 18px; column-gap: 12px; }
   .mc-price__sum { font-size: 28px; }
   .mc-price__sub { font-size: 12px; }
+  .mc-price__name { display: none; }
   .mc-price .btn { padding: 12px 16px; font-size: 15px; }
 }
