@@ -4,7 +4,7 @@
 .mt-hero { display: flex; align-items: center; gap: 64px; }
 .mt-hero__text { flex: 0 1 576px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .mt-hero__cover { position: relative; flex: 0 0 560px; height: 620px; border-radius: 28px; overflow: hidden; background: #c9cfc4; }
-.mt-hero__cover > img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 45%; }
+.mt-hero__cover > img { width: 100%; height: 100%; object-fit: cover; }
 .mt-float-1 { left: 24px; top: 24px; width: 250px; }
 .mt-float-2 { right: 24px; bottom: 24px; }
 
