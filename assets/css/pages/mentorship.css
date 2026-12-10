@@ -561,3 +561,18 @@ main .btn--outline { padding: 13px 22px; }
   .mt-polaroids.mt-polaroids { align-self: center; }
   .mt-polaroids .polaroid::before { top: -10px; width: 60px; height: 18px; }
 }
+
+/* 761–1000: таблица форматов и «Где ты сейчас?» — как на телефоне (в узких колонках слова рвались посередине) */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .mt-table-wrap.only-desktop { display: none !important; }
+  .mt-cmp-cards.only-mobile { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .mt-fork { margin-top: 22px; display: flex; flex-direction: column; align-items: stretch; }
+  .mt-fork__start { width: auto; height: auto; padding: 14px 0; border-radius: 999px; font-size: 17px; }
+  .mt-fork__stem { display: none; }
+  .mt-fork__rows { padding: 0; gap: 0; }
+  .mt-fork__rows::before { display: none; }
+  .mt-fork__row { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; gap: 0; padding-top: 18px; }
+  .mt-fork__row::before { left: 20px; top: 0; width: 2px; height: 18px; margin: 0; background: var(--ink); }
+  .mt-fork__sit { min-height: 0; padding: 14px 18px; border-radius: 16px; gap: 3px; }
+  .mt-fork__res { min-height: 0; padding: 14px 18px; border-radius: 16px; gap: 3px; }
+}

@@ -27,9 +27,10 @@
 .smm-brand img { width: 28px; height: 28px; flex: none; }
 
 /* шапка шаблона поверх тёмного первого экрана */
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .site-header:not(.is-scrolled) .logo { color: #fff; }
 }
+/* до 960 px шапка — белая «таблетка», логотип в ней тёмный */
 
 /* ---------- 01 Первый экран ---------- */
 .smm-hero { position: relative; margin-top: -77px; min-height: 880px; padding: 148px 0 60px; background: #0b0f18; color: #fff; overflow: hidden; }

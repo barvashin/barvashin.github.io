@@ -91,14 +91,38 @@ def typograph_text(t):
         t = RE_SHORT_AFTER_NBSP.sub(r'\1' + NBSP, t)
     t = RE_NUMWORD.sub(r'\1' + NBSP, t)
     t = RE_HYPH.sub(lambda m: m.group(1).replace('-', '-\u2060', 1), t)
+    t = re.sub(r'[ \t\n]+([→←])[ \t\n]+', ' \\1' + NBSP, t)   # стрелка не висит в конце строки: «задача → что»
+    t = re.sub(r'[ \t\n]+·[ \t\n]+', NBSP + '· ', t)            # точка-разделитель не начинает строку и не висит одна
     return t
 
 
+RE_SHORT_END = re.compile(r'(?<![\wА-Яа-яЁё\-])((?:[A-Za-zА-Яа-яЁё]{1,2})|(?:' + SHORT3 + r'))[ \t\n]+$', re.I)
+INLINE = re.compile(r'<(b|strong|em|i|span|a|mark|u|nobr)\b', re.I)
+
+
+RAW_BLOCK = re.compile(r'(<(script|style|textarea)\b[^>]*>.*?</\2\s*>)', re.S | re.I)
+
+
 def typograph(html):
+    # содержимое <script>/<style> не трогаем и не разбираем: знак «<» в коде (a < b) сбивал разбор,
+    # и всё ниже скрипта оставалось без типографики
+    chunks = RAW_BLOCK.split(html)
+    if len(chunks) > 1:
+        out, i = [], 0
+        while i < len(chunks):
+            out.append(typograph_html(chunks[i]))
+            if i + 1 < len(chunks):
+                out.append(chunks[i + 1])
+            i += 3
+        return ''.join(out)
+    return typograph_html(html)
+
+
+def typograph_html(html):
     parts = re.split(r'(<[^>]+>)', html)
     skip = 0
     out = []
-    for part in parts:
+    for i, part in enumerate(parts):
         if part.startswith('<'):
             tag = re.match(r'</?\s*([a-zA-Z0-9]+)', part)
             name = tag.group(1).lower() if tag else ''
@@ -109,7 +133,11 @@ def typograph(html):
                     skip += 1
             out.append(part)
         else:
-            out.append(part if skip else typograph_text(part))
+            t = part if skip else typograph_text(part)
+            # «сафари в <b>Дубае</b>»: короткое слово перед выделенным словом тоже не висит в конце строки
+            if not skip and i + 1 < len(parts) and INLINE.match(parts[i + 1]):
+                t = RE_SHORT_END.sub(r'\1' + NBSP, t)
+            out.append(t)
     return ''.join(out)
 
 

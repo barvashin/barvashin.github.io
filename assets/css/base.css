@@ -376,5 +376,5 @@ img, video, picture, svg image { -webkit-user-drag: none; user-drag: none; -webk
 h1, h2, h3, h4, h5, p, li, dd, dt, figcaption, blockquote, td, th, label { overflow-wrap: break-word; }
 :where(h1, h2, h3, h4, h5, p, dd, dt, figcaption, blockquote) { max-width: 100%; }
 @media (max-width: 1180px) {
-  h4, h5, dd, dt { -webkit-hyphens: auto; hyphens: auto; }
+  h4, h5 { -webkit-hyphens: auto; hyphens: auto; }
 }

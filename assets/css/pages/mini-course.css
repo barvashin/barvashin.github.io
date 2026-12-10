@@ -299,3 +299,8 @@
   .mc-bubble span { padding: 8px 12px; }
 }
 
+
+/* ≤1100: карточка цены прижата к низу фото — кнопка «Купить курс» не обрезается */
+@media (max-width: 1100px) {
+  .mc-price { top: auto; bottom: 24px; }
+}

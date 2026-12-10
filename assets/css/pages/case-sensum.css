@@ -397,3 +397,9 @@
   .sf-feb__card--blue .sf-feb__num { font-size: clamp(48px, 16.41vw, 64px); }
   .sf-feb__cap { font-size: 14px; }
 }
+
+/* 761–1000: плашки «Сезонный кейс» и «Sensum Floristry» наезжали — разводим по высоте */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sf-visual .pchip { top: 72px; }
+  .sf-cal { top: 122px; }
+}

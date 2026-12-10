@@ -195,7 +195,7 @@
 .njw-float--client b { margin-top: 2px; }
 .njw-float--geo b { margin-top: 4px; white-space: normal; }
 
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .site-header:not(.is-scrolled) .logo { color: #fff; }
 }
 

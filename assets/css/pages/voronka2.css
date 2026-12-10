@@ -130,7 +130,7 @@ html.static .vf-w, html.static .vf-hero__vis .vf-w { animation: none; }
 @media (prefers-reduced-motion: reduce) { .vf-hero__vis .vf-w { animation: none; } }
 
 /* шапка поверх синего экрана */
-@media (min-width: 761px) { body:has(.vf) .site-header:not(.is-scrolled) .logo { color: #fff; } }
+@media (min-width: 961px) { body:has(.vf) .site-header:not(.is-scrolled) .logo { color: #fff; } }
 
 /* =========================================================
    02 Как работает: деньги из комментариев

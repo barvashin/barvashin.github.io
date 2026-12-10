@@ -478,3 +478,8 @@
 @media (min-width: 761px) {
   .st-faq { background-size: max(1440px, 100%) auto; background-position: center top; min-height: max(537px, calc(100vw * 537 / 1440)); }
 }
+
+/* 761–1000: плашки внизу кругов не вылезают за круг */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .st-circle__pill { max-width: 74%; white-space: normal; text-align: left; font-size: 13px; padding: 9px 14px; }
+}

@@ -429,3 +429,13 @@
 @media (min-width: 761px) {
   .ss-faq { background-size: max(1440px, 100%) auto; background-position: center top; min-height: max(537px, calc(100vw * 537 / 1440)); }
 }
+
+/* 761–1000: карточки «Для кого» по одной в ряд (в трёх узких колонках заголовки рвались) */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .ss-who__cards { grid-template-columns: 1fr; gap: 14px; }
+  .ss-who__card { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+  .ss-who__photo { height: auto; min-height: 210px; }
+  .ss-who__photo img { position: absolute; inset: 0; }
+}
+/* «Почему со мной»: на средних ширинах фото не режет лицо */
+.ss-why__photo > img { object-position: center 18%; }

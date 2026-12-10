@@ -657,3 +657,14 @@
   .tr-pain p { flex: 1 1 360px; }
   .tr-pain__chips { flex: 1 1 100%; padding-left: 88px; }
 }
+/* 761–1000: пять шагов воронки — столбиком, как на телефоне (в пяти узких колонках слова рвались) */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .tr-flow { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .tr-flow__arrow { transform: rotate(90deg); width: 22px; height: 16px; }
+  .tr-step { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 12px; row-gap: 10px; padding: 16px 18px 18px; border-radius: 20px; }
+  .tr-step__top { display: contents; }
+  .tr-step__n { grid-column: 1; grid-row: 1; width: 30px; height: 30px; font-size: 12px; }
+  .tr-step h3 { grid-column: 2; grid-row: 1; font-size: 17px; }
+  .tr-step__chip { display: inline-flex; grid-column: 3; grid-row: 1; justify-self: start; }
+  .tr-step p { grid-column: 1 / -1; font-size: 14px; }
+}
