@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Наставничество — mentorship.html
@@ -377,7 +378,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-rule { gap: 18px; padding: 22px 0; }
   .mt-rule__bar { width: 8px; border-radius: 4px; }
   .mt-rule__label { font-size: 12px; }
-  .mt-rule__title { margin-top: 8px; font-size: 22px; }
+  .mt-rule__title { margin-top: 8px; font-size: clamp(18px, 5.64vw, 22px); }
   .mt-rule__text { margin-top: 8px; font-size: 15px; }
 
   /* 03 */
@@ -401,7 +402,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-timeline__mark::after { background: var(--blue); }
   .mt-timeline__body { padding-bottom: 22px; }
   .mt-timeline__year { font-size: 12px; }
-  .mt-timeline h3 { font-size: 18px; }
+  .mt-timeline h3 { font-size: clamp(14px, 4.62vw, 18px); }
   .mt-timeline__body > p:last-child { font-size: 14px; }
 
   /* 04 */
@@ -422,7 +423,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-format__badge { left: 12px; bottom: 12px; gap: 6px; padding: 8px 14px 8px 12px; font-size: 12px; }
   .mt-format__badge img { width: 7px; height: 7px; }
   .mt-format__body { gap: 12px; padding: 0 8px; }
-  .mt-format__title-lg { font-size: 26px; }
+  .mt-format__title-lg { font-size: clamp(21px, 6.67vw, 26px); }
   .mt-format__desc-lg { font-size: 15px; }
   .mt-chips { gap: 6px; }
   .mt-chip { font-size: 12px; }
@@ -434,10 +435,10 @@ main .btn--outline { padding: 13px 22px; }
   .mt-format__price-note { font-size: 14px; }
   .mt-format .btn { align-self: stretch; padding: 13px 22px; }
   .mt-formats__grid { margin-top: 18px; grid-template-columns: 1fr; gap: 18px; }
-  .mt-format__title { max-width: none; font-size: 20px; }
+  .mt-format__title { max-width: none; font-size: clamp(16px, 5.13vw, 20px); }
   .mt-format__desc { max-width: none; }
   .mt-format__spacer, .mt-format__line { display: none; }
-  .mt-format__price { font-size: 28px; }
+  .mt-format__price { font-size: clamp(22px, 7.18vw, 28px); }
   .mt-format__note { font-size: 12px; }
 
   /* 05 */
@@ -453,7 +454,7 @@ main .btn--outline { padding: 13px 22px; }
   .ws-4 { --rot: -2deg; --mt: 0px; margin-left: auto; margin-right: 6px; }
   .mt-sticker__num { font-size: clamp(27px, 9.23vw, 36px); }
   .mt-sticker__chip { padding: 5px 10px; font-size: 11px; }
-  .mt-sticker h3 { font-size: 24px; }
+  .mt-sticker h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .mt-sticker p { max-width: 174px; font-size: 13px; }
   .mt-x12 { display: none; }
 
@@ -493,7 +494,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-persons b { width: 128px; font-size: 15px; }
   .mt-notfor { margin-top: 24px; flex-direction: column; gap: 14px; padding: 24px 22px; border-radius: 24px; }
   .mt-notfor__head { width: auto; }
-  .mt-notfor__head h3 { font-size: 24px; }
+  .mt-notfor__head h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .mt-notfor__head p { margin-top: 14px; font-size: 14px; }
   .mt-notfor__list { grid-template-columns: 1fr; gap: 14px; }
   .mt-notfor__list li { font-size: 15px; gap: 10px; }
@@ -502,7 +503,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-quote__card { height: 480px; padding: 28px 24px; border-radius: 28px; gap: 20px; }
   .mt-quote__card::before { background: linear-gradient(to top, rgba(8, 8, 13, .9), rgba(8, 8, 13, .55) 55%, rgba(8, 8, 13, .35)); }
   .mt-quote__chip { padding: 6px 12px; font-size: 12px; }
-  .mt-quote__card blockquote { font-size: 28px; }
+  .mt-quote__card blockquote { font-size: clamp(22px, 7.18vw, 28px); }
   .mt-quote__card figcaption b { font-size: 14px; }
   .mt-quote__card figcaption span { font-size: 12px; }
 
@@ -529,7 +530,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-cheat { width: 100%; margin-top: 0; padding: 14px; border-radius: 20px; }
   .mt-cheat__head b { font-size: 16px; }
   .mt-cheat__row { padding: 10px 12px; border-radius: 12px; }
-  .mt-cheat__row b { font-size: 18px; }
+  .mt-cheat__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .mt-cheat__bubble img { width: 26px; height: 26px; }
 }
 
@@ -575,4 +576,12 @@ main .btn--outline { padding: 13px 22px; }
   .mt-fork__row::before { left: 20px; top: 0; width: 2px; height: 18px; margin: 0; background: var(--ink); }
   .mt-fork__sit { min-height: 0; padding: 14px 18px; border-radius: 16px; gap: 3px; }
   .mt-fork__res { min-height: 0; padding: 14px 18px; border-radius: 16px; gap: 3px; }
+}
+
+/* фото в карточке формата: лицо в кадре на любой ширине */
+.mt-format__photo > img { object-position: center 20%; }
+/* 761–1000: «Где ты сейчас?» в одну строку; «Мой путь» — текст по левому краю сетки */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .mt-fork__start br { display: none; }
+  .mt-path__story { max-width: none; align-self: stretch; }
 }

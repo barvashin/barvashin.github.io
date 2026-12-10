@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* Страница кейса: case-coffeebar. Макет Figma, десктоп 1440 / мобилка 390. */
 /* ---------- Общие блоки страниц кейсов (cs-) ---------- */
@@ -94,7 +95,7 @@
 .cs-want .btn { margin-top: 18px; }
 
 /* другие кейсы */
-.cs-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.cs-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
 .cs-more--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .cs-more__card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px; border-radius: 28px; background: #fff; }
 .cs-more__top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
@@ -184,14 +185,14 @@
   .cs-band { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 22px; border-radius: 24px; }
   .cs-band__big { font-size: clamp(45px, 15.38vw, 60px); }
   .cs-band__col { width: auto; }
-  .cs-band__col h3 { font-size: 24px; }
+  .cs-band__col h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .cs-band__col p { font-size: 15px; }
   .cs-tipbox { min-height: 0; justify-content: flex-start; gap: 12px; padding: 24px; border-radius: 24px; }
-  .cs-tipbox > p { font-size: 19px; }
+  .cs-tipbox > p { font-size: clamp(15px, 4.87vw, 19px); }
   .cs-tipbox__sp { display: none; }
 
   .cs-plate { padding: 11px 16px; border-radius: 18px; }
-  .cs-plate strong { font-size: 22px; }
+  .cs-plate strong { font-size: clamp(18px, 5.64vw, 22px); }
   .cs-result { left: 12px; right: 12px; bottom: 12px; }
   .cs-result strong { font-size: 15px; }
 
@@ -204,9 +205,9 @@
 
   .cs-tip-row { grid-template-columns: 1fr; }
   .cs-tip { min-height: 0; padding: 24px; border-radius: 24px; gap: 16px; }
-  .cs-tip p { font-size: 19px; }
+  .cs-tip p { font-size: clamp(15px, 4.87vw, 19px); }
   .cs-want { min-height: 0; padding: 24px; border-radius: 24px; }
-  .cs-want h3 { font-size: 22px; }
+  .cs-want h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .cs-want .btn { margin-top: 8px; }
 
   .cs-more { grid-template-columns: 1fr; gap: 12px; }
@@ -223,7 +224,7 @@
   .cs-final .tg-form .btn { padding: 16px 20px; font-size: 15px; }
   .cs-report { margin-top: 0; padding: 14px; }
   .cs-report__row { padding: 10px 12px; }
-  .cs-report__row b { font-size: 18px; }
+  .cs-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .cs-bubble p { max-width: none; }
 }
 
@@ -280,7 +281,7 @@
 
   .cb-compare { grid-template-columns: 1fr; gap: 12px; }
   .cb-before, .cb-after { min-height: 0; padding: 24px; border-radius: 24px; }
-  .cb-before h3, .cb-after h3 { margin-top: 18px; font-size: 24px; }
+  .cb-before h3, .cb-after h3 { margin-top: 18px; font-size: clamp(19px, 6.15vw, 24px); }
   .cb-before__ref { margin-top: 8px; }
   .cb-before__ref strong { font-size: clamp(42px, 14.36vw, 56px); }
   .cb-before__ref small { font-size: 13px; }
@@ -288,4 +289,10 @@
   .cb-nums { grid-template-columns: 1fr; }
   .cb-nums .cs-glass { min-height: 0; padding: 22px; }
   .cb-nums .cs-glass__num { font-size: clamp(33px, 11.28vw, 44px); }
+}
+
+/* 761–1180: три карточки «Другие кейсы» в ряд — заголовок компактнее, чтобы слова не рвались */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .cs-more__card { padding: 18px; }
+  .cs-more__title { font-size: 16px; }
 }

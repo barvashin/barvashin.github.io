@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
@@ -115,7 +116,7 @@
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .cs-final { flex-direction: column; }
-  .cs-more__grid { grid-template-columns: 1fr 1fr; }
+  .cs-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -140,7 +141,7 @@
   .cs-more__grid { grid-template-columns: 1fr; gap: 12px; }
   .cs-more__photo { height: 170px; }
   .cs-more__text { padding: 18px 12px 16px; }
-  .cs-more__title { font-size: 20px; }
+  .cs-more__title { font-size: clamp(16px, 5.13vw, 20px); }
 
   .cs-final-sec { padding-bottom: 10px; }
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
@@ -154,7 +155,7 @@
   .cs-report__title { font-size: 16px; }
   .cs-report__head { padding-bottom: 4px; }
   .cs-report__row { padding: 10px 12px; border-radius: 12px; }
-  .cs-report__row b { font-size: 18px; }
+  .cs-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .cs-report__msg img { width: 26px; height: 26px; }
   .cs-report__msg p { padding: 9px 12px; }
 }
@@ -295,15 +296,15 @@
 
   .sb-compare { grid-template-columns: 1fr; gap: 12px; }
   .sb-camp { padding: 20px; border-radius: 24px; }
-  .sb-camp__head h3 { font-size: 22px; }
+  .sb-camp__head h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .sb-camp dl > div { padding: 11px 0; }
   .sb-camp dt { font-size: 13px; }
   .sb-camp dd { font-size: 15px; }
-  .sb-camp dd.big { font-size: 20px; }
+  .sb-camp dd.big { font-size: clamp(16px, 5.13vw, 20px); }
 
   .sb-steps { grid-template-columns: 1fr; }
   .sb-step { padding: 18px; }
-  .sb-step h3 { font-size: 18px; }
+  .sb-step h3 { font-size: clamp(14px, 4.62vw, 18px); }
   .sb-funnel { margin-top: 28px; gap: 8px; }
   .sb-funnel b { font-size: clamp(33px, 11.28vw, 44px); }
   .sb-funnel span { font-size: 13px; }
@@ -311,7 +312,7 @@
 
   .sb-quote { height: 460px; border-radius: 24px; }
   .sb-quote__card { left: 14px; right: 14px; top: auto; bottom: 14px; width: auto; padding: 22px; border-radius: 20px; }
-  .sb-quote__card blockquote { font-size: 22px; }
+  .sb-quote__card blockquote { font-size: clamp(18px, 5.64vw, 22px); }
 }
 
 /* 03б Ещё одна кампания — компактная строка под сравнением */
@@ -326,7 +327,7 @@
 }
 @media (max-width: 760px) {
   .sb-extra { margin-top: 12px; flex-direction: column; align-items: flex-start; padding: 20px; border-radius: 24px; }
-  .sb-extra .sb-camp__head h3 { font-size: 22px; }
+  .sb-extra .sb-camp__head h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .sb-extra__nums { flex-direction: column; gap: 10px; }
   .sb-extra__nums b { font-size: clamp(28px, 9.74vw, 38px); }
 }

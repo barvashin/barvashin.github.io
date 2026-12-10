@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Страница кейса — общие блоки кейсов (первый экран, шапки секций,
@@ -173,7 +174,7 @@
   .facts dd { font-size: 15px; }
 
   .tip { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
-  .tip__title { font-size: 19px; letter-spacing: -0.01em; }
+  .tip__title { font-size: clamp(15px, 4.87vw, 19px); letter-spacing: -0.01em; }
   .tip .btn { width: 100%; padding: 15px 22px; font-size: 16px; }
 
   .more__cards { grid-template-columns: 1fr; }
@@ -194,7 +195,7 @@
   .report__head { padding-bottom: 4px; }
   .report__head strong { font-size: 16px; }
   .report__row { padding: 10px 12px; border-radius: 12px; }
-  .report__row strong { font-size: 18px; }
+  .report__row strong { font-size: clamp(14px, 4.62vw, 18px); }
   .report__bubble img { width: 26px; height: 26px; border-radius: 13px; }
   .report__bubble p { max-width: 244px; padding: 9px 12px; }
 }
@@ -333,7 +334,7 @@
   .sf-ribbon { padding: 44px 0; }
   .sf-ribbon__row { flex-direction: column; align-items: flex-start; gap: 6px; }
   .sf-ribbon__num { width: auto; font-size: clamp(82px, 28.21vw, 110px); }
-  .sf-ribbon__text h2 { font-size: 24px; }
+  .sf-ribbon__text h2 { font-size: clamp(19px, 6.15vw, 24px); }
   .sf-ribbon__text p { font-size: 15px; }
 
   .sf-time { grid-template-columns: 1fr; gap: 0; }
@@ -345,7 +346,7 @@
   .sf-time__item--final .dot { display: block; background: var(--blue); }
   .sf-time__card { margin-bottom: 12px; padding: 20px; gap: 6px; border-radius: 22px; }
   .sf-time__item--final .sf-time__card { margin-bottom: 0; }
-  .sf-time__card h3 { font-size: 18px; }
+  .sf-time__card h3 { font-size: clamp(14px, 4.62vw, 18px); }
   .sf-time__card p { font-size: 14px; }
 
   .sf-bento { gap: 16px; }
@@ -361,7 +362,7 @@
   .sf-offer { padding: 10px 10px 22px; }
   .sf-offer > img { height: 200px; }
   .sf-offer__body { padding: 18px 12px 0; }
-  .sf-offer h3 { font-size: 22px; }
+  .sf-offer h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .sf-offer p { font-size: 15px; }
   .sf-total { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 22px; }
   .sf-total strong { font-size: 16px; text-align: left; }
@@ -370,7 +371,7 @@
   .sf-work .facts__row { padding: 13px 0; }
   .sf-work .facts dt { width: auto; }
   .sf-tip { width: 100%; padding: 24px; }
-  .sf-tip__title { font-size: 18px; }
+  .sf-tip__title { font-size: clamp(14px, 4.62vw, 18px); }
   .sf-tip .btn { padding: 15px 22px; font-size: 16px; line-height: 22px; }
 }
 

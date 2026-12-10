@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    SMM под ключ (smm.html). Figma: десктоп 160:5300, мобилка 160:5879
@@ -386,7 +387,7 @@
   .smm-hero__btns .btn { width: 100%; padding: 16px 20px; font-size: 16px; }
   .smm-hero__btns .smm-btn-ghost { padding: 15px 19px; }
   .smm-pack { margin-top: 56px; padding: 22px; gap: 14px; }
-  .smm-pack__title { font-size: 20px; }
+  .smm-pack__title { font-size: clamp(16px, 5.13vw, 20px); }
   .smm-pack__chip { font-size: 11px; }
   .smm-pack__list { gap: 14px; }
   .smm-pack__list li + li { padding-top: 14px; }
@@ -403,8 +404,8 @@
   .smm-fit__top { display: grid; grid-template-columns: auto 1fr; gap: 16px 12px; align-items: center; }
   .smm-fit__tt { display: contents; }
   .smm-fit__tt p { grid-column: 1 / -1; font-size: 14px; }
-  .smm-fit__tt h3 { font-size: 22px; }
-  .smm-fit__icon { width: 36px; height: 36px; font-size: 18px; }
+  .smm-fit__tt h3 { font-size: clamp(18px, 5.64vw, 22px); }
+  .smm-fit__icon { width: 36px; height: 36px; font-size: clamp(14px, 4.62vw, 18px); }
   .smm-fit__list li { padding: 14px 16px; gap: 12px; font-size: 15px; }
   .smm-fit__tip { margin-top: 8px; padding: 16px; }
   .smm-fit__tip b { font-size: 15px; }
@@ -421,17 +422,17 @@
   .smm-inc__item { padding: 17px 0 18px; }
   .smm-inc__row { gap: 12px; }
   .smm-inc__num { font-size: 12px; }
-  .smm-inc__name { font-size: 28px; }
+  .smm-inc__name { font-size: clamp(22px, 7.18vw, 28px); }
   .smm-inc__desc { margin-top: 6px; padding-left: 0; font-size: 14px; }
   .smm-inc__item.is-active { padding: 16px; border-radius: 24px; }
-  .smm-inc__arrow { width: 36px; height: 36px; font-size: 18px; }
+  .smm-inc__arrow { width: 36px; height: 36px; font-size: clamp(14px, 4.62vw, 18px); }
   .smm-inc__arrow i { transform: rotate(90deg); }
   .smm-inc__item .smm-inc__panel { margin-top: 16px; border-radius: 0; background: none; overflow: visible; }
   .smm-inc__photo { flex: none; height: 220px; min-height: 0; border-radius: 20px; }
   .smm-inc__cities { left: 12px; bottom: 12px; gap: 7px; padding: 8px 12px; font-size: 12px; }
   .smm-inc__info { padding: 20px 0 0; gap: 14px; }
   .smm-inc__label, .smm-inc__chips { display: none; }
-  .smm-inc__heading { font-size: 20px; line-height: 1.2; }
+  .smm-inc__heading { font-size: clamp(16px, 5.13vw, 20px); line-height: 1.2; }
   .smm-inc__text { font-size: 14px; line-height: 1.5; }
 
   /* 04 */
@@ -453,7 +454,7 @@
   .smm-why__grid { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .smm-tile { height: 250px; padding: 16px; gap: 6px; border-radius: 24px; }
   .smm-tile__big { font-size: clamp(33px, 11.28vw, 44px); }
-  .smm-tile--white .smm-tile__big { font-size: 27px; }
+  .smm-tile--white .smm-tile__big { font-size: clamp(22px, 6.92vw, 27px); }
   .smm-tile__cap { font-size: 14px; }
   .smm-tile__txt { font-size: 12px; line-height: 1.45; }
   .smm-tag { left: 8px; bottom: 8px; font-size: 11px; }
@@ -495,13 +496,13 @@
   .smm-case--photo { height: 400px; }
   .smm-case__chip { left: 18px; top: 18px; }
   .smm-case__over { left: 18px; right: 18px; bottom: 18px; gap: 8px; }
-  .smm-case__over h3 { font-size: 24px; }
+  .smm-case__over h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .smm-case__over p { font-size: 14px; }
   .smm-case--sub { height: 560px; }
   .smm-case__glow { left: auto; right: -420px; top: 120px; }
   .smm-case__sub-text { left: 18px; right: 18px; top: 20px; width: auto; gap: 10px; }
   .smm-case__sub-text .smm-case__meta { gap: 6px; }
-  .smm-case__sub-text h3 { font-size: 24px; }
+  .smm-case__sub-text h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .smm-case__accent, .smm-case__muted { font-size: 14px; }
   .smm-case__phone { left: 50%; right: auto; top: 248px; width: 170px; height: 360px; margin-left: -85px; border-radius: 28px; border: 0; }
   .smm-case__phone img { width: 160px; height: 350px; border-radius: 23px; }
@@ -510,7 +511,7 @@
   .smm-case__mini .smm-chip { grid-column: 1; grid-row: 1; justify-self: start; }
   .smm-case__mini .smm-brand { grid-column: 2; grid-row: 1; }
   .smm-case__num, .smm-case__num--blue { position: static; grid-column: 1 / -1; grid-row: 2; font-size: clamp(72px, 24.62vw, 96px); letter-spacing: -0.06em; }
-  .smm-case__mini h3 { grid-column: 1 / -1; grid-row: 3; font-size: 22px; }
+  .smm-case__mini h3 { grid-column: 1 / -1; grid-row: 3; font-size: clamp(18px, 5.64vw, 22px); }
   .smm-case__mini p { grid-column: 1 / -1; grid-row: 4; font-size: 14px; }
 
   /* 07 */
@@ -518,7 +519,7 @@
   .smm-price__glow { top: -200px; width: 900px; height: 700px; }
   .smm-price__arch { padding: 96px 22px 28px; gap: 16px; border-radius: 161px 161px 0 0; }
   .smm-chip--soft { font-size: 12px; }
-  .smm-price__title { font-size: 28px; }
+  .smm-price__title { font-size: clamp(22px, 7.18vw, 28px); }
   .smm-price__text { font-size: 15px; }
   .smm-price__terms { flex-direction: column; align-items: center; }
   .smm-price__terms span { padding: 9px 14px; font-size: 13px; }
@@ -536,7 +537,7 @@
   .smm-near__text { padding: 20px 8px 8px; gap: 14px; }
   .smm-near__num { font-size: 13px; }
   .smm-near__top { gap: 10px; }
-  .smm-near__text h3 { font-size: 26px; }
+  .smm-near__text h3 { font-size: clamp(21px, 6.67vw, 26px); }
   .smm-near__desc { font-size: 15px; }
   .smm-near__tags { gap: 6px; }
   .smm-near__tags .smm-chip--tag { font-size: 12px; }
@@ -564,7 +565,7 @@
   .smm-report { margin-top: 0; padding: 14px; border-radius: 20px; }
   .smm-report__head b { font-size: 16px; }
   .smm-report__row { padding: 10px 12px; border-radius: 12px; }
-  .smm-report__row b { font-size: 18px; }
+  .smm-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .smm-report__bubble img { width: 26px; height: 26px; }
   .smm-report__bubble p { max-width: none; padding: 9px 12px; border-radius: 14px 14px 14px 4px; }
 }
@@ -572,4 +573,9 @@
 /* FAQ: узор фиксированного размера, не тянется и не обрезается при открытии вопросов */
 @media (min-width: 761px) {
   .smm-faq { background-image: url("../../img/03c3b75a4ba9d9.png"); background-size: max(1440px, 100%) auto; background-position: center top; min-height: max(537px, calc(100vw * 537 / 1440)); }
+}
+
+/* карточка Substance Moscow: колонка текста шире, «контент-менеджера» и заголовок не сжаты */
+@media (min-width: 761px) {
+  .smm-case__sub-text { width: min(440px, 46%); }
 }

@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
@@ -115,7 +116,7 @@
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .cs-final { flex-direction: column; }
-  .cs-more__grid { grid-template-columns: 1fr 1fr; }
+  .cs-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -140,7 +141,7 @@
   .cs-more__grid { grid-template-columns: 1fr; gap: 12px; }
   .cs-more__photo { height: 170px; }
   .cs-more__text { padding: 18px 12px 16px; }
-  .cs-more__title { font-size: 20px; }
+  .cs-more__title { font-size: clamp(16px, 5.13vw, 20px); }
 
   .cs-final-sec { padding-bottom: 10px; }
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
@@ -154,7 +155,7 @@
   .cs-report__title { font-size: 16px; }
   .cs-report__head { padding-bottom: 4px; }
   .cs-report__row { padding: 10px 12px; border-radius: 12px; }
-  .cs-report__row b { font-size: 18px; }
+  .cs-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .cs-report__msg img { width: 26px; height: 26px; }
   .cs-report__msg p { padding: 9px 12px; }
 }
@@ -285,10 +286,10 @@
   .mj-pack { width: 100%; border-radius: 24px; }
   .mj-pack__photo { height: 220px; border-radius: 16px; }
   .mj-pack__text { padding: 18px 12px 16px; }
-  .mj-pack__text h3 { font-size: 22px; }
+  .mj-pack__text h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .mj-offers { gap: 12px; }
   .mj-offer { padding: 20px; border-radius: 24px; }
-  .mj-offer h3 { font-size: 24px; }
+  .mj-offer h3 { font-size: clamp(19px, 6.15vw, 24px); }
 
   .mj-facts { flex-direction: column; gap: 20px; }
   .mj-facts__left { width: 100%; gap: 20px; }

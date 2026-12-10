@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
@@ -115,7 +116,7 @@
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .cs-final { flex-direction: column; }
-  .cs-more__grid { grid-template-columns: 1fr 1fr; }
+  .cs-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -140,7 +141,7 @@
   .cs-more__grid { grid-template-columns: 1fr; gap: 12px; }
   .cs-more__photo { height: 170px; }
   .cs-more__text { padding: 18px 12px 16px; }
-  .cs-more__title { font-size: 20px; }
+  .cs-more__title { font-size: clamp(16px, 5.13vw, 20px); }
 
   .cs-final-sec { padding-bottom: 10px; }
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
@@ -154,7 +155,7 @@
   .cs-report__title { font-size: 16px; }
   .cs-report__head { padding-bottom: 4px; }
   .cs-report__row { padding: 10px 12px; border-radius: 12px; }
-  .cs-report__row b { font-size: 18px; }
+  .cs-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .cs-report__msg img { width: 26px; height: 26px; }
   .cs-report__msg p { padding: 9px 12px; }
 }
@@ -271,7 +272,7 @@
   .nls-band { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border-radius: 24px; }
   .nls-band__num { font-size: clamp(72px, 24.62vw, 96px); }
   .nls-band__sep { width: 100%; height: 1px; align-self: stretch; }
-  .nls-band__text h2 { font-size: 26px; }
+  .nls-band__text h2 { font-size: clamp(21px, 6.67vw, 26px); }
   .nls-band__text p { font-size: 15px; }
 
   .nls-task { flex-direction: column; align-items: stretch; gap: 20px; }
@@ -294,7 +295,7 @@
   .nls-wheel { width: 100%; height: 300px; border-radius: 24px; }
 
   .nls-tip { gap: 14px; padding: 20px; border-radius: 24px; }
-  .nls-tip h2 { font-size: 19px; }
+  .nls-tip h2 { font-size: clamp(15px, 4.87vw, 19px); }
   .nls-tip p { font-size: 15px; }
 }
 

@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Контакты — contacts.html
@@ -303,7 +304,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-cta { width: 100%; padding: 8px; gap: 4px; border-radius: 28px; }
   .ct-cta__tg { padding: 16px 14px 16px 20px; border-radius: 22px; gap: 10px; text-align: left; }
   .ct-cta__tg small { font-size: 13px; }
-  .ct-cta__tg b { font-size: 22px; }
+  .ct-cta__tg b { font-size: clamp(18px, 5.64vw, 22px); }
   .ct-cta__circle { width: 46px; height: 46px; }
   .ct-cta__circle svg { width: 16px; height: 16px; }
   .ct-cta__students { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 12px 10px; }
@@ -349,7 +350,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-form__top { flex-direction: column; align-items: flex-start; gap: 8px; }
   .ct-form__label { font-size: 13px; }
   .ct-form__chip { padding: 5px 10px; font-size: 12px; }
-  .ct-form__need legend { font-size: 24px; }
+  .ct-form__need legend { font-size: clamp(19px, 6.15vw, 24px); }
   .ct-chips { margin-top: 12px; gap: 8px; }
   .ct-chip { height: 42px; padding: 10px 16px; font-size: 15px; gap: 6px; }
   .ct-chip.is-active { height: 40px; padding-left: 12px; }
@@ -359,7 +360,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-form__send { width: 100%; padding: 15px 20px; }
   .ct-tips { width: auto; gap: 20px; }
   .ct-three { gap: 18px; padding: 24px 20px; border-radius: 28px; }
-  .ct-three h3 { font-size: 22px; }
+  .ct-three h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .ct-three ol { gap: 18px; }
   .ct-three li { gap: 14px; }
   .ct-three__n { width: 28px; font-size: clamp(33px, 11.28vw, 44px); }
@@ -382,7 +383,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-step > div, .ct-step--last > div { margin-top: -2px; padding: 0 0 26px; gap: 6px; }
   .ct-step--last > div { padding-bottom: 0; }
   .ct-step small { font-size: 12px; }
-  .ct-step h3 { font-size: 22px; }
+  .ct-step h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .ct-step p { max-width: none; font-size: 14px; }
   .ct-notes { grid-template-columns: 1fr; gap: 28px; }
   .ct-note { gap: 10px; padding: 18px 18px 20px; border-radius: 20px; }
@@ -400,7 +401,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-cities li { gap: 10px; font-size: clamp(30px, 10.26vw, 40px); }
   .ct-cities img { width: 16px; height: 16px; }
   .ct-city-card { width: auto; gap: 10px; padding: 20px; border-radius: 22px; }
-  .ct-city-card h3 { font-size: 19px; }
+  .ct-city-card h3 { font-size: clamp(15px, 4.87vw, 19px); }
   .ct-city-card p { font-size: 15px; }
   .ct-city-card .ct-city-card__note { font-size: 13px; }
 
@@ -410,7 +411,7 @@ main .btn--outline { padding: 12px 18px; }
   .ct-ribbon--black { transform: translate(-50%, -50%) rotate(-5deg); --star: #fff; }
   .ct-ribbon--blue { transform: translate(-50%, -50%) rotate(5deg); }
   .ct-track { gap: 16px; padding-left: 16px; animation-duration: 50s; }
-  .ct-track span { font-size: 20px; }
+  .ct-track span { font-size: clamp(16px, 5.13vw, 20px); }
   .ct-track i { width: 18px; height: 18px; }
   .ct-bot__row { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 28px; }
   .ct-bot__text { width: auto; gap: 14px; }

@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* Статья «Как написать КП, которое читают до конца» (Figma 171:2574 / 171:3085) */
 @import url("article-common.css");
@@ -87,16 +88,16 @@
   .kp-scheme__row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; }
   .kp-scheme__row .kp-block { flex: none; padding: 18px; }
   .kp-scheme__row .kp-arrow, .kp-arrow--between { display: block; align-self: center; transform: rotate(90deg); }
-  .kp-block h3 { font-size: 18px; }
+  .kp-block h3 { font-size: clamp(14px, 4.62vw, 18px); }
 
   .kp-checklist { padding: 20px; }
-  .kp-checklist h3 { font-size: 18px; }
+  .kp-checklist h3 { font-size: clamp(14px, 4.62vw, 18px); }
 
   .kp-compare { padding-bottom: 56px; }
   .kp-compare .container { gap: 28px; }
   .kp-compare__grid { grid-template-columns: 1fr; }
   .kp-list { padding: 20px; }
-  .kp-list h3 { font-size: 19px; }
+  .kp-list h3 { font-size: clamp(15px, 4.87vw, 19px); }
 }
 
 /* Цитата на фото — карточка ровно по центру блока (только в этой статье) */

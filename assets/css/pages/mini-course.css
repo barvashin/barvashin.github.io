@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* Мини-курс «SMM на миллион» — Figma 160:9866 (десктоп) / 160:10393 (мобилка) */
 
@@ -206,7 +207,7 @@
   .mc-title { font-size: clamp(24px, 8.21vw, 32px); }
   .mc-title b { display: block; }
   .mc-sub { font-size: 14px; }
-  .mc-card-title { font-size: 20px; }
+  .mc-card-title { font-size: clamp(16px, 5.13vw, 20px); }
   .mc-card-text { font-size: 14px; }
 
   /* 01 */
@@ -245,7 +246,7 @@
   .mc-inside { padding-bottom: 56px; }
   .mc-inside__row { gap: 16px; }
   .mc-glass { padding: 20px; border-radius: 24px; }
-  .mc-how__title, .mc-prog__title { font-size: 22px; }
+  .mc-how__title, .mc-prog__title { font-size: clamp(18px, 5.64vw, 22px); }
   .mc-how__text { font-size: 14px; }
   .mc-tags { flex-direction: column; align-items: flex-start; }
   .mc-tags li { white-space: normal; }
@@ -294,7 +295,7 @@
   .mc-final__form { display: none; }
   .mc-final__mbtn { display: flex; width: 100%; margin-top: 20px; padding: 15px 20px; font-size: 16px; }
   .mc-sum { max-width: none; padding: 14px; border-radius: 20px; }
-  .mc-sum__val { font-size: 18px; }
+  .mc-sum__val { font-size: clamp(14px, 4.62vw, 18px); }
   .mc-sum__rows li { padding: 9px 12px; }
   .mc-bubble span { padding: 8px 12px; }
 }
@@ -314,5 +315,27 @@
 .mc-topic__headline b { font-weight: 700; }
 @media (max-width: 760px) {
   .mc-topic__head { height: 200px; border-radius: 18px; padding: 20px; }
-  .mc-topic__headline { font-size: 26px; }
+  .mc-topic__headline { font-size: clamp(21px, 6.67vw, 26px); }
+}
+
+/* 761–1000: три карточки тем и три бесплатных материала — по одной в ряд (в трёх колонках по слову в строке) */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .mc-topics { grid-template-columns: 1fr; }
+  .mc-topic { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0; padding: 10px; }
+  .mc-topic__photo { height: 100%; min-height: 200px; }
+  .mc-topic__body { padding: 14px 18px; }
+  .mc-frees { grid-template-columns: 1fr; }
+}
+
+/* Карточка цены в шапке — компактная полоска внизу фото, чтобы не закрывать фото */
+.mc-price { top: auto; bottom: 20px; left: 20px; right: 20px; width: auto; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: center; padding: 14px 14px 14px 22px; border-radius: 22px; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.mc-price__top, .mc-price .mc-params { display: none; }
+.mc-price__sum { grid-column: 1; font-size: 34px; line-height: 1.1; }
+.mc-price__sub { grid-column: 1; font-size: 13px; line-height: 1.3; }
+.mc-price .btn { grid-column: 2; grid-row: 1 / span 2; width: auto; padding: 14px 22px; }
+@media (max-width: 760px) {
+  .mc-price { left: 12px; right: 12px; bottom: 12px; padding: 12px 12px 12px 18px; column-gap: 12px; }
+  .mc-price__sum { font-size: 28px; }
+  .mc-price__sub { font-size: 12px; }
+  .mc-price .btn { padding: 12px 16px; font-size: 15px; }
 }

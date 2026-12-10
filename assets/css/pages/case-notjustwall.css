@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
@@ -115,7 +116,7 @@
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .cs-final { flex-direction: column; }
-  .cs-more__grid { grid-template-columns: 1fr 1fr; }
+  .cs-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 
 @media (max-width: 760px) {
@@ -140,7 +141,7 @@
   .cs-more__grid { grid-template-columns: 1fr; gap: 12px; }
   .cs-more__photo { height: 170px; }
   .cs-more__text { padding: 18px 12px 16px; }
-  .cs-more__title { font-size: 20px; }
+  .cs-more__title { font-size: clamp(16px, 5.13vw, 20px); }
 
   .cs-final-sec { padding-bottom: 10px; }
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
@@ -154,7 +155,7 @@
   .cs-report__title { font-size: 16px; }
   .cs-report__head { padding-bottom: 4px; }
   .cs-report__row { padding: 10px 12px; border-radius: 12px; }
-  .cs-report__row b { font-size: 18px; }
+  .cs-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .cs-report__msg img { width: 26px; height: 26px; }
   .cs-report__msg p { padding: 9px 12px; }
 }
@@ -330,10 +331,10 @@
   .njw-hero { margin-top: -68px; padding: 104px 0 56px; }
   .njw-hero__text { margin-top: 18px; gap: 16px; }
   .njw-hero__num { font-size: clamp(45px, 15.38vw, 60px); }
-  .njw-hero__sub { font-size: 24px; }
+  .njw-hero__sub { font-size: clamp(19px, 6.15vw, 24px); }
   .njw-hero__p { font-size: 15px; }
   .njw-hero__stats { margin-top: 20px; grid-template-columns: 1fr 1fr; }
-  .njw-stat b { font-size: 26px; }
+  .njw-stat b { font-size: clamp(21px, 6.67vw, 26px); }
   .njw-hero__photo { position: relative; width: auto; height: 440px; margin-top: 28px; border-radius: 24px; overflow: hidden; }
   .njw-hero__photo::after { display: none; }
   .njw-float { padding: 14px 18px; }
@@ -346,7 +347,7 @@
 
   .njw-ba { flex-direction: column; gap: 12px; }
   .njw-ba__card { padding: 20px; border-radius: 24px; }
-  .njw-ba__card h3 { font-size: 22px; }
+  .njw-ba__card h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .njw-ba__arrow img { transform: rotate(90deg); }
 
   .njw-steps { grid-template-columns: 1fr; gap: 0; }
@@ -356,14 +357,14 @@
   .njw-step__num { padding: 10px 12px; font-size: 14px; }
   .njw-step__card { padding: 6px 0 24px; border-radius: 0; background: none; gap: 6px; }
   .njw-step:last-child .njw-step__card { padding-bottom: 0; }
-  .njw-step__card h3 { font-size: 18px; }
+  .njw-step__card h3 { font-size: clamp(14px, 4.62vw, 18px); }
 
   .njw-reels__row { flex-direction: column; gap: 12px; }
   .njw-reels__big b { font-size: clamp(54px, 18.46vw, 72px); }
   .njw-reels__big span { font-size: 16px; }
   .njw-reels__grid { width: 100%; }
   .njw-gstat { padding: 16px; border-radius: 18px; }
-  .njw-gstat b { font-size: 26px; }
+  .njw-gstat b { font-size: clamp(21px, 6.67vw, 26px); }
 
   .njw-money { gap: 12px; }
   .njw-money__row { flex-direction: column; gap: 12px; }
@@ -381,7 +382,7 @@
 
   .njw-quote { height: 480px; border-radius: 24px; }
   .njw-quote__card { left: 14px; right: 14px; top: auto; bottom: 14px; width: auto; padding: 22px; border-radius: 20px; }
-  .njw-quote__card blockquote { font-size: 24px; }
+  .njw-quote__card blockquote { font-size: clamp(19px, 6.15vw, 24px); }
 }
 
 /* ---------- Фото проектов внутри блоков ---------- */

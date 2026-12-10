@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* Статья «7 ошибок, из-за которых профиль не приносит заявки» (Figma 171:7319 / 171:7847) */
 @import url("article-common.css");
@@ -137,7 +138,7 @@
   .pm-err, .pm-err--wide { min-height: 0; flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; }
   .pm-err--wide .pm-err__main, .pm-err--wide .pm-fix { flex: none; }
   .pm-err__num { font-size: clamp(30px, 10.26vw, 40px); }
-  .pm-err h3 { font-size: 20px; }
+  .pm-err h3 { font-size: clamp(16px, 5.13vw, 20px); }
 
   .pm-example { padding-bottom: 56px; }
   .pm-example__row { flex-direction: column; align-items: stretch; gap: 24px; }
@@ -169,4 +170,10 @@
   .pm-flow span { gap: 4px; padding: 4px 7px 4px 4px; font-size: 10.5px; }
   .pm-flow i { width: 14px; height: 14px; }
   .pm-flow i img { width: 7px; height: 7px; }
+}
+
+/* широкие карточки 01 и 07: блок «Как исправить» на всю высоту — без пустоты под текстом */
+@media (min-width: 761px) {
+  .pm-err--wide { align-items: stretch; }
+  .pm-err--wide .pm-fix { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 }

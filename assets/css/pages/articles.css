@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Страница «Статьи» (articles.html)
@@ -315,7 +316,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-main .btn { margin-top: 4px; }
   .ap-fresh { width: 100%; }
   .ap-fresh__head { padding-bottom: 14px; }
-  .ap-fresh__head h2 { font-size: 22px; }
+  .ap-fresh__head h2 { font-size: clamp(18px, 5.64vw, 22px); }
   .ap-fresh__head span { font-size: 13px; }
   .ap-fresh__row { gap: 14px; padding: 16px 0; }
   .ap-fresh__img { width: 72px; height: 72px; border-radius: 14px; }
@@ -325,7 +326,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-fresh__all { padding: 16px 0 20px; font-size: 14px; }
   .ap-idea { min-height: 0; padding: 22px; border-radius: 22px; gap: 14px; }
   .ap-idea__label { font-size: 12px; }
-  .ap-idea__title { font-size: 22px; line-height: 1.25; }
+  .ap-idea__title { font-size: clamp(18px, 5.64vw, 22px); line-height: 1.25; }
   .ap-idea__text { font-size: 14px; }
 
   /* 03 */
@@ -339,7 +340,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-rubric + .ap-rubric { border-left: 0; }
   .ap-rubric:last-child { padding-bottom: 0; }
   .ap-rubric__n { font-size: 12px; }
-  .ap-rubric h3 { font-size: 19px; }
+  .ap-rubric h3 { font-size: clamp(15px, 4.87vw, 19px); }
   .ap-rubric p:last-child { font-size: 14px; }
 
   /* 04 */
@@ -375,7 +376,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-principles li::before { grid-row: 1 / span 3; width: 4px; border-radius: 2px; }
   .ap-principles__n, .ap-principles h3, .ap-principles p { grid-column: 2; }
   .ap-principles__n { font-size: 12px; }
-  .ap-principles h3 { font-size: 20px; line-height: 1.25; }
+  .ap-principles h3 { font-size: clamp(16px, 5.13vw, 20px); line-height: 1.25; }
   .ap-principles p { font-size: 14px; }
 
   /* 06 */
@@ -388,7 +389,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-pop__row .ap-round { grid-area: go; width: 48px; height: 48px; margin-top: 10px; }
   .ap-pop__row .ap-round svg { width: 18px; height: 18px; }
   .ap-pop__body { grid-area: body; gap: 10px; }
-  .ap-pop__title { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
+  .ap-pop__title { font-size: clamp(18px, 5.64vw, 22px); line-height: 1.25; letter-spacing: -0.02em; }
   .ap-pop__text { font-size: 14px; }
 
   /* 07 */
@@ -420,7 +421,7 @@ html.static .ap-ribbon__track { animation: none; }
   .ap-ribbon--blue { z-index: 1; transform: rotate(-4deg); }
   .ap-ribbon--dark { transform: rotate(4deg); top: 52px; }
   .ap-ribbon__track { gap: 20px; padding: 10px 24px; }
-  .ap-ribbon__track span { font-size: 20px; }
+  .ap-ribbon__track span { font-size: clamp(16px, 5.13vw, 20px); }
   .ap-ribbon__track i { width: 8px; height: 8px; }
   .ap-bot { flex-direction: column; align-items: stretch; padding: 24px 22px 22px; border-radius: 28px; gap: 24px; }
   .ap-bot::after { background: linear-gradient(180deg, rgba(10, 13, 20, .9) 0%, rgba(10, 13, 20, .6) 100%); }

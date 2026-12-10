@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Страница «Кейсы» (cases.html)
@@ -325,7 +326,7 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   /* 01 */
   .cp-hero { margin-top: -68px; padding-top: 104px; background-image: url("../../img/b726fe3a22d992.png"); background-size: 100% 829px; background-color: #ebebeb; }
   .cp-crumbs { font-size: 13px; }
-  .cp-hero__kicker { margin-top: 14px; font-size: 22px; line-height: 1.25; }
+  .cp-hero__kicker { margin-top: 14px; font-size: clamp(18px, 5.64vw, 22px); line-height: 1.25; }
   .cp-hero__kicker b { display: block; }
   .cp-big { margin-top: 14px; padding-top: 4px; }
   .cp-big__num { font-size: 37.7cqw; line-height: .92; letter-spacing: -0.05em; display: flex; flex-direction: column; align-items: center; }
@@ -335,10 +336,10 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   .cp-caption { margin-top: 20px; flex-direction: column; gap: 16px; padding: 22px; border-radius: 24px; }
   .cp-caption__col { gap: 5px; }
   .cp-caption__col + .cp-caption__col { border-left: 0; padding-left: 0; border-top: 1px solid #e6e6e6; padding-top: 16px; }
-  .cp-caption__title { font-size: 18px; }
+  .cp-caption__title { font-size: clamp(14px, 4.62vw, 18px); }
   .cp-caption__text, .cp-caption__about { font-size: 14px; line-height: 1.5; }
   .cp-caption__col--scale { gap: 5px; align-items: stretch; }
-  .cp-caption__scale { font-size: 20px; }
+  .cp-caption__scale { font-size: clamp(16px, 5.13vw, 20px); }
   .cp-caption__countries { font-size: 13px; margin: 0 0 11px; }
   .cp-caption__btn { width: 100%; }
 
@@ -353,7 +354,7 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   .cp-feature__bottom { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 60px; }
   .cp-feature__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .cp-stat { padding: 14px 16px; border-radius: 16px; }
-  .cp-stat__num { font-size: 26px; line-height: 1.2; }
+  .cp-stat__num { font-size: clamp(21px, 6.67vw, 26px); line-height: 1.2; }
   .cp-feature__side { align-items: stretch; gap: 14px; }
   .cp-feature__did { display: none; }
   .cp-feature__services { justify-content: flex-start; gap: 8px; margin-bottom: 8px; }
@@ -399,7 +400,7 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   .cp-center-head__text { font-size: 15px; line-height: 1.5; }
   .cp-scheme { flex-direction: column; }
   .cp-step { padding: 26px 22px; border-radius: 24px; }
-  .cp-step__title { font-size: 22px; }
+  .cp-step__title { font-size: clamp(18px, 5.64vw, 22px); }
   .cp-scheme__arrow { width: auto; height: 60px; }
   .cp-scheme__arrow span { width: 40px; height: 40px; }
   .cp-scheme__arrow svg { transform: rotate(90deg); }
@@ -419,7 +420,7 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   .cp-rule { padding-left: 22px; gap: 6px; }
   .cp-rule::before { width: 4px; border-radius: 2px; }
   .cp-rule__n { font-size: 12px; }
-  .cp-rule h3 { font-size: 20px; line-height: 1.3; }
+  .cp-rule h3 { font-size: clamp(16px, 5.13vw, 20px); line-height: 1.3; }
   .cp-rule p { font-size: 14px; line-height: 1.55; }
 
   /* 07 */
@@ -447,7 +448,7 @@ a.cp-logo:hover { transform: translateY(-4px) scale(1.06); }
   .cp-sticker { left: 12px; bottom: 12px; }
   .cp-svc__body { padding: 20px 12px 14px; gap: 10px; }
   .cp-svc__top { flex-wrap: wrap; }
-  .cp-svc__title { font-size: 26px; }
+  .cp-svc__title { font-size: clamp(21px, 6.67vw, 26px); }
   .cp-svc__text { font-size: 15px; line-height: 1.5; }
   .cp-svc__foot { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 14px; }
   .cp-svc__cases { font-size: 13px; }

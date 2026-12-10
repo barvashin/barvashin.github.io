@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Интенсив «Воронка с нуля» — версия 2 (voronka2.html)
@@ -538,7 +539,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-step + .vf-step, .vf-step:nth-child(3), .vf-step:nth-child(4) { border-left: 0; border-top: 1px solid var(--line); }
   .vf-step + .vf-step::before { display: none; }
   .vf-step__vis { height: 176px; }
-  .vf-step h3 { font-size: 21px; }
+  .vf-step h3 { font-size: clamp(17px, 5.38vw, 21px); }
 
   .vf-vs { margin-top: 36px; gap: 16px; }
   .vf-vs__card { padding: 22px 18px; gap: 18px; border-radius: 24px; }
@@ -552,7 +553,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-who__row { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; }
   .vf-who__row:nth-child(2) { border-top: 0; }
   .vf-who__n { font-size: 13px; }
-  .vf-who__who { font-size: 18px; }
+  .vf-who__who { font-size: clamp(14px, 4.62vw, 18px); }
   .vf-who__pain { display: block; font-size: 14px; }
   .vf-who__lbl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grey-2); margin-bottom: 4px; }
   .vf-who__gain { font-size: 15px; }
@@ -576,7 +577,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-num { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 18px 0; }
   .vf-num b { font-size: clamp(34px, 11.79vw, 46px); }
   .vf-mats-h { flex-direction: column; gap: 6px; margin-top: 40px; }
-  .vf-mats-h h3 { font-size: 24px; }
+  .vf-mats-h h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .vf-mats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .vf-mat { grid-template-columns: 1fr; gap: 10px; align-items: start; padding: 14px; border-radius: 18px; }
   .vf-mat svg { width: 30px; height: 36px; }
@@ -586,7 +587,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-prog { margin-top: 36px; gap: 18px; }
   .vf-panel { padding: 12px; border-radius: 24px; }
   .vf-lesson__body { padding: 20px 8px 4px; }
-  .vf-lesson h3 { font-size: 23px; }
+  .vf-lesson h3 { font-size: clamp(18px, 5.9vw, 23px); }
   .vf-lesson li { padding: 14px 16px; font-size: 14px; }
   .vf-lesson__res { padding: 18px; }
   .vf-lesson__res p { font-size: 15px; }
@@ -599,7 +600,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-case-main { margin-top: 36px; padding: 26px 20px; border-radius: 24px; }
   .vf-case-main__metrics { grid-template-columns: 1fr; }
   .vf-case-main__metrics div, .vf-case-main__metrics div + div { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--night-line); }
-  .vf-case-main__metrics b { font-size: 26px; }
+  .vf-case-main__metrics b { font-size: clamp(21px, 6.67vw, 26px); }
   .vf-case-main__txt { font-size: 15px; }
   .vf-cases { gap: 16px; margin-top: 16px; }
   .vf-case { padding: 22px 20px; border-radius: 24px; }
@@ -618,7 +619,7 @@ html.static .vf-chips__in { animation: none; }
   .vf-ticket { border-radius: 26px; }
   .vf-ticket__main { padding: 30px 22px; }
   .vf-get li { grid-template-columns: 44px minmax(0, 1fr); padding: 16px 0; }
-  .vf-get__n { font-size: 24px; }
+  .vf-get__n { font-size: clamp(19px, 6.15vw, 24px); }
   .vf-get b { font-size: 16px; }
   .vf-get p { font-size: 14px; }
   .vf-ticket__stub { padding: 34px 22px 26px; }

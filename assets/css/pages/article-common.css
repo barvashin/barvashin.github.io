@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Общие стили статей (подключается через @import из
@@ -261,7 +262,7 @@
   .ar-hero { margin-top: -68px; padding: 92px 0 56px; }
   .ar-title { font-size: clamp(28px, 9.74vw, 38px); }
   .ar-lead { gap: 14px; }
-  .ar-lead p { font-size: 18px; }
+  .ar-lead p { font-size: clamp(14px, 4.62vw, 18px); }
   .ar-float { padding: 14px; }
   .ar-flow span { padding: 7px 10px; font-size: 12px; }
 
@@ -272,7 +273,7 @@
   .ar-aside--repeat, .ar-share { display: none; }
   .ar-text { flex: none; width: 100%; gap: 44px; }
   .ar-intro { font-size: 17px; }
-  .ar-h2 { font-size: 24px; }
+  .ar-h2 { font-size: clamp(19px, 6.15vw, 24px); }
   .ar-p { font-size: 16px; }
   .ar-sec { scroll-margin-top: 84px; }
 
@@ -290,13 +291,13 @@
   .ar-case p { font-size: 15px; }
   .ar-case__nums { grid-template-columns: 1fr; }
   .ar-case__nums div { min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 12px 16px; }
-  .ar-case__nums b { font-size: 26px; }
+  .ar-case__nums b { font-size: clamp(21px, 6.67vw, 26px); }
   .ar-bignum { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; }
   .ar-bignum__val { font-size: clamp(36px, 12.31vw, 48px); }
 
   .ar-quote { padding: 240px 0 20px; }
   .ar-quote__card { padding: 24px; gap: 14px; border-radius: 22px; }
-  .ar-quote blockquote { font-size: 27px; }
+  .ar-quote blockquote { font-size: clamp(22px, 6.92vw, 27px); }
 
   .ar-island { padding: 56px 0; }
   .ar-island .container { gap: 28px; }
@@ -313,19 +314,19 @@
   .ar-author-row { grid-template-columns: 1fr; }
   .ar-author { padding: 22px; }
   .ar-author__top img { width: 56px; height: 56px; }
-  .ar-author__name { font-size: 20px; }
+  .ar-author__name { font-size: clamp(16px, 5.13vw, 20px); }
   .ar-author > p { font-size: 15px; }
   .ar-author__btns .btn, .ar-sub .btn { padding: 13px 20px; font-size: 14px; }
   .ar-author__btns .btn--outline { padding: 12.5px 19.5px; }
   .ar-sub { padding: 22px; }
-  .ar-sub h2 { font-size: 28px; }
+  .ar-sub h2 { font-size: clamp(22px, 7.18vw, 28px); }
   .ar-also-head h2 { font-size: clamp(22px, 7.69vw, 30px); }
   .ar-also-head p { display: none; }
   .ar-also { grid-template-columns: 1fr; }
   .ar-card { padding: 16px 16px 22px; }
   .ar-card__img { height: 190px; }
   .ar-card__body { padding: 0 6px; }
-  .ar-card h3 { font-size: 21px; }
+  .ar-card h3 { font-size: clamp(17px, 5.38vw, 21px); }
 
   .ar-final { padding: 56px 0 10px; }
   .ar-final__box { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
@@ -338,12 +339,14 @@
   .ar-report__title { font-size: 16px; }
   .ar-report__sub { padding-bottom: 4px; }
   .ar-report__row { padding: 10px 12px; border-radius: 12px; }
-  .ar-report__row b { font-size: 18px; }
+  .ar-report__row b { font-size: clamp(14px, 4.62vw, 18px); }
   .ar-report__bubble img { width: 26px; height: 26px; }
   .ar-report__bubble p { padding: 9px 12px; }
 }
 .ar-p--ink { color: var(--ink); }
-.ar-title, .ar-island__title, .ar-final h2, .ar-quote blockquote, .ar-h2, .ar-also-head h2 { text-wrap: balance; }
+.ar-title, .ar-island__title, .ar-final h2, .ar-h2, .ar-also-head h2 { text-wrap: balance; }
+/* цитата заполняет карточку целиком (с balance строки обрывались на середине и справа была пустота) */
+.ar-quote blockquote { text-wrap: wrap; }
 
 /* схема в плашке на фото всегда в одну строку: на узких телефонах плашки компактнее */
 @media (max-width: 420px) {
@@ -364,7 +367,7 @@
   .ar-chain__row img { transform: rotate(90deg); margin-left: 18px; }
 }
 /* хлебные крошки на телефоне: название статьи и так в заголовке ниже — без него нет висящей «/» */
-@media (max-width: 760px) {
+@media (max-width: 1180px) {
   .ar-crumbs [aria-current], .ar-crumbs > span:nth-last-child(2) { display: none; }
 }
 
@@ -375,4 +378,11 @@
   .ar-aside { position: static; width: 100%; gap: 12px; }
   .ar-aside--repeat, .ar-share { display: none; }
   .ar-text { flex: none; width: 100%; }
+}
+
+/* схема-цепочка: если в строку не помещается совсем немного — плашки компактнее, но в одну строку */
+@container (max-width: 590px) and (min-width: 525px) {
+  .ar-chain__row { flex-direction: row; gap: 5px; }
+  .ar-chain__row img { transform: none; margin-left: 0; width: 12px; height: 12px; }
+  .ar-chain__row span { padding: 8px 11px; font-size: 14px; }
 }

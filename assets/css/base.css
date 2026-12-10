@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Сайт Рахима Барвашина — общие стили
@@ -86,7 +87,7 @@ input { font: inherit; }
 @media (max-width: 760px) {
   .h1 { font-size: clamp(33px, 11.28vw, 44px); }
   .h2 { font-size: clamp(27px, 9.23vw, 36px); }
-  .h3 { font-size: 26px; }
+  .h3 { font-size: clamp(21px, 6.67vw, 26px); }
   .lead { font-size: 16px; }
 }
 
@@ -377,4 +378,10 @@ h1, h2, h3, h4, h5, p, li, dd, dt, figcaption, blockquote, td, th, label { overf
 :where(h1, h2, h3, h4, h5, p, dd, dt, figcaption, blockquote) { max-width: 100%; }
 @media (max-width: 1180px) {
   h4, h5 { -webkit-hyphens: auto; hyphens: auto; }
+}
+
+/* ---------- самые узкие телефоны (до 374 px, напр. iPhone SE 1): всё сжимается под экран, ничего не уходит за край ---------- */
+@media (max-width: 374px) {
+  main :where(div, section, article, figure, header, footer, ul, ol, li, dl, dt, dd, p, h1, h2, h3, h4, span, a, b, strong, small, blockquote) { min-width: 0; }
+  main :where(p, h1, h2, h3, h4, dd, dt, li, b, strong, span, a) { overflow-wrap: anywhere; }
 }

@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Интенсив «Воронка с нуля» — лендинг в брендбуке сайта
@@ -238,14 +239,14 @@
   .vr-hero__media { width: 100%; }
   .vr-bubble { font-size: 12px; padding: 10px 12px; }
   .vr-bubble--in { left: 10px; } .vr-bubble--out { right: 10px; }
-  .vr-marquee__track { font-size: 18px; }
+  .vr-marquee__track { font-size: clamp(14px, 4.62vw, 18px); }
   .vr-ba, .vr-who, .vr-extra, .vr-calc, .vr-ticket, .vr-faq { grid-template-columns: 1fr; gap: 10px; }
   .vr-ba__col { padding: 18px; border-radius: 24px; }
   .vr-chat { min-height: 0; padding: 14px; }
   .vr-who__card { padding: 20px; border-radius: 24px; }
   .vr-author__row { grid-template-columns: 1fr; border-radius: 24px; }
   .vr-author__text { padding: 22px; gap: 14px; }
-  .vr-author__cap { font-size: 24px; }
+  .vr-author__cap { font-size: clamp(19px, 6.15vw, 24px); }
   .vr-author__pics { padding: 0 12px 12px; }
   .vr-author__pics img { min-height: 190px; max-height: 230px; }
   .vr-format { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -256,19 +257,19 @@
   .vr-tab { flex: none; padding: 10px 14px; font-size: 13px; }
   .vr-lesson { grid-template-columns: 1fr; gap: 18px; padding: 18px; border-radius: 24px; }
   .vr-lesson__slide { order: -1; }
-  .vr-lesson h3 { font-size: 22px; }
+  .vr-lesson h3 { font-size: clamp(18px, 5.64vw, 22px); }
   .vr-extra__card { padding: 22px; border-radius: 24px; }
   .vr-cases, .vr-cases--money { grid-template-columns: 1fr 1fr; gap: 64px 10px; margin: 56px 0 40px; }
   .vr-case { padding: 58px 12px 18px; border-radius: 22px; }
   .vr-case__ava { width: 88px; height: 88px; margin-left: -44px; top: -44px; }
-  .vr-case__num, .vr-cases--money .vr-case__num { font-size: 22px; }
+  .vr-case__num, .vr-cases--money .vr-case__num { font-size: clamp(18px, 5.64vw, 22px); }
   .vr-case__txt { display: none; }
   .vr-calc { padding: 22px; border-radius: 24px; gap: 18px; }
   .vr-calc__flow { flex-direction: column; }
   .vr-calc__flow i { transform: rotate(90deg); }
   .vr-ticket__l, .vr-ticket__r { padding: 22px; border-radius: 24px; }
   .vr-ticket__price { font-size: clamp(39px, 13.33vw, 52px); }
-  .vr-quote { margin-top: 40px; font-size: 28px; }
+  .vr-quote { margin-top: 40px; font-size: clamp(22px, 7.18vw, 28px); }
   .vr-faq .faq details { padding: 16px 18px; }
   .vr-faq .faq summary { font-size: 16px; }
   .vr-notes { padding-top: 32px; }

@@ -1,3 +1,4 @@
+/*fluid-m*/
 /*fluid*/
 /* =========================================================
    Страница «Старт в SMM» (наставничество)
@@ -295,7 +296,7 @@
   .ss-hero__photo { left: 0; width: 100%; height: 470px; border-radius: 24px; }
   .ss-fact { padding: 12px 16px; border-radius: 18px; gap: 2px; }
   .ss-fact__label { font-size: 11px; }
-  .ss-fact__val { font-size: 26px; letter-spacing: -1.04px; }
+  .ss-fact__val { font-size: clamp(21px, 6.67vw, 26px); letter-spacing: -1.04px; }
   .ss-fact__note { font-size: 12px; }
   .ss-fact--1 { left: 12px; top: 16px; }
   .ss-fact--2 { left: auto; right: 12px; top: 200px; }
@@ -318,7 +319,7 @@
   .ss-chip img { width: 8px; height: 8px; }
   .ss-stat__top > img { width: 12px; height: 12px; }
   .ss-stat__num { margin-top: 24px; font-size: clamp(30px, 10.26vw, 40px); letter-spacing: -1.6px; }
-  .ss-stat__num span { font-size: 22px; }
+  .ss-stat__num span { font-size: clamp(18px, 5.64vw, 22px); }
   .ss-stat__text { margin-top: 6px; font-size: 12px; }
 
   /* Для кого */
@@ -329,7 +330,7 @@
   .ss-who__photo::after { display: none; }
   .ss-who__body { padding: 20px; gap: 12px; align-items: flex-start; }
   .ss-title { flex-direction: row !important; align-items: center; gap: 12px !important; }
-  .ss-who__body h3, .ss-skill h3 { font-size: 20px; }
+  .ss-who__body h3, .ss-skill h3 { font-size: clamp(16px, 5.13vw, 20px); }
   .ss-who__body p, .ss-skill p, .ss-step p, .ss-promise p, .ss-offer__body p { font-size: 14px; }
 
   /* 07 Неделя */
@@ -339,7 +340,7 @@
   .ss-week__box .ss-head__group { gap: 14px; }
   .ss-week__cards { margin-top: 14px; grid-template-columns: 1fr; gap: 12px; }
   .ss-step { min-height: 360px; padding: 20px; gap: 10px; border-radius: 22px; }
-  .ss-step h3 { font-size: 22px; letter-spacing: 0; }
+  .ss-step h3 { font-size: clamp(18px, 5.64vw, 22px); letter-spacing: 0; }
   .ss-step__chip { font-size: 11px; }
 
   /* Результат */
@@ -369,7 +370,7 @@
   .ss-principle { padding-top: 56px; }
   .ss-principle__plate { min-height: 540px; padding: 40px 0; }
   .ss-principle__inner { gap: 18px; }
-  .ss-principle__quote { font-size: 28px; line-height: 1.18; letter-spacing: -1.12px; }
+  .ss-principle__quote { font-size: clamp(22px, 7.18vw, 28px); line-height: 1.18; letter-spacing: -1.12px; }
   .ss-author { padding: 0; background: none; border: 0; box-shadow: none; }
   .ss-author b { font-size: 14px; color: #fff; }
   .ss-author small { font-size: 12px; color: rgba(255, 255, 255, .72); }
@@ -378,7 +379,7 @@
   .ss-honest, .ss-target { padding: 56px 0; }
   .ss-honest__cards, .ss-target__row { margin-top: 20px; grid-template-columns: 1fr; gap: 12px; }
   .ss-promise, .ss-promise--32 { padding: 20px; gap: 12px; border-radius: 24px; }
-  .ss-promise h3 { font-size: 20px; }
+  .ss-promise h3 { font-size: clamp(16px, 5.13vw, 20px); }
   .ss-promise .ss-skill__chip { order: 3; }
   .ss-target__photo { height: 240px; min-height: 0; border-radius: 24px; }
   .ss-target__cards { gap: 12px; }
@@ -389,12 +390,12 @@
   .ss-offer { min-height: 0; border-radius: 24px; }
   .ss-offer__photo { height: 180px; }
   .ss-offer__body { padding: 20px; gap: 12px; }
-  .ss-offer__body h3 { font-size: 20px; }
+  .ss-offer__body h3 { font-size: clamp(16px, 5.13vw, 20px); }
   .ss-offer__body .ss-skill__chip { order: 3; }
   .ss-offer__body .btn { order: 4; width: 100%; padding: 15px 20px; font-size: 16px; }
   .ss-price { margin-top: 12px; padding: 24px 20px; gap: 12px; border-radius: 24px; align-items: stretch; }
   .ss-price__text { gap: 12px; }
-  .ss-price h3 { font-size: 24px; }
+  .ss-price h3 { font-size: clamp(19px, 6.15vw, 24px); }
   .ss-price p { font-size: 14px; }
   .ss-price .btn { width: 100%; padding: 15px 20px; font-size: 16px; }
 
@@ -420,7 +421,7 @@
   .ss-final__card-head { padding-bottom: 4px; }
   .ss-final__card-head b { font-size: 16px; }
   .ss-row { padding: 10px 12px; border-radius: 12px; }
-  .ss-row b { font-size: 18px; letter-spacing: -0.36px; }
+  .ss-row b { font-size: clamp(14px, 4.62vw, 18px); letter-spacing: -0.36px; }
   .ss-bubble img { width: 26px; height: 26px; }
   .ss-bubble p { width: auto; flex: 1; padding: 9px 12px; }
 }
@@ -439,3 +440,8 @@
 }
 /* «Почему со мной»: на средних ширинах фото не режет лицо */
 .ss-why__photo > img { object-position: center 18%; }
+
+/* 761–1000: карточки «Как устроена неделя» по одной в ряд — текст на фото читается */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .ss-week__cards { grid-template-columns: 1fr; }
+}

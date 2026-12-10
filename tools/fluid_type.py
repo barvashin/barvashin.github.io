@@ -99,12 +99,47 @@ def transform(css):
     return res if res == css else MARK + '\n' + res
 
 
+# ---- второй проход: средний текст (18–29 px) в мобильных правилах тоже плавный ----
+MARK_M = '/*fluid-m*/'
+
+
+def transform_mobile_small(css):
+    """В @media (max-width ≤ 760) размеры 18–29 px → clamp(80%, N/3.9vw, N): на 390 как в макете,
+    на узких телефонах (320–360) чуть меньше, чтобы цифры и заголовки помещались в плитки."""
+    if MARK_M in css:
+        return css
+    out, i, stack, blocks = [], 0, [], []
+    tok = re.compile(r'/\*.*?\*/|@media[^{]*\{|@[a-z-]*keyframes[^{]*\{|\{|\}|font-size:\s*(\d+(?:\.\d+)?)px(?=\s*[;}!])', re.S)
+    for m in tok.finditer(css):
+        out.append(css[i:m.start()]); s = m.group(0)
+        if s.startswith('@media'):
+            stack.append(s); blocks.append('m')
+        elif s.startswith('@') and 'keyframes' in s:
+            blocks.append('k')
+        elif s == '{':
+            blocks.append('k' if 'k' in blocks else 'r')
+        elif s == '}':
+            if blocks and blocks.pop() == 'm':
+                stack.pop()
+        elif not s.startswith('/*'):
+            n = float(m.group(1))
+            if 18 <= n < 30 and is_mobile(stack) and 'k' not in blocks:
+                ref = min([int(v) for q in stack for v in re.findall(r'max-width:\s*(\d+)px', q)] + [390])
+                s = f'font-size: clamp({round(n * .8)}px, {round(n / ref * 100, 2):g}vw, {n:g}px)'
+        out.append(s); i = m.end()
+    out.append(css[i:])
+    res = ''.join(out)
+    return res if res == css else MARK_M + '\n' + res
+
+
 if __name__ == '__main__':
-    files = sys.argv[1:] or [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(ROOT, 'assets', 'css')) for f in fs if f.endswith('.css')]
+    small = '--mobile-small' in sys.argv
+    args = [x for x in sys.argv[1:] if not x.startswith('--')]
+    files = args or [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(ROOT, 'assets', 'css')) for f in fs if f.endswith('.css')]
     total = 0
     for f in sorted(files):
         src = open(f, encoding='utf-8').read()
-        new = transform(src)
+        new = transform_mobile_small(src) if small else transform(src)
         if new != src:
             k = len(re.findall(r'clamp\(', new)) - len(re.findall(r'clamp\(', src))
             total += k
