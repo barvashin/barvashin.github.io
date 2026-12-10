@@ -304,3 +304,15 @@
 @media (max-width: 1100px) {
   .mc-price { top: auto; bottom: 24px; }
 }
+
+/* Темы курса: вместо фото — заголовок темы крупно */
+.mc-topic__head { height: 230px; border-radius: var(--radius-m); padding: 26px 26px 24px; display: flex; align-items: flex-end; background: var(--blue); color: #fff; position: relative; overflow: hidden; }
+.mc-topic__head::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.mc-topic__head--soft { background: var(--blue-soft); color: var(--ink); }
+.mc-topic__head--soft::after { background: rgba(0, 92, 255, .08); }
+.mc-topic__headline { position: relative; margin: 0; font-size: 30px; font-weight: 300; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.mc-topic__headline b { font-weight: 700; }
+@media (max-width: 760px) {
+  .mc-topic__head { height: 200px; border-radius: 18px; padding: 20px; }
+  .mc-topic__headline { font-size: 26px; }
+}
