@@ -303,3 +303,8 @@
   .mj-pack__photo { position: relative; flex: 1 1 0; height: auto; min-height: 300px; }
   .mj-pack__photo img { position: absolute; inset: 0; }
 }
+/* узкие телефоны: подписи в воронке переносятся, а не обрезаются */
+@media (max-width: 420px) {
+  .mj-step { white-space: normal; padding: 18px 20px; }
+  .mj-step span { font-size: 13px; }
+}

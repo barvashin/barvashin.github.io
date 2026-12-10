@@ -579,3 +579,10 @@
 @media (min-width: 761px) {
   .smm-case__sub-text { width: min(440px, 46%); }
 }
+/* узкие телефоны: цифры в плитках не вылезают */
+@media (max-width: 374px) {
+  .smm-case__metrics { gap: 4px; padding: 6px; }
+  .smm-case__metrics div { padding: 12px 10px; }
+  .smm-case__metrics b { font-size: 16px; }
+  .smm-case__metrics span { font-size: 11px; }
+}

@@ -585,3 +585,6 @@ main .btn--outline { padding: 13px 22px; }
   .mt-fork__start br { display: none; }
   .mt-path__story { max-width: none; align-self: stretch; }
 }
+/* узкие телефоны: коллаж первого экрана целиком в экране */
+@media (max-width: 380px) { .mt-collage { zoom: .86; } }
+@media (max-width: 340px) { .mt-collage { zoom: .78; } }

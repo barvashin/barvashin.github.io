@@ -680,3 +680,5 @@
 @media (max-width: 1180px) and (min-width: 761px) {
   .case--wide .case__title { font-size: 21px; }
 }
+/* узкие телефоны: заголовок карточки «Охват 280 327 за 3 месяца» помещается */
+@media (max-width: 380px) { .case--wide .case__title { font-size: 16px; } }
