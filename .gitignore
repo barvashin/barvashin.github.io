@@ -1,3 +1,17 @@
 .DS_Store
 *.tmp
 __pycache__/
+
+# Защита: ключи, пароли и сессии никогда не попадают на GitHub
+.env
+.env.*
+*.pem
+*.key
+*.session
+*.session-journal
+*secret*
+*credential*
+token*.json
+*client*.json
+*.db
+*.sqlite
