@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
    Первая часть файла — общий каркас страниц кейсов (cs-*):
@@ -22,6 +23,7 @@
 
 .cs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; }
 .cs-h2 { font-size: 58px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-h2 { font-size: clamp(35px, 4.03vw, 58px); } }
 .cs-h2 b { font-weight: 700; }
 .cs-lead { font-size: 17px; line-height: 1.45; color: var(--grey); }
 .cs-body { margin-top: 44px; }
@@ -40,6 +42,7 @@
 .cs-hero__row { margin-top: 28px; display: flex; align-items: center; gap: 40px; }
 .cs-hero__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .cs-h1 { font-size: 64px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(38px, 4.44vw, 64px); } }
 .cs-h1 b { font-weight: 700; }
 .cs-hero__p { font-size: 18px; line-height: 1.5; color: var(--grey); }
 .cs-btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -82,13 +85,14 @@
 .cs-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; }
 .cs-final__chip img { width: 6px; height: 6px; }
 .cs-final__title { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .cs-final__title b { font-weight: 700; }
 .cs-final__lead { margin-top: 20px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .cs-final .tg-form { margin-top: 28px; width: 470px; max-width: 100%; padding: 6px 6px 6px 20px; }
 .cs-final .tg-form input { font-size: 14px; }
 .cs-final .tg-form .btn { padding: 12px 18px; font-size: 14px; }
 .cs-final__btn { display: none; margin-top: 4px; }
-.cs-report { flex: none; align-self: flex-start; margin-top: 8px; margin-right: 0; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.cs-report { flex: 0 1 auto; min-width: 0; align-self: flex-start; margin-top: 8px; margin-right: 0; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .cs-report__head { padding-bottom: 6px; }
 .cs-report__title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .cs-report__sub { margin-top: 2px; font-size: 12px; color: var(--grey); }
@@ -103,8 +107,10 @@
 
 @media (max-width: 1100px) and (min-width: 761px) {
   .cs-h1 { font-size: 52px; }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(31px, 4.73vw, 52px); } }
   .cs-final { padding: 44px; }
   .cs-final__title { font-size: 50px; }
+@media (min-width: 761px) { /*fluid*/ .cs-final__title { font-size: clamp(30px, 4.55vw, 50px); } }
   .cs-report { width: 340px; }
 }
 @media (max-width: 960px) and (min-width: 761px) {
@@ -116,13 +122,13 @@
   .cs-hero { margin-top: -68px; padding: 104px 0 56px; }
   .cs-hero__row { margin-top: 18px; flex-direction: column; align-items: stretch; gap: 28px; }
   .cs-hero__text { gap: 16px; }
-  .cs-h1 { font-size: 38px; }
+  .cs-h1 { font-size: clamp(28px, 9.74vw, 38px); }
   .cs-hero__p { font-size: 15px; }
   .cs-float b { font-size: 17px; }
   .cs-float--logo b { font-size: 15px; }
   .cs-crumbs { font-size: 13px; }
   .cs-head { gap: 14px; }
-  .cs-h2 { font-size: 34px; }
+  .cs-h2 { font-size: clamp(26px, 8.72vw, 34px); }
   .cs-lead { font-size: 15px; }
   .cs-body { margin-top: 28px; }
 
@@ -140,7 +146,7 @@
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
   .cs-final__text { gap: 16px; max-width: none; }
   .cs-final__chip { font-size: 11px; }
-  .cs-final__title { margin-top: 0; font-size: 34px; line-height: 1.08; }
+  .cs-final__title { margin-top: 0; font-size: clamp(26px, 8.72vw, 34px); line-height: 1.08; }
   .cs-final__lead { margin-top: 0; font-size: 15px; }
   .cs-final .tg-form { display: none; }
   .cs-final__btn { display: flex; width: 100%; padding: 15px 20px; font-size: 16px; color: var(--blue); }
@@ -161,11 +167,13 @@
 /* 01 Первый экран: заголовок + описание, ниже «уравнение» */
 .sb-hero .cs-hero__row { align-items: flex-end; }
 .sb-hero .cs-h1 { font-size: 66px; }
-.sb-hero__desc { flex: none; width: 440px; display: flex; flex-direction: column; gap: 18px; }
+@media (min-width: 761px) { /*fluid*/ .sb-hero .cs-h1 { font-size: clamp(40px, 4.58vw, 66px); } }
+.sb-hero__desc { flex: 0 1 auto; min-width: 0; width: 440px; display: flex; flex-direction: column; gap: 18px; }
 .sb-hero__desc .cs-hero__p { font-size: 17px; }
 .sb-eq { margin-top: 48px; display: flex; align-items: center; gap: 20px; }
-.sb-eq__budget { flex: none; align-self: stretch; width: 380px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 36px; border-radius: 28px; background: #fff; }
+.sb-eq__budget { flex: 0 1 auto; min-width: 0; align-self: stretch; width: 380px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 36px; border-radius: 28px; background: #fff; }
 .sb-eq__budget b { font-size: 128px; font-weight: 200; line-height: 1; letter-spacing: -0.06em; }
+@media (min-width: 761px) { /*fluid*/ .sb-eq__budget b { font-size: clamp(77px, 8.89vw, 128px); } }
 .sb-eq__budget span:last-child { font-size: 15px; font-weight: 500; color: var(--grey); }
 .sb-eq__arrow { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; }
 .sb-eq__arrow img { width: 28px; height: 28px; }
@@ -173,11 +181,12 @@
 .sb-eq__photo > img { width: 100%; height: 100%; object-fit: cover; }
 .sb-deal { position: absolute; left: 24px; top: 176px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px; border-radius: 22px; color: #fff; background: var(--blue) center / cover no-repeat; box-shadow: 0 18px 44px rgba(0, 0, 0, .22); }
 .sb-deal b { font-size: 84px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .sb-deal b { font-size: clamp(50px, 5.83vw, 84px); } }
 .sb-deal span:last-child { font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .85); white-space: nowrap; }
 
 /* 02 Кампания 1 */
 .sb-c1 { display: flex; align-items: flex-start; gap: 16px; }
-.sb-phone-card { flex: none; align-self: stretch; width: 384px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; border-radius: 28px; background: var(--blue-soft); }
+.sb-phone-card { flex: 0 1 auto; min-width: 0; align-self: stretch; width: 384px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; border-radius: 28px; background: var(--blue-soft); }
 .sb-phone { width: 230px; height: 498px; padding: 4px; border-radius: 35px; background: #0b0b0b; box-shadow: 0 24px 50px rgba(0, 0, 0, .22); }
 .sb-phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 30px; }
 .sb-phone-card p { font-size: 13px; font-weight: 500; color: var(--blue); }
@@ -214,6 +223,7 @@
 .sb-funnel { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: #fff; }
 .sb-funnel > div { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .sb-funnel b { font-size: 88px; font-weight: 200; line-height: 1; letter-spacing: -0.05em; }
+@media (min-width: 761px) { /*fluid*/ .sb-funnel b { font-size: clamp(53px, 6.11vw, 88px); } }
 .sb-funnel > div:last-child b { font-weight: 700; }
 .sb-funnel span { font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .7); }
 .sb-funnel > img { width: 28px; height: 28px; }
@@ -223,6 +233,7 @@
 .sb-quote > img { width: 100%; height: 100%; object-fit: cover; }
 .sb-quote__card { position: absolute; left: 40px; top: 40px; width: 600px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 36px; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px rgba(0, 0, 0, .18); }
 .sb-quote__card blockquote { margin: 0; font-size: 32px; font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .sb-quote__card blockquote { font-size: clamp(22px, 2.22vw, 32px); } }
 .sb-quote__card blockquote b { font-weight: 700; }
 .sb-quote__by { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--grey); }
 .sb-quote__by img { width: 32px; height: 32px; border-radius: 50%; }
@@ -230,16 +241,20 @@
 /* ---------- 1024 ---------- */
 @media (max-width: 1200px) and (min-width: 761px) {
   .sb-hero .cs-h1 { font-size: 54px; }
+@media (min-width: 761px) { /*fluid*/ .sb-hero .cs-h1 { font-size: clamp(32px, 4.5vw, 54px); } }
   .sb-hero__desc { width: 380px; }
   .sb-eq__budget { width: 300px; padding: 28px; }
   .sb-eq__budget b { font-size: 96px; }
+@media (min-width: 761px) { /*fluid*/ .sb-eq__budget b { font-size: clamp(58px, 8vw, 96px); } }
   .sb-deal b { font-size: 60px; }
+@media (min-width: 761px) { /*fluid*/ .sb-deal b { font-size: clamp(36px, 5vw, 60px); } }
   .sb-deal { top: auto; bottom: 24px; }
   .sb-phone-card { width: 320px; }
   .sb-c1 .cs-facts dt { width: 120px; }
   .sb-camp { padding: 24px; }
   .sb-steps { grid-template-columns: repeat(2, 1fr); }
   .sb-funnel b { font-size: 64px; }
+@media (min-width: 761px) { /*fluid*/ .sb-funnel b { font-size: clamp(38px, 5.33vw, 64px); } }
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .sb-hero .cs-hero__row { flex-direction: column; align-items: flex-start; }
@@ -258,18 +273,18 @@
 @media (max-width: 760px) {
   .sb-hero { padding-bottom: 0; }
   .sb-hero .cs-hero__row { margin-top: 18px; gap: 16px; }
-  .sb-hero .cs-h1 { font-size: 38px; }
+  .sb-hero .cs-h1 { font-size: clamp(28px, 9.74vw, 38px); }
   .sb-hero .cs-hero__text { gap: 16px; }
   .sb-hero__desc { width: 100%; }
   .sb-hero__desc .cs-hero__p { font-size: 15px; }
   .sb-eq { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 12px; }
   .sb-eq__budget { width: 100%; padding: 24px; border-radius: 24px; }
-  .sb-eq__budget b { font-size: 80px; }
+  .sb-eq__budget b { font-size: clamp(60px, 20.51vw, 80px); }
   .sb-eq__arrow { align-self: center; width: 50px; height: 50px; }
   .sb-eq__arrow img { width: 22px; height: 22px; transform: rotate(90deg); }
   .sb-eq__photo { flex: none; height: 440px; border-radius: 24px; }
   .sb-deal { left: 14px; top: auto; bottom: 14px; width: 272px; padding: 20px; }
-  .sb-deal b { font-size: 48px; }
+  .sb-deal b { font-size: clamp(36px, 12.31vw, 48px); }
 
   .sb-c1 { flex-direction: column; gap: 12px; }
   .sb-phone-card { width: 100%; padding: 24px; border-radius: 24px; }
@@ -290,7 +305,7 @@
   .sb-step { padding: 18px; }
   .sb-step h3 { font-size: 18px; }
   .sb-funnel { margin-top: 28px; gap: 8px; }
-  .sb-funnel b { font-size: 44px; }
+  .sb-funnel b { font-size: clamp(33px, 11.28vw, 44px); }
   .sb-funnel span { font-size: 13px; }
   .sb-funnel > img { width: 18px; height: 18px; }
 
@@ -305,6 +320,7 @@
 .sb-extra__nums { display: flex; flex-wrap: wrap; gap: 12px 40px; }
 .sb-extra__nums span { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 500; color: var(--grey); }
 .sb-extra__nums b { font-size: 48px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .sb-extra__nums b { font-size: clamp(29px, 3.33vw, 48px); } }
 @media (max-width: 1200px) and (min-width: 761px) {
   .sb-extra { padding: 24px; }
 }
@@ -312,5 +328,11 @@
   .sb-extra { margin-top: 12px; flex-direction: column; align-items: flex-start; padding: 20px; border-radius: 24px; }
   .sb-extra .sb-camp__head h3 { font-size: 22px; }
   .sb-extra__nums { flex-direction: column; gap: 10px; }
-  .sb-extra__nums b { font-size: 38px; }
+  .sb-extra__nums b { font-size: clamp(28px, 9.74vw, 38px); }
+}
+
+/* воронка «311 → 19 → $180 000»: на телефоне не влезает в строку — столбиком со стрелками вниз, без висящей стрелки */
+@media (max-width: 560px) {
+  .sb-funnel { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
+  .sb-funnel > img { transform: rotate(90deg); margin-left: 8px; }
 }

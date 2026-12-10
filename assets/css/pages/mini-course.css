@@ -1,3 +1,4 @@
+/*fluid*/
 /* Мини-курс «SMM на миллион» — Figma 160:9866 (десктоп) / 160:10393 (мобилка) */
 
 /* ---------- общие кусочки страницы ---------- */
@@ -7,6 +8,7 @@
 .mc-badge { padding-right: 5px; color: var(--ink); }
 .mc-badge .count { padding: 4px 10px; }
 .mc-title { font-size: 58px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; max-width: 720px; }
+@media (min-width: 761px) { /*fluid*/ .mc-title { font-size: clamp(35px, 4.03vw, 58px); } }
 .mc-title b { font-weight: 700; }
 .mc-sub { font-size: 17px; line-height: 1.45; color: var(--grey); max-width: 620px; }
 .mc-card-title { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
@@ -20,6 +22,7 @@
 .mc-hero__row { position: relative; display: flex; align-items: center; gap: 48px; }
 .mc-hero__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .mc-hero__title { margin-top: 26px; font-size: 66px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; }
+@media (min-width: 761px) { /*fluid*/ .mc-hero__title { font-size: clamp(40px, 4.58vw, 66px); } }
 .mc-hero__title b { font-weight: 700; }
 .mc-hero__lead { margin-top: 24px; font-size: 18px; line-height: 1.5; color: var(--grey); }
 .mc-hero__btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -28,7 +31,7 @@
 .mc-trust li { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--grey); }
 .mc-trust li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex: none; }
 
-.mc-hero__media { position: relative; flex: none; width: 580px; height: 640px; border-radius: var(--radius); overflow: hidden; background: #d8d8d8; }
+.mc-hero__media { position: relative; flex: 0 1 auto; min-width: 0; width: 580px; height: 640px; border-radius: var(--radius); overflow: hidden; background: #d8d8d8; }
 .mc-hero__media > img { width: 100%; height: 100%; object-fit: cover; }
 .mc-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 13, 38, 0) 0%, rgba(5, 13, 38, 0) 55%, rgba(5, 13, 38, .35) 100%); pointer-events: none; }
 .mc-photo-chip { position: absolute; z-index: 1; left: 24px; top: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -36,6 +39,7 @@
 .mc-price { position: absolute; z-index: 1; left: 24px; top: 226px; width: 340px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: #fff; border-radius: 24px; box-shadow: 0 18px 44px rgba(13, 26, 64, .18); }
 .mc-price__top { display: flex; align-items: center; justify-content: space-between; }
 .mc-price__sum { font-size: 54px; font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .mc-price__sum { font-size: clamp(32px, 3.75vw, 54px); } }
 .mc-price__sub { font-size: 15px; line-height: 1.5; color: var(--grey); }
 .mc-params { margin: 0; padding: 4px 16px; background: var(--card-2); border-radius: 18px; font-size: 13px; }
 .mc-params div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -55,7 +59,7 @@
 
 /* ---------- 03 Для кого ---------- */
 .mc-for__row { display: flex; gap: 16px; align-items: stretch; }
-.mc-for__photo { position: relative; flex: none; width: 360px; border-radius: var(--radius); overflow: hidden; background: #d8d8d8; }
+.mc-for__photo { position: relative; flex: 0 1 auto; min-width: 0; width: 360px; border-radius: var(--radius); overflow: hidden; background: #d8d8d8; }
 .mc-for__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mc-list { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: #fff; border-radius: var(--radius); }
 .mc-list ul { display: flex; flex-direction: column; gap: 14px; }
@@ -92,7 +96,7 @@
 .mc-access { padding-bottom: 0; }
 .mc-steps { display: flex; gap: 16px; align-items: stretch; }
 .mc-step { position: relative; flex: 1 1 0; min-width: 0; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 28px; border-radius: var(--radius); background: #fff; overflow: hidden; }
-.mc-step--photo { flex: none; width: 520px; color: #fff; background: #1d2230; }
+.mc-step--photo { flex: 0 1 auto; min-width: 0; width: 520px; color: #fff; background: #1d2230; }
 .mc-step__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mc-step--photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 8, 26, .05) 0%, rgba(3, 8, 26, .25) 45%, rgba(3, 8, 26, .88) 100%); z-index: 1; }
 .mc-step > :not(.mc-step__bg) { position: relative; z-index: 2; }
@@ -141,7 +145,7 @@
 .mc-faq-sec__bg { position: absolute; inset: 0; background: url("../../img/03c3b75a4ba9d9.png") -495px bottom / auto 906px no-repeat; pointer-events: none; }
 .mc-faq-row { position: relative; display: flex; gap: 40px; align-items: flex-start; }
 .mc-faq-head { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
-.mc-faq { flex: none; width: 760px; }
+.mc-faq { flex: 0 1 auto; min-width: 0; width: 760px; }
 .mc-faq details { border-radius: 20px; }
 .mc-faq summary { font-weight: 600; letter-spacing: -0.01em; }
 .mc-faq .answer { font-size: 15px; line-height: 1.5; }
@@ -153,12 +157,13 @@
 .mc-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; white-space: nowrap; }
 .mc-final__chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .mc-final__title { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .mc-final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .mc-final__title b { font-weight: 700; }
 .mc-final__lead { margin-top: 20px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .mc-final__form { margin-top: 28px; width: 100%; max-width: 470px; padding: 6px 6px 6px 20px; }
 .mc-final__form input { font-size: 14px; }
 .mc-final__form .btn { padding: 12px 18px; font-size: 14px; }
-.mc-sum { flex: none; width: 384px; margin-top: 8px; align-self: flex-start; display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); }
+.mc-sum { flex: 0 1 auto; min-width: 0; width: 384px; margin-top: 8px; align-self: flex-start; display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); }
 .mc-sum__head { padding-bottom: 6px; }
 .mc-sum__name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
 .mc-sum__sub { margin-top: 2px; font-size: 12px; color: var(--grey); }
@@ -198,7 +203,7 @@
   .mc-sec { padding-top: 56px; padding-bottom: 56px; }
   .mc-about, .mc-access, .mc-compare, .mc-why, .mc-free-sec { padding-bottom: 0; }
   .mc-head { gap: 14px; margin-bottom: 20px; }
-  .mc-title { font-size: 32px; }
+  .mc-title { font-size: clamp(24px, 8.21vw, 32px); }
   .mc-title b { display: block; }
   .mc-sub { font-size: 14px; }
   .mc-card-title { font-size: 20px; }
@@ -208,7 +213,7 @@
   .mc-hero { margin-top: -68px; padding: 108px 0 0; }
   .mc-hero__row { gap: 36px; }
   .mc-hero__text { align-items: center; text-align: center; }
-  .mc-hero__title { margin-top: 20px; font-size: 36px; }
+  .mc-hero__title { margin-top: 20px; font-size: clamp(27px, 9.23vw, 36px); }
   .mc-hero__title b + br { display: none; }
   .mc-hero__lead { margin-top: 18px; font-size: 16px; }
   .mc-hero__btns { width: 100%; flex-direction: column; gap: 10px; margin-top: 24px; }
@@ -220,7 +225,7 @@
   .mc-hero__media { height: 600px; border-radius: 24px; }
   .mc-photo-chip { left: 16px; top: 16px; font-size: 12px; }
   .mc-price { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; padding: 18px; gap: 10px; border-radius: 22px; }
-  .mc-price__sum { font-size: 46px; }
+  .mc-price__sum { font-size: clamp(34px, 11.79vw, 46px); }
   .mc-price__sub { font-size: 14px; }
 
   /* 02 */
@@ -284,7 +289,7 @@
   /* 10 */
   .mc-final { padding-bottom: 12px; }
   .mc-final__box { min-height: 0; gap: 16px; padding: 24px; border-radius: 24px; }
-  .mc-final__title { font-size: 34px; margin-top: 18px; }
+  .mc-final__title { font-size: clamp(26px, 8.72vw, 34px); margin-top: 18px; }
   .mc-final__lead { font-size: 15px; margin-top: 16px; }
   .mc-final__form { display: none; }
   .mc-final__mbtn { display: flex; width: 100%; margin-top: 20px; padding: 15px 20px; font-size: 16px; }

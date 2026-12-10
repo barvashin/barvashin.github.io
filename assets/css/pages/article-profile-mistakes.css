@@ -1,3 +1,4 @@
+/*fluid*/
 /* Статья «7 ошибок, из-за которых профиль не приносит заявки» (Figma 171:7319 / 171:7847) */
 @import url("article-common.css");
 
@@ -6,9 +7,11 @@
 .pm-hero__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .pm-hero__text { flex: 0 1 800px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .pm-title { font-size: 60px; line-height: 1.06; }
+@media (min-width: 761px) { /*fluid*/ .pm-title { font-size: clamp(36px, 4.17vw, 60px); } }
 .pm-lead p { font-size: 21px; }
 .pm-bignum { flex: none; width: 226px; display: flex; flex-direction: column; gap: 4px; }
 .pm-bignum__val { font-size: 220px; font-weight: 300; line-height: .9; letter-spacing: -0.06em; color: var(--blue); }
+@media (min-width: 761px) { /*fluid*/ .pm-bignum__val { font-size: clamp(132px, 15.28vw, 220px); } }
 .pm-bignum p { width: 220px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--grey); }
 .pm-cover { position: relative; height: 440px; border-radius: 28px; overflow: hidden; background: #3a2e26; }
 .pm-cover > img { width: 100%; height: 100%; object-fit: cover; }
@@ -46,6 +49,7 @@
 .pm-err__main { display: flex; flex-direction: column; gap: 14px; }
 .pm-err__top { display: flex; justify-content: space-between; align-items: center; }
 .pm-err__num { font-size: 48px; font-weight: 300; line-height: 1; letter-spacing: -0.03em; color: var(--blue); }
+@media (min-width: 761px) { /*fluid*/ .pm-err__num { font-size: clamp(29px, 3.33vw, 48px); } }
 .pm-err__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--card-2); font-size: 12px; font-weight: 600; line-height: normal; }
 .pm-err__x { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; }
 .pm-err__x img { width: 9px; height: 9px; }
@@ -70,6 +74,7 @@
 .pm-example__row { display: flex; align-items: center; gap: 56px; }
 .pm-example__text { flex: 0 1 600px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .pm-example__title { font-size: 48px; font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .pm-example__title { font-size: clamp(29px, 3.33vw, 48px); } }
 .pm-example__title b { font-weight: 700; }
 .pm-example__lead { font-size: 17px; line-height: 1.55; color: var(--grey); }
 .pm-notes { width: 100%; display: flex; flex-direction: column; gap: 18px; }
@@ -93,6 +98,7 @@
 
 @media (max-width: 1240px) {
   .pm-bignum__val { font-size: 170px; }
+@media (min-width: 761px) { /*fluid*/ .pm-bignum__val { font-size: clamp(102px, 13.71vw, 170px); } }
   .pm-bignum { width: 180px; }
   .pm-bignum p { width: 180px; }
   .pm-example__row { gap: 32px; }
@@ -100,6 +106,7 @@
 }
 @media (max-width: 1100px) and (min-width: 761px) {
   .pm-title { font-size: 48px; }
+@media (min-width: 761px) { /*fluid*/ .pm-title { font-size: clamp(29px, 4.36vw, 48px); } }
   .pm-row--2:first-child, .pm-row--2:last-child { grid-template-columns: 1fr; }
   .pm-row--3 { grid-template-columns: 1fr 1fr; }
   .pm-row--3 > :last-child { grid-column: 1 / -1; }
@@ -112,14 +119,14 @@
   .pm-hero { gap: 24px; }
   .pm-hero__top { flex-direction: column; align-items: stretch; gap: 16px; }
   .pm-hero__text { flex: none; gap: 16px; }
-  .pm-title { font-size: 34px; }
+  .pm-title { font-size: clamp(26px, 8.72vw, 34px); }
   .pm-lead { gap: 14px; }
   .pm-lead p { font-size: 17px; }
   .pm-bignum { width: auto; flex-direction: row; align-items: center; gap: 14px; }
-  .pm-bignum__val { font-size: 88px; }
+  .pm-bignum__val { font-size: clamp(66px, 22.56vw, 88px); }
   .pm-bignum p { width: auto; font-size: 15px; }
   .pm-cover { height: 250px; border-radius: 24px; }
-  .pm-float-1 { left: 12px; right: 12px; bottom: 12px; padding: 14px; }
+  .pm-float-1 { left: 12px; right: auto; max-width: calc(100% - 24px); bottom: 12px; padding: 14px; }
   .pm-flow { gap: 6px; }
   .pm-flow span { font-size: 12px; }
   .pm-float-2 { display: none; }
@@ -129,13 +136,13 @@
   .pm-row, .pm-row--2:first-child, .pm-row--2:last-child, .pm-row--3 { grid-template-columns: 1fr; }
   .pm-err, .pm-err--wide { min-height: 0; flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; }
   .pm-err--wide .pm-err__main, .pm-err--wide .pm-fix { flex: none; }
-  .pm-err__num { font-size: 40px; }
+  .pm-err__num { font-size: clamp(30px, 10.26vw, 40px); }
   .pm-err h3 { font-size: 20px; }
 
   .pm-example { padding-bottom: 56px; }
   .pm-example__row { flex-direction: column; align-items: stretch; gap: 24px; }
   .pm-example__text { flex: none; gap: 14px; }
-  .pm-example__title { font-size: 32px; }
+  .pm-example__title { font-size: clamp(24px, 8.21vw, 32px); }
   .pm-example__lead { font-size: 15px; }
   .pm-notes { gap: 14px; }
   .pm-notes li { padding: 16px; }
@@ -146,4 +153,20 @@
   .pm-phone__frame img { border-radius: 19px; }
 
   .pm-total { padding: 20px; font-size: 16px; }
+}
+
+/* плашка «Ошибка → Как исправить» по размеру содержимого, всегда в одну строку */
+.pm-flow { flex-wrap: nowrap; }
+@media (max-width: 420px) {
+  .pm-flow { gap: 4px; }
+  .pm-flow span { gap: 5px; padding: 5px 9px 5px 5px; font-size: 11px; }
+  .pm-flow i { width: 16px; height: 16px; }
+  .pm-flow > img { width: 10px; height: 10px; }
+}
+@media (max-width: 350px) {
+  .pm-float-1.pm-float-1 { left: 10px; max-width: calc(100% - 20px); bottom: 10px; padding: 12px; }
+  .pm-flow { gap: 3px; }
+  .pm-flow span { gap: 4px; padding: 4px 7px 4px 4px; font-size: 10.5px; }
+  .pm-flow i { width: 14px; height: 14px; }
+  .pm-flow i img { width: 7px; height: 7px; }
 }

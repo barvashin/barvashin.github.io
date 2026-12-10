@@ -12,21 +12,32 @@
   .mt-hero { gap: 40px; }
   .mt-hero__cover { flex: 0 1 460px; }
 }
+/* 761–1100: рядом с текстом фото сжималось до ~280 px и схема «Заявки → Цена → Продажи» ломалась.
+   Здесь, как на мобилке: текст сверху, фото во всю ширину под ним. */
 @media (max-width: 1100px) and (min-width: 761px) {
-  .mt-hero__cover { height: 560px; }
-  .mt-float-2 { left: 24px; right: auto; }
-  .mt-float-2 .ar-flow { flex-wrap: wrap; }
+  .mt-hero { flex-direction: column; align-items: stretch; gap: 36px; }
+  .mt-hero__text { flex: none; }
+  .mt-hero__cover { flex: none; height: 520px; }
 }
 @media (max-width: 760px) {
   .mt-hero { flex-direction: column; align-items: stretch; gap: 24px; }
   .mt-hero__text { flex: none; gap: 16px; }
   .mt-hero__cover { flex: none; height: 460px; border-radius: 24px; }
   .mt-float-1 { left: 16px; top: 16px; width: 220px; }
-  .mt-float-2 { left: 16px; right: 16px; bottom: 16px; padding: 14px; }
+  .mt-float-2 { left: 16px; right: auto; max-width: calc(100% - 32px); bottom: 16px; padding: 14px; }
   .mt-float-2 .ar-flow span { padding: 6px 10px; font-size: 12px; }
 }
 @media (max-width: 760px) {
   .mt-hero__cover { height: 400px; }
   .mt-float-1 { display: none; }
-  .mt-float-2 { left: 14px; right: auto; bottom: 14px; }
+  .mt-float-2 { left: 14px; right: auto; max-width: calc(100% - 28px); bottom: 14px; }
+}
+@media (max-width: 350px) {
+  .mt-float-2 { left: 10px; right: auto; max-width: calc(100% - 20px); bottom: 10px; }
+}
+@media (max-width: 420px) {
+  .mt-float-2 .ar-flow span { padding: 6px 8px; font-size: 11px; }
+}
+@media (max-width: 350px) {
+  .mt-float-2 .ar-flow span { padding: 5px 7px; font-size: 10.5px; }
 }

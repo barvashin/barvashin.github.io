@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Страница кейса — общие блоки кейсов (первый экран, шапки секций,
    тёмный остров, «Другие кейсы», финальный блок).
@@ -21,6 +22,7 @@
 .cs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 760px; }
 .cs-head--wide { max-width: 960px; }
 .cs-h2 { font-size: 58px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .cs-h2 { font-size: clamp(35px, 4.03vw, 58px); } }
 .cs-h2 b { font-weight: 700; }
 .cs-sub { font-size: 17px; line-height: 1.45; color: var(--grey); max-width: 620px; }
 .cs-body { margin-top: var(--gap); }
@@ -35,6 +37,7 @@
 .cs-hero .crumbs [aria-current] { color: var(--ink); }
 .cs-hero .badge { margin-top: 22px; }
 .cs-h1 { margin-top: 22px; font-size: 66px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(40px, 4.58vw, 66px); } }
 .cs-h1 b { font-weight: 700; }
 .cs-lead { margin-top: 24px; font-size: 18px; line-height: 1.5; color: var(--grey); }
 .cs-actions { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -50,6 +53,7 @@
 .pchip img { width: 6px; height: 6px; }
 .plate { position: absolute; display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 22px; box-shadow: 0 16px 20px rgba(0, 0, 0, .1); }
 .plate__num { font-size: 44px; font-weight: 300; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .plate__num { font-size: clamp(26px, 3.06vw, 44px); } }
 .plate__cap { font-size: 13px; line-height: 1.4; color: var(--grey); }
 .plate--a { right: 24px; top: 96px; width: 220px; padding: 18px; }
 .plate--b { left: 24px; top: 417px; width: 240px; padding: 20px; }
@@ -88,6 +92,7 @@
 .mcard__brand strong { display: block; font-size: 16px; font-weight: 700; color: var(--ink); }
 .mcard__brand small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--grey-2); }
 .mcard__num { font-size: 46px; font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .mcard__num { font-size: clamp(28px, 3.19vw, 46px); } }
 .mcard__cap { font-size: 14px; line-height: 1.45; color: var(--grey); }
 .mcard__link { margin-top: 2px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--blue); line-height: normal; }
 .more__all-m { margin-top: 24px; }
@@ -100,6 +105,7 @@
 .final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; line-height: normal; }
 .final__chip img { width: 6px; height: 6px; }
 .final__title { margin-top: 21px; max-width: 600px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .final__title b { font-weight: 700; }
 .final__text { margin-top: 18px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .final .tg-form { margin-top: 30px; width: 100%; max-width: 470px; height: 56px; padding: 6px 6px 6px 20px; }
@@ -122,12 +128,15 @@
 /* ---------- промежуточные ширины ---------- */
 @media (max-width: 1180px) and (min-width: 761px) {
   .cs-h1 { font-size: 56px; }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(34px, 4.75vw, 56px); } }
   .final__card { grid-template-columns: minmax(0, 1fr) 340px; padding: 44px; }
   .final__title { font-size: 50px; }
+@media (min-width: 761px) { /*fluid*/ .final__title { font-size: clamp(30px, 4.24vw, 50px); } }
 }
 
 @media (max-width: 1100px) and (min-width: 761px) {
   body .cs .cs-h1 { font-size: 46px; }
+@media (min-width: 761px) { /*fluid*/ body .cs .cs-h1 { font-size: clamp(28px, 4.18vw, 46px); } }
   .cs-actions .btn { padding: 12px 18px; }
 }
 
@@ -136,14 +145,14 @@
   .cs { --sec: 56px; --gap: 24px; }
   .br-d { display: none; }
   .cs-head { gap: 14px; }
-  .cs-h2 { font-size: 32px; line-height: 1.08; }
+  .cs-h2 { font-size: clamp(24px, 8.21vw, 32px); line-height: 1.08; }
   .cs-sub { font-size: 14px; }
 
   .cs-hero { margin-top: -68px; padding-top: 96px; }
   .cs-hero__row { grid-template-columns: 1fr; gap: 28px; }
   .cs-hero .crumbs { font-size: 13px; }
   .cs-hero .badge { margin-top: 14px; }
-  .cs-h1 { margin-top: 16px; font-size: 38px; }
+  .cs-h1 { margin-top: 16px; font-size: clamp(28px, 9.74vw, 38px); }
   .cs-lead { margin-top: 16px; font-size: 16px; }
   .cs-actions { margin-top: 22px; flex-direction: column; gap: 8px; width: 100%; }
   .cs-actions .btn { width: 100%; padding: 15px 22px; font-size: 16px; }
@@ -152,7 +161,7 @@
   .cs-trust { margin-top: 16px; gap: 12px; font-size: 12px; }
   .cs-photo { height: 440px; border-radius: 24px; }
   .pchip { left: 14px; top: 14px; font-size: 12px; }
-  .plate__num { font-size: 30px; }
+  .plate__num { font-size: clamp(22px, 7.69vw, 30px); }
   .plate--a { right: 14px; top: 62px; width: 150px; padding: 14px; }
   .plate--b { left: 14px; top: 268px; width: 170px; padding: 14px; }
   .plate-blue { left: 14px; }
@@ -170,12 +179,12 @@
   .more__cards { grid-template-columns: 1fr; }
   .mcard { padding: 20px; }
   .mcard__brand { margin-bottom: 2px; }
-  .mcard__num { font-size: 40px; }
+  .mcard__num { font-size: clamp(30px, 10.26vw, 40px); }
 
   .final { padding-bottom: 10px; }
   .final__card { grid-template-columns: 1fr; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; background-position: 30% center; }
   .final__chip { font-size: 11px; }
-  .final__title { margin-top: 0; font-size: 34px; line-height: 1.08; }
+  .final__title { margin-top: 0; font-size: clamp(26px, 8.72vw, 34px); line-height: 1.08; }
   .final__text { margin-top: 0; font-size: 15px; }
   .final .tg-form { margin-top: 0; height: auto; flex-direction: column; align-items: stretch; gap: 8px; padding: 0; background: transparent; }
   .final .tg-form input { flex: none; height: 52px; padding: 0 20px; border-radius: 999px; background: #fff; font-size: 15px; }
@@ -193,6 +202,7 @@
 
 /* ===== Кейс «Онлайн-школа» ===== */
 .cs-school .cs-h1 { font-size: 72px; }
+@media (min-width: 761px) { /*fluid*/ .cs-school .cs-h1 { font-size: clamp(43px, 5vw, 72px); } }
 .os-roi { top: 554px; }
 .os-roi strong { font-size: 18px; font-weight: 700; }
 
@@ -207,6 +217,7 @@
 .os-ba__card--blue dl > div { border-bottom-color: rgba(255, 255, 255, .25); }
 .os-ba dl > div:last-child { border-bottom: 0; }
 .os-ba dt { flex: 0 1 240px; min-width: 0; font-size: 60px; font-weight: 300; line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .os-ba dt { font-size: clamp(36px, 4.17vw, 60px); } }
 .os-ba dd { flex: 1; min-width: 0; margin: 0; font-size: 17px; line-height: 1.4; color: var(--grey); }
 .os-ba__card--blue dd { color: rgba(255, 255, 255, .85); }
 .os-ba__arrow { flex: none; align-self: center; width: 44px; height: 44px; border-radius: 22px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
@@ -226,11 +237,12 @@
 .os-step p { font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .7); }
 .os-step--5 p { color: rgba(255, 255, 255, .85); }
 .os-step .os-step__big { font-size: 52px; font-weight: 300; line-height: 1.05; letter-spacing: -0.04em; color: #fff; }
+@media (min-width: 761px) { /*fluid*/ .os-step .os-step__big { font-size: clamp(31px, 3.61vw, 52px); } }
 .os-step .os-step__strong { font-size: 16px; font-weight: 600; line-height: normal; color: #fff; }
 
 /* 04 паспорт */
 .os-passport { display: flex; gap: 16px; align-items: stretch; }
-.os-passport__photo { position: relative; flex: none; width: 440px; border-radius: 28px; overflow: hidden; background: #d8d8d8; display: flex; align-items: flex-end; padding: 20px; }
+.os-passport__photo { position: relative; flex: 0 1 auto; min-width: 0; width: 440px; border-radius: 28px; overflow: hidden; background: #d8d8d8; display: flex; align-items: flex-end; padding: 20px; }
 .os-passport__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .os-passport__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 14, 20, 0), rgba(11, 14, 20, .35)); }
 .os-passport__photo .pchip { position: relative; left: auto; top: auto; z-index: 1; }
@@ -241,8 +253,10 @@
 .os-ribbon { background: #fff; padding: 84px 0; }
 .os-ribbon__row { display: flex; align-items: center; gap: 56px; }
 .os-ribbon__num { flex: none; font-size: 200px; font-weight: 300; line-height: 1; letter-spacing: -0.06em; color: var(--blue); white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .os-ribbon__num { font-size: clamp(120px, 13.89vw, 200px); } }
 .os-ribbon__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .os-ribbon__text h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: normal; }
+@media (min-width: 761px) { /*fluid*/ .os-ribbon__text h2 { font-size: clamp(22px, 2.22vw, 32px); } }
 .os-ribbon__text p { font-size: 18px; line-height: 1.5; color: var(--grey); }
 
 /* 06 тёмный совет */
@@ -250,13 +264,16 @@
 .os-tip__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .os-tip__tag { padding: 6px 12px; border-radius: 999px; background: var(--blue); font-size: 12px; font-weight: 600; line-height: normal; }
 .os-tip__title { font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .os-tip__title { font-size: clamp(21px, 2.08vw, 30px); } }
 .os-tip__desc { font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .75); }
 .os-tip .btn { margin-top: 4px; }
-.os-tip__photo { flex: none; width: 400px; height: 280px; border-radius: 20px; object-fit: cover; }
+.os-tip__photo { flex: 0 1 auto; min-width: 0; width: 400px; height: 280px; border-radius: 20px; object-fit: cover; }
 
 @media (max-width: 1240px) and (min-width: 761px) {
   .cs-school .cs-h1 { font-size: 58px; }
+@media (min-width: 761px) { /*fluid*/ .cs-school .cs-h1 { font-size: clamp(35px, 4.68vw, 58px); } }
   .os-ba dt { flex: 0 0 auto; min-width: 40%; font-size: 46px; }
+@media (min-width: 761px) { /*fluid*/ .os-ba dt { font-size: clamp(28px, 3.71vw, 46px); } }
   .os-ba__card { padding: 28px; }
   .os-steps { gap: 8px; }
   .os-step { padding: 16px; }
@@ -271,10 +288,11 @@
 @media (max-width: 960px) and (min-width: 761px) {
   .os-ribbon__row { flex-direction: column; align-items: flex-start; gap: 16px; }
   .os-ba dt { font-size: 38px; }
+@media (min-width: 761px) { /*fluid*/ .os-ba dt { font-size: clamp(27px, 3.96vw, 38px); } }
 }
 
 @media (max-width: 760px) {
-  .cs-school .cs-h1 { font-size: 40px; }
+  .cs-school .cs-h1 { font-size: clamp(30px, 10.26vw, 40px); }
   .os-plate-b { top: 286px; }
   .os-roi { top: auto; bottom: 14px; }
   .os-roi strong { font-size: 16px; }
@@ -284,7 +302,7 @@
   .os-ba__tag { padding: 6px 12px; }
   .os-ba dl { gap: 14px; }
   .os-ba dl > div { padding: 6px 0; }
-  .os-ba dt { flex: 0 0 150px; font-size: 40px; }
+  .os-ba dt { flex: 0 0 150px; font-size: clamp(30px, 10.26vw, 40px); }
   .os-ba dd { font-size: 15px; }
   .os-ba__arrow img { transform: rotate(90deg); }
 
@@ -296,7 +314,7 @@
   .os-step--4 { margin-left: 48px; min-height: 145px; }
   .os-step--5 { margin-left: 64px; min-height: 198px; }
   .os-step h3 { font-size: 18px; }
-  .os-step .os-step__big { font-size: 44px; }
+  .os-step .os-step__big { font-size: clamp(33px, 11.28vw, 44px); }
 
   .os-passport { flex-direction: column; }
   .os-passport__photo { width: 100%; height: 240px; }
@@ -304,7 +322,7 @@
 
   .os-ribbon { padding: 44px 0; }
   .os-ribbon__row { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .os-ribbon__num { font-size: 88px; }
+  .os-ribbon__num { font-size: clamp(66px, 22.56vw, 88px); }
   .os-ribbon__text h2 { font-size: 24px; }
   .os-ribbon__text p { font-size: 15px; }
 

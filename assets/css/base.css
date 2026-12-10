@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Сайт Рахима Барвашина — общие стили
    Макеты: Figma «github сайт мой», страница «Сайт — рабочие макеты»
@@ -21,7 +22,7 @@
   --radius: 28px;
   --radius-m: 20px;
   --radius-s: 14px;
-  --pad: 120px;
+  --pad: clamp(48px, calc((100vw - 1200px) / 2), 120px); /* 120 на 1440, плавно до 48 к 1296 */
   --content: 1200px;
   --section: 110px;
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -71,8 +72,11 @@ input { font: inherit; }
 /* ---------- типографика ---------- */
 .h1, .h2, .h3 { font-weight: 300; letter-spacing: -0.05em; line-height: 1; }
 .h1 { font-size: 84px; }
+@media (min-width: 761px) { /*fluid*/ .h1 { font-size: clamp(50px, 5.83vw, 84px); } }
 .h2 { font-size: 60px; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .h2 { font-size: clamp(36px, 4.17vw, 60px); } }
 .h3 { font-size: 36px; letter-spacing: -0.03em; line-height: 1.1; }
+@media (min-width: 761px) { /*fluid*/ .h3 { font-size: clamp(25px, 2.5vw, 36px); } }
 .h1 b, .h2 b, .h3 b, .bold { font-weight: 700; }
 .accent { color: var(--blue); }
 .lead { font-size: 18px; line-height: 1.5; color: var(--grey); }
@@ -80,8 +84,8 @@ input { font: inherit; }
 .small { font-size: 13px; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-2); }
 @media (max-width: 760px) {
-  .h1 { font-size: 44px; }
-  .h2 { font-size: 36px; }
+  .h1 { font-size: clamp(33px, 11.28vw, 44px); }
+  .h2 { font-size: clamp(27px, 9.23vw, 36px); }
   .h3 { font-size: 26px; }
   .lead { font-size: 16px; }
 }
@@ -175,6 +179,7 @@ input { font: inherit; }
 .m-menu__close { width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 18px; }
 .m-menu__links { margin-top: 36px; display: flex; flex-direction: column; gap: 6px; }
 .m-menu__links a { font-size: 30px; font-weight: 300; letter-spacing: -0.03em; padding: 6px 0; }
+@media (min-width: 761px) { /*fluid*/ .m-menu__links a { font-size: clamp(21px, 2.08vw, 30px); } }
 .m-menu__label { margin-top: 28px; }
 .m-menu__services { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
 .m-menu__services a { font-size: 18px; padding: 5px 0; }
@@ -253,8 +258,8 @@ html.static [data-reveal], html.no-js [data-reveal] { opacity: 1; transform: non
   :root { --pad: 16px; }
   main section { overflow-x: clip; }
   main h1, main h2, main h3, main p, main li, main a, main span { overflow-wrap: break-word; }
-  .h1 { font-size: 38px; }
-  .h2 { font-size: 30px; }
+  .h1 { font-size: clamp(28px, 10vw, 38px); }
+  .h2 { font-size: clamp(22px, 7.89vw, 30px); }
   .site-header__inner { padding-left: 10px; }
   .m-actions .btn { padding: 10px 12px; }
 }
@@ -327,7 +332,7 @@ span.sq { flex: none; width: 8px !important; height: 8px !important; margin: 0 3
 @media (max-width: 760px) {
   .cta-sec { padding: 56px 0 10px; }
   .cta { grid-template-columns: 1fr; gap: 20px; padding: 24px; border-radius: 28px; background-image: url("../img/5137e64ab7aaf6.png"); }
-  .cta__title { margin-top: 16px; font-size: 34px; line-height: 1.08; }
+  .cta__title { margin-top: 16px; font-size: clamp(26px, 8.72vw, 34px); line-height: 1.08; }
   .cta__txt { margin-top: 14px; font-size: 15px; }
   .cta__btns { margin-top: 22px; width: 100%; }
   .cta__btn { width: 100%; justify-content: center; }
@@ -363,3 +368,13 @@ span.sq { flex: none; width: 8px !important; height: 8px !important; margin: 0 3
 
 /* Фото нельзя перетащить, выделить и сохранить долгим нажатием (main.js блокирует ещё и правую кнопку) */
 img, video, picture, svg image { -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* ---------- страховка адаптива: текст никогда не вылезает из своего блока ----------
+   Длинная фраза, склеенная неразрывными пробелами (build.py typograph), или длинное слово
+   переносятся, если не помещаются в строку. На ширине до 1180 px слова в подзаголовках
+   и коротких подписях переносятся по слогам — так узкие карточки сжимаются, а не распирают раскладку. */
+h1, h2, h3, h4, h5, p, li, dd, dt, figcaption, blockquote, td, th, label { overflow-wrap: break-word; }
+:where(h1, h2, h3, h4, h5, p, dd, dt, figcaption, blockquote) { max-width: 100%; }
+@media (max-width: 1180px) {
+  h4, h5, dd, dt { -webkit-hyphens: auto; hyphens: auto; }
+}

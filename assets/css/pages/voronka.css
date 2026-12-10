@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Интенсив «Воронка с нуля» — лендинг в брендбуке сайта
    Фон #ebebeb, белые карточки, Manrope (тонкий + жирный), синий #0061FE.
@@ -89,6 +90,7 @@
 .vr-author__row--blue { background: var(--blue); color: #fff; }
 .vr-author__text { padding: 36px; display: flex; flex-direction: column; gap: 20px; }
 .vr-author__cap { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .vr-author__cap { font-size: clamp(21px, 2.08vw, 30px); } }
 .vr-author ul { display: flex; flex-direction: column; gap: 12px; }
 .vr-author li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.5; }
 .vr-author li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
@@ -132,6 +134,7 @@
 .vr-extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .vr-extra__card { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 28px; background: #fff; }
 .vr-extra__n { font-size: 40px; font-weight: 200; letter-spacing: -0.04em; line-height: 1; color: var(--blue); }
+@media (min-width: 761px) { /*fluid*/ .vr-extra__n { font-size: clamp(28px, 2.78vw, 40px); } }
 .vr-extra__card h3 { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 .vr-extra__card p { font-size: 15px; line-height: 1.5; color: var(--grey); }
 .vr-extra__card ul { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
@@ -150,7 +153,9 @@
 .vr-case__ava { position: absolute; top: -52px; left: 50%; width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; overflow: hidden; border: 5px solid #ebebeb; background: #fff; }
 .vr-case__ava img { width: 100%; height: 100%; object-fit: cover; }
 .vr-case__num { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--blue); }
+@media (min-width: 761px) { /*fluid*/ .vr-case__num { font-size: clamp(21px, 2.08vw, 30px); } }
 .vr-cases--money .vr-case__num { font-size: 34px; color: var(--acc); }
+@media (min-width: 761px) { /*fluid*/ .vr-cases--money .vr-case__num { font-size: clamp(24px, 2.36vw, 34px); } }
 .vr-case__unit { font-size: 13px; font-weight: 600; color: var(--ink); }
 .vr-case__who { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); width: 100%; font-size: 14px; font-weight: 700; }
 .vr-case__txt { font-size: 13px; line-height: 1.45; color: var(--grey); }
@@ -164,10 +169,12 @@
 .vr-calc__flow { display: flex; align-items: stretch; gap: 10px; }
 .vr-calc__flow > div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 22px 18px; border-radius: 22px; background: var(--card-2); }
 .vr-calc__flow b { font-size: 40px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+@media (min-width: 761px) { /*fluid*/ .vr-calc__flow b { font-size: clamp(28px, 2.78vw, 40px); } }
 .vr-calc__flow span { font-size: 13px; line-height: 1.35; color: var(--grey); }
 .vr-calc__flow i { align-self: center; font-style: normal; font-size: 20px; color: var(--blue); }
 .vr-calc__flow > div.is-acc { background: var(--acc); color: #fff; }
 .vr-calc__flow > div.is-acc b { font-weight: 800; font-size: 32px; }
+@media (min-width: 761px) { /*fluid*/ .vr-calc__flow > div.is-acc b { font-size: clamp(22px, 2.22vw, 32px); } }
 .vr-calc__flow > div.is-acc span { color: rgba(255, 255, 255, .88); }
 
 /* ---------- 11 Тариф ---------- */
@@ -180,6 +187,7 @@
 .vr-ticket__list span { font-size: 15px; line-height: 1.5; color: var(--grey); }
 .vr-ticket__r { display: flex; flex-direction: column; gap: 16px; padding: 36px; border-radius: 32px; background: var(--blue); color: #fff; }
 .vr-ticket__price { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+@media (min-width: 761px) { /*fluid*/ .vr-ticket__price { font-size: clamp(38px, 4.44vw, 64px); } }
 .vr-ticket__r ul { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .25); border-bottom: 1px solid rgba(255, 255, 255, .25); }
 .vr-ticket__r li { position: relative; padding-left: 20px; font-size: 15px; }
 .vr-ticket__r li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
@@ -219,12 +227,12 @@
 /* ---------- Телефон ---------- */
 @media (max-width: 760px) {
   .vr-head { margin-bottom: 24px; gap: 14px; }
-  .vr-h2 { font-size: 30px; }
+  .vr-h2 { font-size: clamp(22px, 7.69vw, 30px); }
   .vr-sub { font-size: 15px; }
   .vr-hero { padding: 20px 0 40px; }
   .vr-hero__row { grid-template-columns: 1fr; gap: 32px; }
   .vr-anchors { margin-bottom: 22px; }
-  .vr-h1 { font-size: 56px; }
+  .vr-h1 { font-size: clamp(42px, 14.36vw, 56px); }
   .vr-hero__lead { font-size: 16px; margin-top: 18px; }
   .vr-hero__btns, .vr-hero__btns .btn { width: 100%; justify-content: center; }
   .vr-hero__media { width: 100%; }
@@ -259,7 +267,7 @@
   .vr-calc__flow { flex-direction: column; }
   .vr-calc__flow i { transform: rotate(90deg); }
   .vr-ticket__l, .vr-ticket__r { padding: 22px; border-radius: 24px; }
-  .vr-ticket__price { font-size: 52px; }
+  .vr-ticket__price { font-size: clamp(39px, 13.33vw, 52px); }
   .vr-quote { margin-top: 40px; font-size: 28px; }
   .vr-faq .faq details { padding: 16px 18px; }
   .vr-faq .faq summary { font-size: 16px; }

@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Общие стили статей (подключается через @import из
    article-marketing-thinking.css, article-commercial-proposal.css,
@@ -15,6 +16,7 @@
 .ar-meta .chip { font-size: 13px; }
 .ar-meta__time { font-size: 14px; color: var(--grey-2); line-height: normal; }
 .ar-title { font-size: 64px; font-weight: 300; line-height: 1.04; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .ar-title { font-size: clamp(38px, 4.44vw, 64px); } }
 .ar-title b { font-weight: 700; }
 .ar-lead { display: flex; gap: 20px; }
 .ar-lead::before { content: ""; flex: none; width: 4px; border-radius: 2px; background: var(--blue); }
@@ -28,7 +30,7 @@
 .ar-float__label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); line-height: normal; }
 .ar-float__label--grey { color: var(--grey-2); }
 .ar-float__text { margin-top: 6px; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.ar-flow { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.ar-flow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }
 .ar-flow span { background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; line-height: normal; white-space: nowrap; }
 .ar-flow span.is-blue { background: var(--blue); color: #fff; }
 .ar-flow img { width: 12px; height: 12px; flex: none; }
@@ -37,7 +39,7 @@
 .ar-body { padding: 0 0 110px; }
 .ar-body--top { padding-top: 110px; }
 .ar-body__grid { display: flex; align-items: flex-start; gap: 160px; }
-.ar-aside { position: sticky; top: 96px; flex: none; width: 360px; display: flex; flex-direction: column; gap: 16px; }
+.ar-aside { position: sticky; top: 96px; flex: 0 1 auto; min-width: 0; width: 360px; display: flex; flex-direction: column; gap: 16px; }
 .ar-text { flex: 0 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 56px; }
 
 .ar-toc { background: #fff; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
@@ -68,6 +70,7 @@
 .ar-sec__head::before { content: ""; height: 1px; background: #dadada; }
 .ar-sec__num { font-size: 13px; font-weight: 600; color: var(--blue); line-height: normal; }
 .ar-h2 { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+@media (min-width: 761px) { /*fluid*/ .ar-h2 { font-size: clamp(22px, 2.22vw, 32px); } }
 .ar-p { font-size: 18px; line-height: 1.65; color: #2e2e2e; }
 .ar-p--key { font-weight: 500; color: var(--ink); }
 .ar-p b { font-weight: 700; color: var(--ink); }
@@ -112,11 +115,13 @@
 .ar-case__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .ar-case__nums div { background: var(--card-2); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-height: 100px; }
 .ar-case__nums b { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; line-height: normal; }
+@media (min-width: 761px) { /*fluid*/ .ar-case__nums b { font-size: clamp(24px, 2.36vw, 34px); } }
 .ar-case__nums span { font-size: 13px; color: var(--grey); line-height: normal; }
 
 /* крупная цифра на тёмном */
 .ar-bignum { background: var(--ink); color: #fff; border-radius: 24px; padding: 28px; display: flex; align-items: center; gap: 28px; }
 .ar-bignum__val { flex: none; font-size: 64px; font-weight: 300; letter-spacing: -0.03em; line-height: normal; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .ar-bignum__val { font-size: clamp(38px, 4.44vw, 64px); } }
 .ar-bignum__label { font-size: 12px; font-weight: 600; letter-spacing: .05em; color: #8fb6ff; line-height: normal; }
 .ar-bignum p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .85); }
 
@@ -127,6 +132,7 @@
 .ar-quote__card { max-width: 880px; background: #fff; border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 20px; }
 .ar-quote__label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); line-height: normal; }
 .ar-quote blockquote { margin: 0; font-size: 46px; font-weight: 300; line-height: 1.18; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .ar-quote blockquote { font-size: clamp(28px, 3.19vw, 46px); } }
 .ar-quote blockquote b { font-weight: 700; }
 .ar-quote__author { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--grey); line-height: normal; }
 .ar-quote__author::before { content: ""; width: 24px; height: 2px; background: var(--blue); }
@@ -141,8 +147,9 @@
 .ar-island__head .badge { padding: 5px 5px 5px 6px; }
 .ar-island__head .badge .count { padding: 4px 10px; }
 .ar-island__title { font-size: 56px; font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .ar-island__title { font-size: clamp(34px, 3.89vw, 56px); } }
 .ar-island__title b { font-weight: 700; }
-.ar-island__note { flex: none; width: 320px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.ar-island__note { flex: 0 1 auto; min-width: 0; width: 320px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
 
 .ar-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .ar-check { display: flex; align-items: flex-start; gap: 16px; padding: 26px; border-radius: 24px; background: rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -173,6 +180,7 @@
 .ar-sub__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 12px; font-weight: 600; line-height: normal; }
 .ar-sub__chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .ar-sub h2 { font-size: 34px; font-weight: 300; line-height: 1.12; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .ar-sub h2 { font-size: clamp(24px, 2.36vw, 34px); } }
 .ar-sub h2 b { font-weight: 700; }
 .ar-sub p { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .85); }
 .ar-sub .btn--white { color: var(--blue); }
@@ -181,6 +189,7 @@
 
 .ar-also-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .ar-also-head h2 { font-size: 44px; font-weight: 300; letter-spacing: -0.02em; line-height: normal; }
+@media (min-width: 761px) { /*fluid*/ .ar-also-head h2 { font-size: clamp(26px, 3.06vw, 44px); } }
 .ar-also-head h2 b { font-weight: 700; }
 .ar-also-head p { font-size: 15px; color: var(--grey); padding-bottom: 8px; }
 .ar-also { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -202,6 +211,7 @@
 .ar-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; line-height: normal; }
 .ar-final__chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .ar-final h2 { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .ar-final h2 { font-size: clamp(37px, 4.31vw, 62px); } }
 .ar-final h2 b { font-weight: 700; }
 .ar-final__text > p { margin-top: 19px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .ar-final__btn { display: none !important; }
@@ -211,7 +221,7 @@
 .ar-final .tg-form .btn img { width: 11px; height: 11px; transition: transform .2s ease; }
 .ar-final .tg-form .btn:hover img { transform: translate(2px, -2px); }
 
-.ar-report { flex: none; align-self: flex-start; margin-top: 8px; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.ar-report { flex: 0 1 auto; min-width: 0; align-self: flex-start; margin-top: 8px; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .ar-report__title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: normal; }
 .ar-report__sub { margin-top: 2px; padding-bottom: 6px; font-size: 12px; color: var(--grey); line-height: normal; }
 .ar-report__row { display: flex; justify-content: space-between; align-items: center; background: var(--card-2); border-radius: 14px; padding: 11px 14px; }
@@ -234,10 +244,13 @@
   .ar-case__nums b { font-size: 26px; white-space: nowrap; }
   .ar-bignum { flex-direction: column; align-items: flex-start; gap: 10px; }
   .ar-bignum__val { font-size: 52px; }
+@media (min-width: 761px) { /*fluid*/ .ar-bignum__val { font-size: clamp(31px, 4.73vw, 52px); } }
   .ar-compare__head, .ar-compare__row { gap: 8px; }
   .ar-cell { padding: 12px; font-size: 14px; }
   .ar-title { font-size: 52px; }
+@media (min-width: 761px) { /*fluid*/ .ar-title { font-size: clamp(31px, 4.73vw, 52px); } }
   .ar-island__title { font-size: 46px; }
+@media (min-width: 761px) { /*fluid*/ .ar-island__title { font-size: clamp(28px, 4.18vw, 46px); } }
   .ar-author-row { grid-template-columns: 1fr; }
   .ar-final__box { flex-direction: column; }
   .ar-report { width: 100%; max-width: 470px; }
@@ -246,7 +259,7 @@
 /* ---------- мобилка (макет 390) ---------- */
 @media (max-width: 760px) {
   .ar-hero { margin-top: -68px; padding: 92px 0 56px; }
-  .ar-title { font-size: 38px; }
+  .ar-title { font-size: clamp(28px, 9.74vw, 38px); }
   .ar-lead { gap: 14px; }
   .ar-lead p { font-size: 18px; }
   .ar-float { padding: 14px; }
@@ -279,7 +292,7 @@
   .ar-case__nums div { min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 12px 16px; }
   .ar-case__nums b { font-size: 26px; }
   .ar-bignum { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; }
-  .ar-bignum__val { font-size: 48px; }
+  .ar-bignum__val { font-size: clamp(36px, 12.31vw, 48px); }
 
   .ar-quote { padding: 240px 0 20px; }
   .ar-quote__card { padding: 24px; gap: 14px; border-radius: 22px; }
@@ -289,7 +302,7 @@
   .ar-island .container { gap: 28px; }
   .ar-island__head { flex-direction: column; align-items: flex-start; gap: 14px; }
   .ar-island__head > div { gap: 14px; }
-  .ar-island__title { font-size: 34px; }
+  .ar-island__title { font-size: clamp(26px, 8.72vw, 34px); }
   .ar-island__note { width: auto; font-size: 14px; }
   .ar-checks { grid-template-columns: 1fr; }
   .ar-check { padding: 18px; }
@@ -306,7 +319,7 @@
   .ar-author__btns .btn--outline { padding: 12.5px 19.5px; }
   .ar-sub { padding: 22px; }
   .ar-sub h2 { font-size: 28px; }
-  .ar-also-head h2 { font-size: 30px; }
+  .ar-also-head h2 { font-size: clamp(22px, 7.69vw, 30px); }
   .ar-also-head p { display: none; }
   .ar-also { grid-template-columns: 1fr; }
   .ar-card { padding: 16px 16px 22px; }
@@ -317,7 +330,7 @@
   .ar-final { padding: 56px 0 10px; }
   .ar-final__box { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
   .ar-final__chip { font-size: 11px; }
-  .ar-final h2 { margin-top: 16px; font-size: 34px; line-height: 1.08; letter-spacing: -0.03em; }
+  .ar-final h2 { margin-top: 16px; font-size: clamp(26px, 8.72vw, 34px); line-height: 1.08; letter-spacing: -0.03em; }
   .ar-final__text > p { margin-top: 16px; font-size: 15px; }
   .ar-final .tg-form { display: none; }
   .ar-final__btn { display: flex !important; margin-top: 16px; width: 100%; padding: 15px 20px; font-size: 16px; color: var(--blue); }
@@ -331,3 +344,35 @@
 }
 .ar-p--ink { color: var(--ink); }
 .ar-title, .ar-island__title, .ar-final h2, .ar-quote blockquote, .ar-h2, .ar-also-head h2 { text-wrap: balance; }
+
+/* схема в плашке на фото всегда в одну строку: на узких телефонах плашки компактнее */
+@media (max-width: 420px) {
+  .ar-float .ar-flow { gap: 4px; }
+  .ar-float .ar-flow span { padding: 6px 8px; font-size: 11px; }
+  .ar-float .ar-flow img { width: 10px; height: 10px; }
+}
+@media (max-width: 350px) {
+  .ar-float.ar-float { padding: 12px; }
+  .ar-float .ar-flow { gap: 3px; }
+  .ar-float .ar-flow span { padding: 5px 7px; font-size: 10.5px; }
+}
+
+/* схема-цепочка: в одну строку, а если места мало — столбиком со стрелками вниз (без висящих стрелок) */
+.ar-chain { container-type: inline-size; }
+@container (max-width: 590px) {
+  .ar-chain__row { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 6px; }
+  .ar-chain__row img { transform: rotate(90deg); margin-left: 18px; }
+}
+/* хлебные крошки на телефоне: название статьи и так в заголовке ниже — без него нет висящей «/» */
+@media (max-width: 760px) {
+  .ar-crumbs [aria-current], .ar-crumbs > span:nth-last-child(2) { display: none; }
+}
+
+/* оглавление сбоку не сжимается; на ширине до 1000 px — над текстом, как на телефоне */
+.ar-aside { flex-shrink: 0; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .ar-body__grid { flex-direction: column; align-items: stretch; gap: 32px; }
+  .ar-aside { position: static; width: 100%; gap: 12px; }
+  .ar-aside--repeat, .ar-share { display: none; }
+  .ar-text { flex: none; width: 100%; }
+}

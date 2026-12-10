@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Кейс NotJustWall (Figma 169:2 / 169:445)
    Первая часть файла — общий каркас страниц кейсов (cs-*):
@@ -22,6 +23,7 @@
 
 .cs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; }
 .cs-h2 { font-size: 58px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-h2 { font-size: clamp(35px, 4.03vw, 58px); } }
 .cs-h2 b { font-weight: 700; }
 .cs-lead { font-size: 17px; line-height: 1.45; color: var(--grey); }
 .cs-body { margin-top: 44px; }
@@ -40,6 +42,7 @@
 .cs-hero__row { margin-top: 28px; display: flex; align-items: center; gap: 40px; }
 .cs-hero__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .cs-h1 { font-size: 64px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(38px, 4.44vw, 64px); } }
 .cs-h1 b { font-weight: 700; }
 .cs-hero__p { font-size: 18px; line-height: 1.5; color: var(--grey); }
 .cs-btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -82,13 +85,14 @@
 .cs-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; }
 .cs-final__chip img { width: 6px; height: 6px; }
 .cs-final__title { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .cs-final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .cs-final__title b { font-weight: 700; }
 .cs-final__lead { margin-top: 20px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .cs-final .tg-form { margin-top: 28px; width: 470px; max-width: 100%; padding: 6px 6px 6px 20px; }
 .cs-final .tg-form input { font-size: 14px; }
 .cs-final .tg-form .btn { padding: 12px 18px; font-size: 14px; }
 .cs-final__btn { display: none; margin-top: 4px; }
-.cs-report { flex: none; align-self: flex-start; margin-top: 8px; margin-right: 0; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.cs-report { flex: 0 1 auto; min-width: 0; align-self: flex-start; margin-top: 8px; margin-right: 0; width: 384px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .cs-report__head { padding-bottom: 6px; }
 .cs-report__title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .cs-report__sub { margin-top: 2px; font-size: 12px; color: var(--grey); }
@@ -103,8 +107,10 @@
 
 @media (max-width: 1100px) and (min-width: 761px) {
   .cs-h1 { font-size: 52px; }
+@media (min-width: 761px) { /*fluid*/ .cs-h1 { font-size: clamp(31px, 4.73vw, 52px); } }
   .cs-final { padding: 44px; }
   .cs-final__title { font-size: 50px; }
+@media (min-width: 761px) { /*fluid*/ .cs-final__title { font-size: clamp(30px, 4.55vw, 50px); } }
   .cs-report { width: 340px; }
 }
 @media (max-width: 960px) and (min-width: 761px) {
@@ -116,13 +122,13 @@
   .cs-hero { margin-top: -68px; padding: 104px 0 56px; }
   .cs-hero__row { margin-top: 18px; flex-direction: column; align-items: stretch; gap: 28px; }
   .cs-hero__text { gap: 16px; }
-  .cs-h1 { font-size: 38px; }
+  .cs-h1 { font-size: clamp(28px, 9.74vw, 38px); }
   .cs-hero__p { font-size: 15px; }
   .cs-float b { font-size: 17px; }
   .cs-float--logo b { font-size: 15px; }
   .cs-crumbs { font-size: 13px; }
   .cs-head { gap: 14px; }
-  .cs-h2 { font-size: 34px; }
+  .cs-h2 { font-size: clamp(26px, 8.72vw, 34px); }
   .cs-lead { font-size: 15px; }
   .cs-body { margin-top: 28px; }
 
@@ -140,7 +146,7 @@
   .cs-final { flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; min-height: 0; }
   .cs-final__text { gap: 16px; max-width: none; }
   .cs-final__chip { font-size: 11px; }
-  .cs-final__title { margin-top: 0; font-size: 34px; line-height: 1.08; }
+  .cs-final__title { margin-top: 0; font-size: clamp(26px, 8.72vw, 34px); line-height: 1.08; }
   .cs-final__lead { margin-top: 0; font-size: 15px; }
   .cs-final .tg-form { display: none; }
   .cs-final__btn { display: flex; width: 100%; padding: 15px 20px; font-size: 16px; color: var(--blue); }
@@ -162,8 +168,10 @@
 .njw-hero__inner { position: relative; z-index: 1; }
 .njw-hero__text { margin-top: 26px; width: 640px; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .njw-hero__num { font-size: 120px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; }
+@media (min-width: 761px) { /*fluid*/ .njw-hero__num { font-size: clamp(72px, 8.33vw, 120px); } }
 .njw-hero__num b, .njw-hero__sub b { font-weight: 700; }
 .njw-hero__sub { font-size: 36px; font-weight: 300; line-height: 1.12; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .njw-hero__sub { font-size: clamp(25px, 2.5vw, 36px); } }
 .njw-hero__p { font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .78); }
 .njw-hero__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .njw-hero__btns .btn { padding: 13px 20px; }
@@ -193,7 +201,7 @@
 
 /* 02 Коротко о проекте */
 .njw-about { display: flex; gap: 40px; align-items: flex-start; }
-.njw-about .cs-head { flex: none; width: 420px; }
+.njw-about .cs-head { flex: 0 1 auto; min-width: 0; width: 420px; }
 
 /* 03 Было / стало */
 .njw-ba { display: flex; align-items: stretch; gap: 16px; }
@@ -232,10 +240,12 @@
 .njw-reels__row { display: flex; gap: 16px; align-items: flex-start; }
 .njw-reels__big { flex: 1; min-width: 0; padding: 8px 0; color: #fff; }
 .njw-reels__big b { display: block; font-size: 150px; font-weight: 200; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .njw-reels__big b { font-size: clamp(90px, 10.42vw, 150px); } }
 .njw-reels__big span { display: block; margin-top: 8px; font-size: 20px; font-weight: 500; color: rgba(255, 255, 255, .8); }
 .njw-reels__grid { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 592px; }
 .njw-gstat { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 22px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; }
 .njw-gstat b { font-size: 40px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.37; }
+@media (min-width: 761px) { /*fluid*/ .njw-gstat b { font-size: clamp(28px, 2.78vw, 40px); } }
 .njw-gstat span { font-size: 13px; font-weight: 500; line-height: 1.4; color: rgba(255, 255, 255, .72); }
 
 /* 06 Деньги клиента */
@@ -244,14 +254,18 @@
 .njw-check { flex: none; width: 66%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 36px; border-radius: 28px; color: #fff; background: var(--blue) center / cover no-repeat; }
 .njw-check__nums { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .njw-check__was { font-size: 72px; font-weight: 300; letter-spacing: -0.04em; color: rgba(255, 255, 255, .7); line-height: 1.37; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .njw-check__was { font-size: clamp(43px, 5vw, 72px); } }
 .njw-check__now { font-size: 84px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.37; white-space: nowrap; }
+@media (min-width: 761px) { /*fluid*/ .njw-check__now { font-size: clamp(50px, 5.83vw, 84px); } }
 .njw-check__nums img { width: 36px; height: 36px; }
 .njw-check p { font-size: 17px; line-height: 1.45; color: rgba(255, 255, 255, .85); }
 .njw-mcard { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 28px; border-radius: 28px; background: #fff; }
 .njw-mcard__big { font-size: 56px; font-weight: 300; letter-spacing: -0.04em; line-height: 1.37; }
+@media (min-width: 761px) { /*fluid*/ .njw-mcard__big { font-size: clamp(34px, 3.89vw, 56px); } }
 .njw-mcard__note { margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--grey); }
-.njw-rec { flex: none; width: 288px; justify-content: flex-start; }
+.njw-rec { flex: 0 1 auto; min-width: 0; width: 288px; justify-content: flex-start; }
 .njw-rec .njw-mcard__big { font-size: 44px; }
+@media (min-width: 761px) { /*fluid*/ .njw-rec .njw-mcard__big { font-size: clamp(26px, 3.06vw, 44px); } }
 .njw-rec .njw-mcard__note { margin-top: 0; font-size: 14px; line-height: 1.4; }
 .njw-geo { justify-content: flex-start; gap: 14px; }
 .njw-geo__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -270,6 +284,7 @@
 .bg-video::-webkit-media-controls, .bg-video::-webkit-media-controls-start-playback-button, .bg-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 .njw-quote__card { position: absolute; left: 40px; top: 196px; width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 36px; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px rgba(0, 0, 0, .18); }
 .njw-quote__card blockquote { margin: 0; font-size: 34px; font-weight: 300; line-height: 1.18; letter-spacing: -0.02em; }
+@media (min-width: 761px) { /*fluid*/ .njw-quote__card blockquote { font-size: clamp(24px, 2.36vw, 34px); } }
 .njw-quote__card blockquote b { font-weight: 700; }
 .njw-quote__by { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--grey); }
 .njw-quote__by img { width: 32px; height: 32px; border-radius: 50%; }
@@ -277,6 +292,7 @@
 /* ---------- 1024 и уже ---------- */
 @media (max-width: 1200px) and (min-width: 761px) {
   .njw-hero__num { font-size: 104px; }
+@media (min-width: 761px) { /*fluid*/ .njw-hero__num { font-size: clamp(62px, 8.67vw, 104px); } }
   .njw-hero__text { width: 560px; }
   .njw-hero__stats { grid-template-columns: repeat(2, 1fr); }
   .njw-about .cs-head { width: 340px; }
@@ -284,14 +300,20 @@
   .njw-steps { grid-template-columns: repeat(2, 1fr); }
   .njw-step__line::after { display: none; }
   .njw-reels__big b { font-size: 112px; }
+@media (min-width: 761px) { /*fluid*/ .njw-reels__big b { font-size: clamp(67px, 9.33vw, 112px); } }
   .njw-reels__grid .njw-gstat { padding: 20px; }
   .njw-reels__grid .njw-gstat b { font-size: 32px; }
+@media (min-width: 761px) { /*fluid*/ .njw-reels__grid .njw-gstat b { font-size: clamp(22px, 2.67vw, 32px); } }
   .njw-check { width: 62%; padding: 30px; }
   .njw-check__was { font-size: 52px; }
+@media (min-width: 761px) { /*fluid*/ .njw-check__was { font-size: clamp(31px, 4.33vw, 52px); } }
   .njw-check__now { font-size: 60px; }
+@media (min-width: 761px) { /*fluid*/ .njw-check__now { font-size: clamp(36px, 5vw, 60px); } }
   .njw-mcard__big { font-size: 44px; }
+@media (min-width: 761px) { /*fluid*/ .njw-mcard__big { font-size: clamp(26px, 3.67vw, 44px); } }
   .njw-rec { width: 220px; }
   .njw-rec .njw-mcard__big { font-size: 36px; }
+@media (min-width: 761px) { /*fluid*/ .njw-rec .njw-mcard__big { font-size: clamp(25px, 3vw, 36px); } }
 }
 @media (max-width: 960px) and (min-width: 761px) {
   .njw-float--geo { display: none; } /* на узком планшете ей негде встать, не заезжая на заголовок; география есть в фактах ниже */
@@ -307,7 +329,7 @@
 @media (max-width: 760px) {
   .njw-hero { margin-top: -68px; padding: 104px 0 56px; }
   .njw-hero__text { margin-top: 18px; gap: 16px; }
-  .njw-hero__num { font-size: 60px; }
+  .njw-hero__num { font-size: clamp(45px, 15.38vw, 60px); }
   .njw-hero__sub { font-size: 24px; }
   .njw-hero__p { font-size: 15px; }
   .njw-hero__stats { margin-top: 20px; grid-template-columns: 1fr 1fr; }
@@ -337,7 +359,7 @@
   .njw-step__card h3 { font-size: 18px; }
 
   .njw-reels__row { flex-direction: column; gap: 12px; }
-  .njw-reels__big b { font-size: 72px; }
+  .njw-reels__big b { font-size: clamp(54px, 18.46vw, 72px); }
   .njw-reels__big span { font-size: 16px; }
   .njw-reels__grid { width: 100%; }
   .njw-gstat { padding: 16px; border-radius: 18px; }
@@ -347,14 +369,14 @@
   .njw-money__row { flex-direction: column; gap: 12px; }
   .njw-check { width: 100%; padding: 24px; border-radius: 24px; }
   .njw-check__nums { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .njw-check__was { font-size: 44px; }
-  .njw-check__now { font-size: 52px; }
+  .njw-check__was { font-size: clamp(33px, 11.28vw, 44px); }
+  .njw-check__now { font-size: clamp(39px, 13.33vw, 52px); }
   .njw-check__nums img { width: 24px; height: 24px; transform: rotate(90deg); }
   .njw-check p { font-size: 15px; }
   .njw-mcard { padding: 20px; border-radius: 24px; gap: 8px; justify-content: flex-start; }
-  .njw-mcard__big { font-size: 40px; }
+  .njw-mcard__big { font-size: clamp(30px, 10.26vw, 40px); }
   .njw-rec { width: 100%; gap: 10px; }
-  .njw-rec .njw-mcard__big { font-size: 36px; }
+  .njw-rec .njw-mcard__big { font-size: clamp(27px, 9.23vw, 36px); }
   .njw-geo { gap: 14px; }
 
   .njw-quote { height: 480px; border-radius: 24px; }

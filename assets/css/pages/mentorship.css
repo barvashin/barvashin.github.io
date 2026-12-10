@@ -1,3 +1,4 @@
+/*fluid*/
 /* =========================================================
    Наставничество — mentorship.html
    Figma: десктоп 160:3417, мобилка 160:4037
@@ -8,6 +9,7 @@
 main .btn--outline { padding: 13px 22px; }
 .mt-eyebrow { font-size: 15px; font-weight: 600; color: var(--blue); }
 .mt-h2 { font-size: 58px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; color: var(--ink); }
+@media (min-width: 761px) { /*fluid*/ .mt-h2 { font-size: clamp(35px, 4.03vw, 58px); } }
 .mt-h2 b { font-weight: 700; display: block; }
 .mt-h2--white { color: #fff; }
 .mt-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
@@ -37,8 +39,9 @@ main .btn--outline { padding: 13px 22px; }
 .mt-crumbs { font-size: 14px; font-weight: 500; color: #8c8c8c; }
 .mt-crumbs span:last-child { color: var(--ink); }
 .mt-hero__row { margin-top: 36px; display: flex; align-items: center; justify-content: space-between; }
-.mt-hero__text { width: 660px; flex: none; }
+.mt-hero__text { width: 660px; flex: 0 1 auto; min-width: 0; }
 .mt-hero__title { margin-top: 18px; font-size: 72px; font-weight: 300; line-height: 1.02; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .mt-hero__title { font-size: clamp(43px, 5vw, 72px); } }
 .mt-hero__title b { display: block; font-weight: 700; color: var(--blue); }
 .mt-hero__lead { margin-top: 26px; max-width: 540px; font-size: 18px; line-height: 1.5; color: var(--grey); }
 .mt-hero__btns { margin-top: 34px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -54,8 +57,9 @@ main .btn--outline { padding: 13px 22px; }
 
 /* ---------- 02 Принципы ---------- */
 .mt-principles__row { display: flex; gap: 40px; align-items: flex-start; }
-.mt-principles__head { width: 400px; flex: none; }
+.mt-principles__head { width: 400px; flex: 0 1 auto; min-width: 0; }
 .mt-bignum { font-size: 200px; font-weight: 200; line-height: .9; letter-spacing: -0.06em; color: var(--blue); }
+@media (min-width: 761px) { /*fluid*/ .mt-bignum { font-size: clamp(120px, 13.89vw, 200px); } }
 .mt-principles__head .mt-h2 { margin-top: 8px; }
 .mt-principles__head .mt-h2 b { display: inline; }
 .mt-principles__sub { margin-top: 16px; max-width: 320px; font-size: 17px; line-height: 1.5; color: var(--grey); }
@@ -65,6 +69,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-rule__bar { flex: none; width: 10px; border-radius: 5px; }
 .mt-rule__label { font-size: 13px; font-weight: 600; color: #8a8a8a; }
 .mt-rule__title { margin-top: 10px; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .mt-rule__title { font-size: clamp(21px, 2.08vw, 30px); } }
 .mt-rule__text { margin-top: 10px; max-width: 620px; font-size: 16px; line-height: 1.55; color: var(--grey); }
 
 /* ---------- 03 Мой путь ---------- */
@@ -96,12 +101,13 @@ main .btn--outline { padding: 13px 22px; }
 /* ---------- 04 Форматы ---------- */
 .mt-formats__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .mt-formats__title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 4px; font-size: 64px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .mt-formats__title { font-size: clamp(38px, 4.44vw, 64px); } }
 .mt-formats__title b { font-weight: 700; }
 .mt-formats__grp { display: inline-flex; align-items: center; gap: 16px; }
 .mt-formats__br { flex-basis: 100%; height: 0; }
 .mt-pill-photo { width: 150px; height: 64px; border-radius: 999px; object-fit: cover; }
 .mt-pill-num { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 1.37; }
-.mt-formats__sub { width: 300px; flex: none; font-size: 16px; line-height: 1.5; color: var(--grey); }
+.mt-formats__sub { width: 300px; flex: 0 1 auto; min-width: 0; font-size: 16px; line-height: 1.5; color: var(--grey); }
 
 .mt-format { display: flex; flex-direction: column; align-items: flex-start; }
 .mt-format--main { margin-top: 48px; }
@@ -109,12 +115,13 @@ main .btn--outline { padding: 13px 22px; }
 .mt-tab__num { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ink); }
 .mt-format__card { display: flex; flex-direction: column; gap: 14px; width: 100%; flex: 1; min-height: 378px; padding: 28px; background: #fff; border-radius: 0 28px 28px 28px; }
 .mt-format__card--main { flex-direction: row; gap: 48px; min-height: 0; padding: 16px 48px 16px 16px; }
-.mt-format__photo { position: relative; flex: none; width: 470px; height: 430px; border-radius: 20px; overflow: hidden; background: #d8d8d8; }
+.mt-format__photo { position: relative; flex: 0 1 auto; min-width: 0; width: 470px; height: 430px; border-radius: 20px; overflow: hidden; background: #d8d8d8; }
 .mt-format__photo > img { width: 100%; height: 100%; object-fit: cover; }
 .mt-format__badge { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 14px; background: #fff; border-radius: 999px; font-size: 14px; font-weight: 600; }
 .mt-format__badge img { width: 8px; height: 8px; }
 .mt-format__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 28px 0 20px; }
 .mt-format__title-lg { font-size: 36px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .mt-format__title-lg { font-size: clamp(25px, 2.5vw, 36px); } }
 .mt-format__desc-lg { max-width: 600px; font-size: 16px; line-height: 1.55; color: var(--grey); }
 .mt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .mt-chip { padding: 6px 12px; border-radius: 999px; background: #f1f1f1; font-size: 13px; font-weight: 500; }
@@ -130,6 +137,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-format__spacer { flex: 1; }
 .mt-format__line { height: 1px; background: #e1e1e1; }
 .mt-format__price { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.37; }
+@media (min-width: 761px) { /*fluid*/ .mt-format__price { font-size: clamp(24px, 2.36vw, 34px); } }
 .mt-format__note { font-size: 13px; color: #8a8a8a; }
 .mt-format .btn { align-self: flex-start; }
 .mt-format:hover .btn--outline { background: var(--blue-soft); }
@@ -139,7 +147,7 @@ main .btn--outline { padding: 13px 22px; }
 /* ---------- 05 Как устроена неделя ---------- */
 .mt-week__box { background: #0f1114; border-radius: 36px; padding: 64px 64px 72px; color: #fff; }
 .mt-week__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.mt-week__sub { width: 300px; flex: none; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.mt-week__sub { width: 300px; flex: 0 1 auto; min-width: 0; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
 .mt-week__stage { position: relative; margin-top: 40px; height: 560px; display: grid; grid-template-columns: repeat(4, 244px); justify-content: space-between; align-items: start; }
 .mt-sticker { width: 244px; height: 300px; padding: 24px 26px 26px; border-radius: 22px; box-shadow: 0 16px 36px rgba(0, 0, 0, .25); color: var(--ink); display: flex; flex-direction: column; gap: 10px; transform: rotate(var(--rot)); margin-top: var(--mt); position: relative; z-index: 1; }
 .ws-1 { --rot: 3deg; --mt: 26px; }
@@ -148,13 +156,16 @@ main .btn--outline { padding: 13px 22px; }
 .ws-4 { --rot: -3deg; --mt: 223px; }
 .mt-sticker__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: auto; }
 .mt-sticker__num { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.37; }
+@media (min-width: 761px) { /*fluid*/ .mt-sticker__num { font-size: clamp(28px, 3.19vw, 46px); } }
 .mt-sticker__chip { padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .14); font-size: 13px; font-weight: 500; }
 .mt-sticker h3 { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .mt-sticker h3 { font-size: clamp(21px, 2.08vw, 30px); } }
 .mt-sticker p { max-width: 192px; font-size: 15px; line-height: 1.5; }
 .mt-sticker--blue { color: #fff; }
 .mt-sticker--blue .mt-sticker__chip { background: rgba(255, 255, 255, .14); }
 .mt-x12 { position: absolute; left: 6px; top: 356px; display: flex; flex-direction: column; }
 .mt-x12 span { font-size: 150px; font-weight: 200; line-height: 1; letter-spacing: -0.06em; color: #fff; }
+@media (min-width: 761px) { /*fluid*/ .mt-x12 span { font-size: clamp(90px, 10.42vw, 150px); } }
 .mt-x12 small { font-size: 16px; color: rgba(255, 255, 255, .6); }
 
 /* ---------- 06 Сравнение ---------- */
@@ -203,6 +214,7 @@ main .btn--outline { padding: 13px 22px; }
 
 /* ---------- 08 Для кого ---------- */
 .mt-who__title { text-align: center; font-size: 96px; font-weight: 300; line-height: 1.04; letter-spacing: -0.05em; }
+@media (min-width: 761px) { /*fluid*/ .mt-who__title { font-size: clamp(58px, 6.67vw, 96px); } }
 .mt-who__title b { font-weight: 700; }
 .mt-persons { margin: 48px auto 0; padding: 0; list-style: none; display: flex; justify-content: center; }
 .mt-persons li { flex: none; width: 300px; height: 300px; margin-right: -24px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: var(--ink); position: relative; }
@@ -211,7 +223,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-persons small { font-size: 15px; font-weight: 600; opacity: .7; }
 .mt-persons b { width: 200px; font-size: 23px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 .mt-notfor { margin-top: 48px; display: flex; gap: 40px; padding: 36px 44px; border-radius: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='.75' y='.75' width='99.8%25' height='99.6%25' rx='27' fill='none' stroke='%230b0b0b' stroke-opacity='.3' stroke-width='1.5' stroke-dasharray='6 6'/%3E%3C/svg%3E"); }
-.mt-notfor__head { width: 300px; flex: none; }
+.mt-notfor__head { width: 300px; flex: 0 1 auto; min-width: 0; }
 .mt-notfor__head h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
 .mt-notfor__head p { margin-top: 8px; font-size: 15px; color: var(--grey); }
 .mt-notfor__list { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
@@ -225,6 +237,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-quote__card > *:not(img) { position: relative; z-index: 2; }
 .mt-quote__chip { padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 13px; font-weight: 600; }
 .mt-quote__card blockquote { margin: 0; max-width: 820px; font-size: 48px; font-weight: 300; line-height: 1.12; letter-spacing: -0.03em; }
+@media (min-width: 761px) { /*fluid*/ .mt-quote__card blockquote { font-size: clamp(29px, 3.33vw, 48px); } }
 .mt-quote__card blockquote b { font-weight: 700; }
 .mt-quote__card figcaption { display: flex; flex-direction: column; gap: 2px; }
 .mt-quote__card figcaption b { font-size: 16px; font-weight: 600; }
@@ -237,7 +250,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-faq__head .mt-h2 { max-width: 400px; }
 .mt-badge { padding-right: 5px; }
 .mt-badge .count { padding: 4px 10px; line-height: 1.37; }
-.mt-faq__list { width: 760px; flex: none; }
+.mt-faq__list { width: 760px; flex: 0 1 auto; min-width: 0; }
 .mt-faq__list details { border-radius: 20px; border: 1px solid #d9d9d9; }
 .mt-faq__list details[open] { border-color: transparent; }
 .mt-faq__list summary { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
@@ -254,13 +267,14 @@ main .btn--outline { padding: 13px 22px; }
 .mt-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; }
 .mt-final__chip i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .mt-final__title { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+@media (min-width: 761px) { /*fluid*/ .mt-final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .mt-final__title b { font-weight: 700; }
 .mt-final__lead { margin-top: 20px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
 .mt-final__form { margin-top: 54px; max-width: 470px; padding: 6px 6px 6px 20px; }
 .mt-final__form input { font-size: 14px; }
 .mt-final__form .btn { padding: 12px 18px; font-size: 14px; }
 .mt-final__tg { margin-top: 28px; padding: 15px 24px; font-size: 16px; color: var(--blue); }
-.mt-cheat { flex: none; width: 384px; margin-top: 8px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+.mt-cheat { flex: 0 1 auto; min-width: 0; width: 384px; margin-top: 8px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
 .mt-cheat__head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px; }
 .mt-cheat__head b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .mt-cheat__head span { font-size: 12px; color: var(--grey); }
@@ -283,8 +297,6 @@ main .btn--outline { padding: 13px 22px; }
   .mt-hero__row { flex-direction: column; align-items: flex-start; gap: 24px; }
   .mt-hero__text { width: 100%; }
   .mt-collage { align-self: center; }
-  .mt-path__row { flex-direction: column; align-items: flex-start; }
-  .mt-polaroids { align-self: center; }
   .mt-format__photo { width: 42%; height: auto; min-height: 430px; }
   .mt-format__card--main { gap: 32px; padding-right: 32px; }
   .mt-week__stage { height: auto; grid-template-columns: repeat(2, 244px); justify-content: space-around; row-gap: 32px; padding-bottom: 8px; }
@@ -301,6 +313,7 @@ main .btn--outline { padding: 13px 22px; }
 @media (max-width: 1100px) and (min-width: 761px) {
   .mt-principles__head { width: 280px; }
   .mt-bignum { font-size: 150px; }
+@media (min-width: 761px) { /*fluid*/ .mt-bignum { font-size: clamp(90px, 13.64vw, 150px); } }
   .mt-formats__head, .mt-week__head, .mt-sec-head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .mt-formats__grid { gap: 16px; }
   .mt-format__card { padding: 22px; }
@@ -310,6 +323,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-notfor { flex-direction: column; gap: 20px; }
   .mt-notfor__head { width: auto; }
   .mt-who__title { font-size: 72px; }
+@media (min-width: 761px) { /*fluid*/ .mt-who__title { font-size: clamp(43px, 6.55vw, 72px); } }
   .mt-fork { grid-template-columns: 120px 30px 1fr; }
   .mt-fork__start { width: 120px; height: 120px; font-size: 17px; }
   .mt-board { padding: 40px; }
@@ -317,6 +331,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-table th, .mt-table td { padding: 14px 12px; font-size: 14px; overflow-wrap: anywhere; }
   .mt-table thead th { font-size: 15px; }
   .mt-quote__card blockquote { font-size: 38px; }
+@media (min-width: 761px) { /*fluid*/ .mt-quote__card blockquote { font-size: clamp(27px, 3.45vw, 38px); } }
   .mt-final__text { flex-basis: 100%; max-width: none; }
   .mt-cheat { margin-top: 0; }
 }
@@ -327,7 +342,7 @@ main .btn--outline { padding: 13px 22px; }
 @media (max-width: 760px) {
   .mt-sec { padding-top: 56px; }
   .mt-eyebrow { font-size: 14px; }
-  .mt-h2 { font-size: 40px; }
+  .mt-h2 { font-size: clamp(30px, 10.26vw, 40px); }
   .mt-sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
   .mt-sec-head__sub { max-width: none !important; font-size: 15px; }
 
@@ -340,7 +355,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-hero::after { top: 856px; height: 200px; }
   .mt-crumbs { font-size: 13px; gap: 6px; }
   .mt-hero__row { margin-top: 14px; gap: 26px; }
-  .mt-hero__title { margin-top: 12px; font-size: 46px; }
+  .mt-hero__title { margin-top: 12px; font-size: clamp(34px, 11.79vw, 46px); }
   .mt-hero__title b { max-width: 240px; }
   .mt-hero__lead { margin-top: 18px; font-size: 16px; }
   .mt-hero__btns { margin-top: 22px; flex-direction: column; gap: 8px; width: 100%; }
@@ -355,7 +370,7 @@ main .btn--outline { padding: 13px 22px; }
   /* 02 */
   .mt-principles__row { flex-direction: column; gap: 12px; }
   .mt-principles__head { width: 100%; }
-  .mt-bignum { font-size: 120px; }
+  .mt-bignum { font-size: clamp(90px, 30.77vw, 120px); }
   .mt-principles__head .mt-h2 { margin-top: 6px; }
   .mt-principles__sub { margin-top: 10px; max-width: none; font-size: 15px; }
   .mt-rules { width: 100%; }
@@ -391,7 +406,7 @@ main .btn--outline { padding: 13px 22px; }
 
   /* 04 */
   .mt-formats__head { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .mt-formats__title { font-size: 44px; column-gap: 12px; row-gap: 2px; }
+  .mt-formats__title { font-size: clamp(33px, 11.28vw, 44px); column-gap: 12px; row-gap: 2px; }
   .mt-formats__grp { gap: 12px; }
   .mt-formats__forma { flex-basis: 100%; }
   .mt-formats__br { display: none; }
@@ -428,7 +443,7 @@ main .btn--outline { padding: 13px 22px; }
   /* 05 */
   .mt-week__box { border-radius: 28px; padding: 32px 24px 36px; }
   .mt-week__head { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .mt-h2--white { font-size: 40px; }
+  .mt-h2--white { font-size: clamp(30px, 10.26vw, 40px); }
   .mt-week__sub { width: auto; font-size: 15px; }
   .mt-week__stage { margin-top: 20px; height: auto; display: flex; flex-direction: column; gap: 12px; }
   .mt-sticker { width: 214px; height: 220px; padding: 18px 20px 20px; border-radius: 18px; gap: 8px; }
@@ -436,20 +451,20 @@ main .btn--outline { padding: 13px 22px; }
   .ws-2 { --rot: -2deg; --mt: 0px; margin-left: auto; margin-right: 6px; }
   .ws-3 { --rot: 2deg; --mt: 0px; margin-left: 6px; }
   .ws-4 { --rot: -2deg; --mt: 0px; margin-left: auto; margin-right: 6px; }
-  .mt-sticker__num { font-size: 36px; }
+  .mt-sticker__num { font-size: clamp(27px, 9.23vw, 36px); }
   .mt-sticker__chip { padding: 5px 10px; font-size: 11px; }
   .mt-sticker h3 { font-size: 24px; }
   .mt-sticker p { max-width: 174px; font-size: 13px; }
   .mt-x12 { display: none; }
 
   /* 06 */
-  .mt-compare .mt-h2 { font-size: 32px; }
+  .mt-compare .mt-h2 { font-size: clamp(24px, 8.21vw, 32px); }
   .mt-compare .mt-h2 b { display: inline; }
   .mt-cmp-cards.only-mobile { display: flex !important; }
 
   /* 07 */
   .mt-board { border-radius: 28px; padding: 28px 20px; }
-  .mt-board .mt-h2 { font-size: 36px; }
+  .mt-board .mt-h2 { font-size: clamp(27px, 9.23vw, 36px); }
   .mt-board .mt-h2 b { display: block; }
   .mt-board .mt-sec-head { gap: 10px; }
   .mt-fork { margin-top: 22px; display: flex; flex-direction: column; align-items: stretch; }
@@ -468,7 +483,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-fork__res small { font-size: 12px; }
 
   /* 08 */
-  .mt-who__title { font-size: 52px; }
+  .mt-who__title { font-size: clamp(39px, 13.33vw, 52px); }
   .mt-who__title b { display: block; }
   .mt-persons { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 181px); justify-content: center; column-gap: 0; row-gap: 0; }
   .mt-persons li { width: 181px; height: 181px; margin: 0; gap: 6px; }
@@ -495,7 +510,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-faq { padding: 56px 0 36px; background: url("../../img/961e475add5eef.png") right top / 100% auto no-repeat; }
   .mt-faq__row { gap: 14px; }
   .mt-faq__head { gap: 14px; }
-  .mt-faq__head .mt-h2 { font-size: 32px; }
+  .mt-faq__head .mt-h2 { font-size: clamp(24px, 8.21vw, 32px); }
   .mt-faq__head .mt-h2 b { display: block; }
   .mt-faq__list { gap: 8px; }
   .mt-faq__list details { padding: 16px 18px; }
@@ -508,7 +523,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-final { padding: 16px 0 10px; }
   .mt-final__box { flex-direction: column; align-items: stretch; gap: 16px; padding: 24px; min-height: 0; border-radius: 28px; background-image: url("../../img/5137e64ab7aaf6.png"); }
   .mt-final__chip { font-size: 11px; }
-  .mt-final__title { margin-top: 16px; font-size: 34px; }
+  .mt-final__title { margin-top: 16px; font-size: clamp(26px, 8.72vw, 34px); }
   .mt-final__lead { margin-top: 16px; font-size: 15px; }
   .mt-final__tg.only-mobile { display: flex !important; margin-top: 16px; padding: 15px 20px; font-size: 16px; }
   .mt-cheat { width: 100%; margin-top: 0; padding: 14px; border-radius: 20px; }
@@ -521,4 +536,28 @@ main .btn--outline { padding: 13px 22px; }
 /* FAQ: узор фиксированного размера, не тянется и не обрезается при открытии вопросов */
 @media (min-width: 761px) {
   .mt-faq { background-size: max(1440px, 100%) auto; background-position: center top; min-height: max(537px, calc(100vw * 537 / 1440)); }
+}
+
+/* ===== «Мой путь»: адаптив =====
+   1001–1240: коллаж и история рядом, коллаж чуть меньше.
+   761–1000: столбиком, всё по центру.  ≤760: коллаж по центру.
+   Скотч — часть карточки (::before), поэтому всегда сидит на её верхнем крае. */
+.mt-polaroids .mt-tape { display: none; }
+.mt-polaroids .polaroid::before { content: ''; position: absolute; left: 50%; top: -13px; width: 84px; height: 24px; background: rgba(188, 211, 255, .85); transform: translateX(-50%) rotate(var(--trot, 6deg)); }
+.mt-polaroids .pp-1 { --trot: 8deg; }
+.mt-polaroids .pp-2 { --trot: -13deg; }
+.mt-polaroids .pp-3 { --trot: 8deg; }
+@media (max-width: 1240px) and (min-width: 1001px) {
+  .mt-path__row { gap: 32px; }
+  .mt-polaroids { zoom: .8; }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .mt-path__row { flex-direction: column; align-items: center; gap: 24px; }
+  .mt-polaroids { zoom: .8; }
+  .mt-path__story { width: 100%; max-width: 620px; }
+}
+@media (max-width: 760px) {
+  .mt-path__row { flex-direction: column; align-items: flex-start; }
+  .mt-polaroids.mt-polaroids { align-self: center; }
+  .mt-polaroids .polaroid::before { top: -10px; width: 60px; height: 18px; }
 }
