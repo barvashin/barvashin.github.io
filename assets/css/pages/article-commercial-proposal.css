@@ -1,3 +1,4 @@
+/*fluid*/
 /* Статья «Как написать КП, которое читают до конца» (Figma 171:2574 / 171:3085) */
 @import url("article-common.css");
 
@@ -8,6 +9,7 @@
 .kp-hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .kp-hero__card { flex: 0 1 780px; min-width: 0; background: #fff; border-radius: 32px; padding: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .kp-title { font-size: 62px; }
+@media (min-width: 761px) { /*fluid*/ .kp-title { font-size: clamp(37px, 4.31vw, 62px); } }
 .kp-lead p { font-size: 21px; }
 .kp-inside { flex: 0 0 340px; background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 16px rgba(0, 0, 0, .12); }
 .kp-inside__label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--grey-2); line-height: normal; }
@@ -67,14 +69,16 @@
 }
 @media (max-width: 1100px) and (min-width: 761px) {
   .kp-title { font-size: 50px; }
+@media (min-width: 761px) { /*fluid*/ .kp-title { font-size: clamp(30px, 4.55vw, 50px); } }
   .kp-hero__row { flex-direction: column; align-items: stretch; }
+  .kp-hero__card { flex: none; }
   .kp-inside { flex: none; max-width: 420px; }
 }
 @media (max-width: 760px) {
   .kp-hero { padding: 218px 0 24px; }
   .kp-hero__row { flex-direction: column; align-items: stretch; gap: 12px; }
   .kp-hero__card { flex: none; padding: 22px; border-radius: 24px; gap: 16px; }
-  .kp-title { font-size: 36px; }
+  .kp-title { font-size: clamp(27px, 9.23vw, 36px); }
   .kp-lead { gap: 14px; }
   .kp-lead p { font-size: 17px; }
   .kp-inside { flex: none; padding: 20px; box-shadow: none; }
