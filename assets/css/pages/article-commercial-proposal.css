@@ -98,3 +98,8 @@
   .kp-list { padding: 20px; }
   .kp-list h3 { font-size: 19px; }
 }
+
+/* Цитата на фото — карточка ровно по центру блока (только в этой статье) */
+.ar-quote { padding: 220px 0; }
+.ar-quote__card { margin: 0 auto; }
+@media (max-width: 760px) { .ar-quote { padding: 130px 0; } }
