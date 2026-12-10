@@ -22,7 +22,7 @@ from urllib.parse import quote as _q
 VORONKA_BUY = TG_WRITE + '?text=' + _q('Здравствуйте! Хочу купить интенсив «Воронка с нуля»')
 # Оплата мини-курса «SMM на миллион» на lava.top (оффер из Web-Widget, домен barvashin.github.io подтверждён в кабинете)
 MINI_BUY = ('https://app.lava.top/products/a365ba55-03e0-4016-96af-f8dc17cfeddd/661ed1ab-5778-426d-a74b-bcd7c8864c74'
-            '?currency=RUB&domainId=3fe08c97-2d03-4c0d-9cfb-e4120ed1c2dc&domainName=barvashin.github.io')
+            '?currency=RUB')  # без domainId/domainName: с ними lava прячет выбор валюты (USD/EUR/RUB)
 # Юридические документы. Пока ссылок нет — показываем название без ссылки; когда Рахим пришлёт документы, вписать адреса
 CONSENT_URL = ''
 OFFER_URL = ''
