@@ -337,3 +337,13 @@
   .mc-price__name { display: none; }
   .mc-price .btn { padding: 12px 16px; font-size: 15px; }
 }
+
+/* финал: главная кнопка покупки — крупная, в карточке курса на месте бывшей плашки про наставничество */
+.mc-sum__buy { margin-top: 6px; padding: 18px 24px; font-size: 17px; font-weight: 600; justify-content: center; }
+.mc-final__mbtn { margin-top: 36px; padding: 18px 32px; font-size: 18px; font-weight: 600; }
+@media (max-width: 760px) {
+  .mc-sum__buy { padding: 16px 20px; font-size: 16px; }
+  .mc-final__mbtn { padding: 16px 20px; font-size: 16px; margin-top: 22px; }
+}
+/* когда блок в столбик, карточка с кнопкой сразу под текстом — вторая кнопка не нужна */
+@media (max-width: 1100px) { .mc-final__mbtn { display: none !important; } }
