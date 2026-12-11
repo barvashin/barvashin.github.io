@@ -646,3 +646,8 @@ html.static .vf-chips__in { animation: none; }
   .vf-vs__big { font-size: clamp(48px, 16.84vw, 64px); }
   .vf-calc__it b { font-size: clamp(54px, 18.95vw, 72px); }
 }
+
+/* «Кто вы»: иконки вместо номеров */
+.vf-who__ic { display: block; width: 44px; height: 44px; color: var(--blue); }
+.vf-who__ic svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 760px) { .vf-who__ic { width: 38px; height: 38px; } }
