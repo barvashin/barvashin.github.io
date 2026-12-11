@@ -387,3 +387,8 @@ h1, h2, h3, h4, h5, p, li, dd, dt, figcaption, blockquote, td, th, label { overf
   /* бегущие строки не трогаем: их элементы сохраняют свою ширину */
   main :is([class*="track"], [class*="ticker"], [class*="marquee"], [class*="ribbon"]) > * { min-width: max-content; flex-shrink: 0; overflow-wrap: normal; }
 }
+
+/* меню «Обучение»: интенсив выделен оранжевым — фирменный цвет интенсива */
+.nav .nav-drop__menu a.nav-drop__hot b { color: #ff6a2b; }
+.nav .nav-drop__menu a.nav-drop__hot:hover { background: #fff0e8; }
+.m-menu__links a.m-menu__hot { color: #ff6a2b; }
