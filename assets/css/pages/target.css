@@ -38,7 +38,7 @@
 .tr-report__side > span { padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--grey); }
 .tr-report__side > span.is-active { background: #dee8fa; color: #0061ff; font-weight: 600; }
 .tr-report__logo { display: flex; align-items: center; gap: 8px; padding: 4px 10px 18px; font-size: 14px; font-weight: 700; color: #0a0a0a; }
-.tr-report__logo span { background: #0061ff; color: #fff; border-radius: 7px; padding: 4px 5px; font-size: 10px; font-weight: 800; line-height: 1.2; }
+.tr-report__logo img { flex: none; width: 22px; height: 22px; }
 .tr-report__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 26px 28px 28px; }
 .tr-report__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tr-report__h { font-size: 20px; font-weight: 700; color: #0a0a0a; }

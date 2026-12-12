@@ -70,7 +70,7 @@
 .dash { margin-top: 48px; width: 100%; background: #fff; border: 1px solid #d9d9d9; border-radius: 28px; box-shadow: var(--shadow); text-align: left; overflow: hidden; }
 .dash__top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 67px; padding: 0 23px; border-bottom: 1px solid #e4e4e4; }
 .dash__brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.dash__mark { background: var(--ink); color: #fff; border-radius: 9px; padding: 6px 7px; font-size: 12px; font-weight: 800; line-height: 1; }
+.dash__mark { flex: none; width: 26px; height: 26px; }
 .dash__tabs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 2px; padding: 4px; background: var(--card-2); border-radius: 999px; font-size: 13px; font-weight: 500; line-height: normal; }
 .dash__tabs > * { padding: 7px 14px; border-radius: 999px; color: var(--grey); transition: background-color .2s ease, color .2s ease; white-space: nowrap; }
 .dash__tabs a:hover { background: #fff; color: var(--ink); }
@@ -495,7 +495,7 @@
   .dash { margin-top: 28px; padding: 14px; border-radius: 24px; display: flex; flex-direction: column; gap: 12px; }
   .dash__top { height: auto; padding: 0 0 12px; }
   .dash__brand { gap: 8px; font-size: 13px; }
-  .dash__mark { font-size: 10px; padding: 4px 5px; border-radius: 7px; }
+  .dash__mark { width: 20px; height: 20px; }
   .dash__tabs, .dash__meta .bills, .dash__note, .dash__form, .rrow__val { display: none; }
   .dchip { padding: 4px 9px; font-size: 11px; }
   .dchip--m { padding: 6px 12px; font-size: 12px; }
