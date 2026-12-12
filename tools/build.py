@@ -23,16 +23,26 @@ VORONKA_BUY = TG_WRITE + '?text=' + _q('Здравствуйте! Хочу ку�
 # Оплата мини-курса «SMM на миллион» на lava.top (оффер из Web-Widget, домен barvashin.github.io подтверждён в кабинете)
 MINI_BUY = ('https://app.lava.top/products/a365ba55-03e0-4016-96af-f8dc17cfeddd/661ed1ab-5778-426d-a74b-bcd7c8864c74'
             '?currency=RUB')  # без domainId/domainName: с ними lava прячет выбор валюты (USD/EUR/RUB)
-# Юридические документы. Пока ссылок нет — показываем название без ссылки; когда Рахим пришлёт документы, вписать адреса
-CONSENT_URL = ''
-OFFER_URL = ''
+# Юридические страницы: тексты в tools/legal/*.md, реквизиты и адреса в tools/legal.py
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import legal as LEGAL
 def legal(p):
-    def item(name, url):
-        return f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' if url else f'<span>{name}</span>'
-    out = [item('Согласие на обработку персональных данных', CONSENT_URL)]
+    def a(url, name):
+        return f'<a href="{{{{ROOT}}}}legal/{url}">{name}</a>'
+    out = [a('privacy.html', 'Политика конфиденциальности'), a('consent.html', 'Согласие на обработку персональных данных')]
     if p.get('offer'):
-        out.append(item('Договор-оферта', OFFER_URL))
+        out.append(a('oferta.html', 'Договор-оферта'))
+    if p.get('offer_channel'):
+        out.append(a('kanal.html', 'Оферта на канал'))
     return ''.join(out)
+def buy_note(url, ty=False):
+    """Строка под кнопкой «Купить» со ссылкой на оферту."""
+    offer = '<a href="{{ROOT}}legal/oferta.html" target="_blank">'
+    if 'lava.top' not in url:
+        return f'<p class="buy-note">Условия покупки, доступа и возврата — в {offer}оферте</a>.</p>'
+    who = 'ты принимаешь {}оферту</a> и просишь' if ty else 'вы принимаете {}оферту</a> и просите'
+    return ('<p class="buy-note">Нажимая «Купить», ' + who.format(offer) + ' открыть доступ сразу. '
+            'После открытия всех уроков 14-дневное право на отказ не действует.</p>')
 CTA_DEFAULT = 'Нужен SMM, который даёт <b>заявки?</b>'
 PAGES = json.load(open(os.path.join(ROOT, 'tools', 'pages.json'), encoding='utf-8'))
 
@@ -211,8 +221,9 @@ def build(p):
     root = '../' * p['out'].count('/')
     content = open(src, encoding='utf-8').read()
     content = re.sub(r'\{\{CTA(?:\|([^}]*))?\}\}', lambda m: CTA.replace('{{CTA_TITLE}}', m.group(1) or CTA_DEFAULT), content)
+    content = content.replace('{{MINI_NOTE}}', buy_note(MINI_BUY, ty=True)).replace('{{VORONKA_NOTE}}', buy_note(VORONKA_BUY))
     content = content.replace('{{MINI_BUY}}', MINI_BUY.replace('&', '&amp;')).replace('{{VORONKA_BUY}}', VORONKA_BUY).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{ROOT}}', root)
-    html = (TPL.replace('{{LEGAL}}', legal(p)).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{CONTENT}}', content)
+    html = (TPL.replace('{{LEGAL}}', legal(p)).replace('{{EMAIL}}', LEGAL.EMAIL).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{CONTENT}}', content)
                .replace('{{URL}}', url_of(p)).replace('{{HEADX}}', head_extra(p))
                .replace('{{OGIMG}}', og_image(p))
                .replace('{{TITLE}}', p['title'])
@@ -238,6 +249,7 @@ if __name__ == '__main__':
     # Сначала стираем из картинок GPS, модель телефона и дату съёмки — на сайт они не попадают
     import subprocess
     subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'strip_meta.py')], check=True)
+    LEGAL.write_src()
     only = set(sys.argv[1:])
     sitemap()
     done = [build(p) for p in PAGES if not only or p['slug'] in only]
