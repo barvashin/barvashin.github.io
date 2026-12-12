@@ -209,7 +209,20 @@ def sitemap():
         'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n')
 
 
+def build_redirect(p):
+    """Старый адрес страницы: сразу открывает новую (метки после «?» и «#» сохраняются)."""
+    to = p['redirect']
+    open(os.path.join(ROOT, p['out']), 'w', encoding='utf-8').write(
+        '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<title>Рахим Барвашин</title>\n'
+        f'<link rel="canonical" href="{SITE}{to}">\n'
+        f'<script>location.replace("{to}" + location.search + location.hash)</script>\n'
+        f'<meta http-equiv="refresh" content="0; url={to}">\n</head>\n<body><a href="{to}">Открыть страницу</a></body>\n</html>\n')
+    return p['out']
+
+
 def build(p):
+    if p.get('redirect'):
+        return build_redirect(p)
     src = os.path.join(ROOT, 'src', p['slug'] + '.html')
     if not os.path.exists(src):
         return None
