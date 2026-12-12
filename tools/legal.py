@@ -86,7 +86,7 @@ def page(name):
         {blocks(text)}
       </article>''')
     docs = ''.join(f'<a href="{{{{ROOT}}}}legal/{n}.html"' + (' class="is-here" aria-current="page"' if n == name else '') + f'>{t}</a>' for n, t in NAV)
-    dt = ('თარიღი: ' if ka else 'Редакция от ') + meta['date']
+    dt = f"რედაქცია № {meta['ver']}, {meta['date']}" if ka else f"Редакция № {meta['ver']} от {meta['date']}"
     geo = '' if ka else '\n      <p class="lg-geo"><a href="{{ROOT}}legal/ge.html" lang="ka">ქართულად</a></p>'
     return f'''<section class="ar-hero lg-hero"{' lang="ka"' if ka else ''}>
   <div class="container">
