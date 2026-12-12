@@ -246,6 +246,7 @@
 .tr-case:hover .tr-case__go { opacity: 1; transform: translate(2px, -2px); }
 
 /* ---------- 07 Так выглядит отчёт ---------- */
+#report { scroll-margin-top: 24px; } /* сюда ведёт «Пример отчёта» с «Контактов» */
 .tr-sheet-sec { padding-bottom: 0; }
 .tr-center-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .tr-center-head .tr-lead { max-width: 660px; }
