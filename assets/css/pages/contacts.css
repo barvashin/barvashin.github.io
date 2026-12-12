@@ -264,6 +264,17 @@ main .btn--outline { padding: 12px 18px; }
   .ct-faq__list { width: 100%; }
   .ct-where__bottom { flex-wrap: wrap; }
 }
+/* «мне — разберу ваш профиль» стоит сразу под словом «Напишите», слева от кружка Telegram */
+@media (min-width: 1001px) {
+  .ct-hero__row { container-type: inline-size; }
+  .ct-hero__text { width: max-content; flex: none; align-self: flex-start; margin-top: calc(-36px - .7cqw); }
+  .ct-hero__sub { font-size: 3.02cqw; white-space: nowrap; }
+  .ct-hero__lead { margin-top: 10px; }
+}
+@media (min-width: 1241px) { /* ровно под буквой «Н» */
+  .ct-hero__text { padding-left: 1.95cqw; }
+  .ct-hero__sub { font-size: 2.86cqw; }
+}
 @media (max-width: 1100px) and (min-width: 761px) {
   .ct-sec-head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .ct-sec-head__sub { width: auto; }
