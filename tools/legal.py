@@ -9,11 +9,10 @@ VARS = {
     'EMAIL': f'[{EMAIL}](mailto:{EMAIL})',
     'TG': '[@barvashin_work](https://t.me/barvashin_work)',
     'OFFER': '{{ROOT}}legal/oferta.html', 'OFFER_V': '{{ROOT}}legal/voronka.html', 'KANAL': '{{ROOT}}legal/kanal.html', 'PRIVACY': '{{ROOT}}legal/privacy.html',
-    'CONSENT': '{{ROOT}}legal/consent.html', 'GE': '{{ROOT}}legal/ge.html',
+    'GE': '{{ROOT}}legal/ge.html',
 }
-DOCS = ['oferta', 'voronka', 'kanal', 'privacy', 'consent', 'ge']
-NAV = [('oferta', 'Оферта: мини-курс'), ('voronka', 'Оферта: интенсив'), ('kanal', 'Оферта: канал'), ('privacy', 'Политика конфиденциальности'),
-       ('consent', 'Согласие на обработку данных')]
+DOCS = ['oferta', 'voronka', 'kanal', 'privacy', 'ge']
+NAV = [('oferta', 'Оферта: мини-курс'), ('voronka', 'Оферта: интенсив'), ('kanal', 'Оферта: канал'), ('privacy', 'Политика конфиденциальности')]
 
 
 def fill(s):

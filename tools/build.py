@@ -29,7 +29,7 @@ import legal as LEGAL
 def legal(p):
     def a(url, name):
         return f'<a href="{{{{ROOT}}}}legal/{url}">{name}</a>'
-    out = [a('privacy.html', 'Политика конфиденциальности'), a('consent.html', 'Согласие на обработку персональных данных')]
+    out = [a('privacy.html', 'Политика конфиденциальности')]
     out += [a(f'{u}.html', n) for u, n in p.get('offers', [])]
     return ''.join(out)
 def buy_note(doc, ty=False):
