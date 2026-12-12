@@ -144,11 +144,15 @@ main .btn--outline { padding: 13px 22px; }
 .mt-format:hover .btn--outline { background: var(--blue-soft); }
 .mt-format:hover .btn--primary { background: var(--blue-dark); }
 .mt-format:hover .btn svg { transform: translate(2px, -2px); }
+.mt-format--offer { scroll-margin-top: 110px; }
 .mt-format--offer .mt-format__card { position: relative; }
-.mt-format__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.mt-format__buy { display: flex; flex-direction: column; align-items: center; gap: 6px; width: fit-content; }
 .mt-format--offer .btn { position: static; }
 .mt-format--offer .btn::after { content: ""; position: absolute; inset: 0; }
-.mt-format__offer { position: relative; z-index: 1; font-size: 13px; color: #8a8a8a; text-decoration: underline; text-decoration-color: #cfcfcf; text-underline-offset: 4px; transition: color .2s ease; }
+.mt-format__offer { position: relative; z-index: 1; font-size: 10px; line-height: 14px; color: #8a8a8a; text-decoration: underline; text-decoration-color: #cfcfcf; text-underline-offset: 3px; transition: color .2s ease; }
+.mt-format__offer::after { content: ""; position: absolute; inset: -4px -10px -10px; } /* нажимать удобно, хотя буквы мелкие */
+/* ссылка стоит в нижнем отступе карточки, чтобы кнопки трёх карточек остались на одной линии */
+@media (min-width: 761px) { .mt-formats__grid .mt-format__card { padding-bottom: 36px; } .mt-format__offer { margin-bottom: -20px; } }
 .mt-format__offer:hover { color: var(--blue); }
 
 /* ---------- 05 Как устроена неделя ---------- */
@@ -269,11 +273,11 @@ main .btn--outline { padding: 13px 22px; }
 
 /* ---------- 11 Финал ---------- */
 .mt-final { padding: 70px 0 44px; }
-.mt-final__box { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding: 56px; min-height: 559px; border-radius: 36px; background: #0a5cf0 url("../../img/ee5e45d42c880b.jpg") center / cover no-repeat; color: #fff; }
+.mt-final__box { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 56px; border-radius: 36px; background: #0a5cf0 url("../../img/ee5e45d42c880b.jpg") center / cover no-repeat; color: #fff; }
 .mt-final__text { flex: 1; min-width: 0; max-width: 600px; }
 .mt-final__chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1a72fe; font-size: 12px; font-weight: 500; }
 .mt-final__chip i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-.mt-final__title { margin-top: 20px; font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
+.mt-final__title { font-size: 62px; font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; }
 @media (min-width: 761px) { /*fluid*/ .mt-final__title { font-size: clamp(37px, 4.31vw, 62px); } }
 .mt-final__title b { font-weight: 700; }
 .mt-final__lead { margin-top: 20px; max-width: 470px; font-size: 17px; line-height: 1.5; color: #d6e4ff; }
@@ -281,7 +285,7 @@ main .btn--outline { padding: 13px 22px; }
 .mt-final__form input { font-size: 14px; }
 .mt-final__form .btn { padding: 12px 18px; font-size: 14px; }
 .mt-final__tg { margin-top: 28px; padding: 15px 24px; font-size: 16px; color: var(--blue); }
-.mt-cheat { flex: 0 1 auto; min-width: 0; width: 384px; margin-top: 8px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+.mt-cheat { flex: 0 1 auto; min-width: 0; width: 384px; padding: 20px; border-radius: 24px; background: #fff; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
 .mt-cheat__head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px; }
 .mt-cheat__head b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .mt-cheat__head span { font-size: 12px; color: var(--grey); }
@@ -440,7 +444,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-format__foot { flex-direction: column; align-items: stretch; gap: 12px; }
   .mt-format__price-note { font-size: 14px; }
   .mt-format .btn { align-self: stretch; padding: 13px 22px; }
-  .mt-format__buy { flex-direction: column; align-items: center; }
+  .mt-format__buy { width: 100%; }
   .mt-formats__grid { margin-top: 18px; grid-template-columns: 1fr; gap: 18px; }
   .mt-format__title { max-width: none; font-size: clamp(16px, 5.13vw, 20px); }
   .mt-format__desc { max-width: none; }
@@ -531,7 +535,7 @@ main .btn--outline { padding: 13px 22px; }
   .mt-final { padding: 16px 0 10px; }
   .mt-final__box { flex-direction: column; align-items: stretch; gap: 16px; padding: 24px; min-height: 0; border-radius: 28px; background-image: url("../../img/5137e64ab7aaf6.png"); }
   .mt-final__chip { font-size: 11px; }
-  .mt-final__title { margin-top: 16px; font-size: clamp(26px, 8.72vw, 34px); }
+  .mt-final__title { font-size: clamp(26px, 8.72vw, 34px); }
   .mt-final__lead { margin-top: 16px; font-size: 15px; }
   .mt-final__tg.only-mobile { display: flex !important; margin-top: 16px; padding: 15px 20px; font-size: 16px; }
   .mt-cheat { width: 100%; margin-top: 0; padding: 14px; border-radius: 20px; }
