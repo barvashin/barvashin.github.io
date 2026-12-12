@@ -30,16 +30,11 @@ def legal(p):
     def a(url, name):
         return f'<a href="{{{{ROOT}}}}legal/{url}">{name}</a>'
     out = [a('privacy.html', 'Политика конфиденциальности'), a('consent.html', 'Согласие на обработку персональных данных')]
-    if p.get('offer'):
-        out.append(a('oferta.html', 'Договор-оферта'))
-    if p.get('offer_channel'):
-        out.append(a('kanal.html', 'Оферта на канал'))
+    out += [a(f'{u}.html', n) for u, n in p.get('offers', [])]
     return ''.join(out)
-def buy_note(url, ty=False):
+def buy_note(doc, ty=False):
     """Строка под кнопкой «Купить» со ссылкой на оферту."""
-    offer = '<a href="{{ROOT}}legal/oferta.html" target="_blank">'
-    if 'lava.top' not in url:
-        return f'<p class="buy-note">Условия покупки, доступа и возврата — в {offer}оферте</a>.</p>'
+    offer = f'<a href="{{{{ROOT}}}}legal/{doc}.html" target="_blank">'
     who = 'ты принимаешь {}оферту</a> и просишь' if ty else 'вы принимаете {}оферту</a> и просите'
     return ('<p class="buy-note">Нажимая «Купить», ' + who.format(offer) + ' открыть доступ сразу. '
             'После открытия всех уроков 14-дневное право на отказ не действует.</p>')
@@ -221,7 +216,7 @@ def build(p):
     root = '../' * p['out'].count('/')
     content = open(src, encoding='utf-8').read()
     content = re.sub(r'\{\{CTA(?:\|([^}]*))?\}\}', lambda m: CTA.replace('{{CTA_TITLE}}', m.group(1) or CTA_DEFAULT), content)
-    content = content.replace('{{MINI_NOTE}}', buy_note(MINI_BUY, ty=True)).replace('{{VORONKA_NOTE}}', buy_note(VORONKA_BUY))
+    content = content.replace('{{MINI_NOTE}}', buy_note('oferta', ty=True)).replace('{{VORONKA_NOTE}}', buy_note('voronka'))
     content = content.replace('{{MINI_BUY}}', MINI_BUY.replace('&', '&amp;')).replace('{{VORONKA_BUY}}', VORONKA_BUY).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{ROOT}}', root)
     html = (TPL.replace('{{LEGAL}}', legal(p)).replace('{{EMAIL}}', LEGAL.EMAIL).replace('{{TG_WRITE}}', TG_WRITE).replace('{{TG_HANDLE}}', TG_HANDLE).replace('{{CONTENT}}', content)
                .replace('{{URL}}', url_of(p)).replace('{{HEADX}}', head_extra(p))

@@ -8,18 +8,18 @@ EMAIL = 'rakhimbarvashin@gmail.com'
 VARS = {
     'EMAIL': f'[{EMAIL}](mailto:{EMAIL})',
     'TG': '[@barvashin_work](https://t.me/barvashin_work)',
-    'OFFER': '{{ROOT}}legal/oferta.html', 'KANAL': '{{ROOT}}legal/kanal.html', 'PRIVACY': '{{ROOT}}legal/privacy.html',
+    'OFFER': '{{ROOT}}legal/oferta.html', 'OFFER_V': '{{ROOT}}legal/voronka.html', 'KANAL': '{{ROOT}}legal/kanal.html', 'PRIVACY': '{{ROOT}}legal/privacy.html',
     'CONSENT': '{{ROOT}}legal/consent.html', 'GE': '{{ROOT}}legal/ge.html',
 }
-DOCS = ['oferta', 'kanal', 'privacy', 'consent', 'ge']
-NAV = [('oferta', 'Оферта на курсы'), ('kanal', 'Оферта на канал'), ('privacy', 'Политика конфиденциальности'),
+DOCS = ['oferta', 'voronka', 'kanal', 'privacy', 'consent', 'ge']
+NAV = [('oferta', 'Оферта: мини-курс'), ('voronka', 'Оферта: интенсив'), ('kanal', 'Оферта: канал'), ('privacy', 'Политика конфиденциальности'),
        ('consent', 'Согласие на обработку данных')]
 
 
 def fill(s):
     for k, v in VARS.items():
         s = s.replace('{{' + k + '}}', v)
-    return s
+    return re.sub(r'(\b(?:ст|ч|п)\.|\b[Пп]ункт[а-я]*|\bраздел[а-я]*) (?=[\d«])', '\\1\u00a0', s)
 
 
 def inline(s):
