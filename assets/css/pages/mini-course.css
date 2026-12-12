@@ -26,6 +26,7 @@
 @media (min-width: 761px) { /*fluid*/ .mc-hero__title { font-size: clamp(40px, 4.58vw, 66px); } }
 .mc-hero__title b { font-weight: 700; }
 .mc-hero__lead { margin-top: 24px; font-size: 18px; line-height: 1.5; color: var(--grey); }
+.mc-hero__buy { width: fit-content; max-width: 100%; }
 .mc-hero__btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
 .mc-hero__btns .btn--outline { padding: 12px 21px; }
 .mc-trust { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
@@ -217,6 +218,7 @@
   .mc-hero__title { margin-top: 20px; font-size: clamp(27px, 9.23vw, 36px); }
   .mc-hero__title b + br { display: none; }
   .mc-hero__lead { margin-top: 18px; font-size: 16px; }
+  .mc-hero__buy { width: 100%; }
   .mc-hero__btns { width: 100%; flex-direction: column; gap: 10px; margin-top: 24px; }
   .mc-hero__btns .btn { width: 100%; padding: 15px 22px; font-size: 16px; }
   .mc-hero__btns .btn--outline { padding: 14px 21px; }
@@ -339,6 +341,7 @@
 }
 
 /* финал: главная кнопка покупки — крупная, в карточке курса на месте бывшей плашки про наставничество */
+.mc-sum .buy-note { margin-top: 4px; }
 .mc-sum__buy { margin-top: 6px; padding: 18px 24px; font-size: 17px; font-weight: 600; justify-content: center; }
 .mc-final__mbtn { margin-top: 36px; padding: 18px 32px; font-size: 18px; font-weight: 600; }
 @media (max-width: 760px) {
