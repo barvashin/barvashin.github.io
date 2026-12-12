@@ -386,3 +386,99 @@
   .ar-chain__row img { transform: none; margin-left: 0; width: 12px; height: 12px; }
   .ar-chain__row span { padding: 8px 11px; font-size: 14px; }
 }
+
+/* ---------- полный текст статьи: подзаголовки, списки, примеры — линиями, без плашек ---------- */
+.ar-lead-in { display: flex; flex-direction: column; gap: 20px; }
+.ar-h3 { margin-top: 24px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+@media (min-width: 761px) { .ar-h3 { font-size: clamp(19px, 1.67vw, 24px); } }
+.ar-h3 span { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: normal; letter-spacing: 0; color: var(--blue); }
+.ar-link { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s ease; }
+.ar-link:hover { color: var(--ink); }
+.ar-list { display: flex; flex-direction: column; gap: 10px; }
+.ar-list li { position: relative; padding-left: 26px; font-size: 18px; line-height: 1.55; color: #2e2e2e; }
+.ar-list li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 2px; border-radius: 1px; background: var(--blue); }
+.ar-ex { padding: 2px 0 2px 22px; border-left: 4px solid var(--blue); border-radius: 2px; font-size: 18px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+
+/* плохо → хорошо */
+.ar-pair { margin: 0; display: flex; flex-direction: column; }
+.ar-pair > div { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid #dadada; }
+.ar-pair > div:last-child { border-bottom: 1px solid #dadada; }
+.ar-pair dt { font-size: 15px; font-weight: 700; line-height: 1.75; color: var(--grey-2); }
+.ar-pair .is-good dt { color: var(--blue); }
+.ar-pair dd { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.ar-pair p { font-size: 17px; line-height: 1.6; color: var(--grey); }
+.ar-pair .is-good p { color: var(--ink); font-weight: 500; }
+
+/* путь по шагам: стрелка вниз между строками */
+.ar-path { display: flex; flex-direction: column; gap: 34px; }
+.ar-path li { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: baseline; }
+.ar-path li:not(:last-child)::after { content: "↓"; position: absolute; left: 0; bottom: -29px; font-size: 17px; line-height: 24px; color: var(--blue); }
+.ar-path b { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.ar-path span { font-size: 17px; line-height: 1.5; color: var(--grey); }
+
+/* сколько зарабатывает специалист */
+.ar-rate { display: flex; flex-direction: column; }
+.ar-rate > div { padding: 22px 0; border-top: 1px solid #dadada; }
+.ar-rate > div:last-child { border-bottom: 1px solid #dadada; }
+.ar-rate__who { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--grey); }
+.ar-rate__val { margin-top: 6px; font-size: 40px; font-weight: 300; line-height: 1.15; letter-spacing: -0.03em; }
+.ar-rate__val span { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--grey); white-space: nowrap; }
+.ar-rate .is-blue .ar-rate__who, .ar-rate .is-blue .ar-rate__val { color: var(--blue); }
+.ar-rate__txt { margin-top: 10px; font-size: 17px; line-height: 1.55; color: #2e2e2e; }
+
+/* слайды КП */
+.ar-slides { display: flex; flex-direction: column; border-bottom: 1px solid #dadada; }
+.ar-slides li { display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid #dadada; }
+.ar-slides span { font-size: 14px; font-weight: 600; color: var(--blue); white-space: nowrap; }
+.ar-slides b { font-size: 17px; font-weight: 500; line-height: 1.45; }
+
+/* вывод под практикой */
+.ar-island__end { max-width: 760px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .88); }
+
+/* финал: мини-курс и консультация */
+.ar-course { padding: 110px 0 0; }
+.ar-course__side { flex: 0 0 360px; min-width: 0; position: sticky; top: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.ar-course__title { font-size: clamp(30px, 3.06vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.ar-course__title b { font-weight: 700; }
+.ar-course__side .ar-p { font-size: 17px; line-height: 1.55; }
+.ar-course__price { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.ar-course__price b { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; }
+.ar-course__price span { font-size: 14px; color: var(--grey); }
+.ar-course__main { flex: 0 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.ar-course__lead { font-size: 22px; font-weight: 500; line-height: 1.45; }
+.ar-lessons { display: flex; flex-direction: column; border-bottom: 1px solid #dadada; }
+.ar-lessons li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid #dadada; }
+.ar-lessons__n { font-size: 14px; font-weight: 600; line-height: 26px; color: var(--blue); }
+.ar-lessons h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.ar-lessons p { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--grey); }
+.ar-course__more { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; }
+.ar-course__more h3 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+
+@media (max-width: 1240px) { .ar-course__side { flex-basis: 300px; } }
+@media (max-width: 1100px) { .ar-course__side { flex-basis: 260px; } }
+@media (max-width: 1000px) {
+  .ar-course__side { position: static; flex: none; width: 100%; max-width: 620px; }
+  .ar-course__main { flex: none; width: 100%; }
+}
+@media (max-width: 760px) {
+  .ar-lead-in { gap: 16px; }
+  .ar-h3 { margin-top: 14px; font-size: 20px; }
+  .ar-list li, .ar-ex { font-size: 16px; }
+  .ar-ex { padding-left: 16px; border-left-width: 3px; }
+  .ar-pair > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .ar-pair p { font-size: 16px; }
+  .ar-path li { grid-template-columns: 1fr; gap: 2px; }
+  .ar-path b, .ar-path span { font-size: 16px; }
+  .ar-rate__val { font-size: clamp(27px, 8.6vw, 34px); }
+  .ar-rate__txt { font-size: 16px; }
+  .ar-slides li { grid-template-columns: 92px 1fr; gap: 12px; }
+  .ar-slides b { font-size: 16px; }
+  .ar-island__end { font-size: 16px; }
+  .ar-course { padding-top: 56px; }
+  .ar-course__side .ar-p { font-size: 16px; }
+  .ar-course__lead { font-size: 18px; }
+  .ar-lessons li { grid-template-columns: 30px 1fr; gap: 10px; padding: 16px 0; }
+  .ar-lessons h3 { font-size: 18px; }
+  .ar-lessons p { font-size: 15px; }
+  .ar-course__more h3 { font-size: 20px; }
+}
