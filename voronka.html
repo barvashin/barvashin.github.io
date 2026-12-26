@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css?v=0a303603">
-<link rel="stylesheet" href="assets/css/pages/voronka.css?v=4f06dcf3">
+<link rel="stylesheet" href="assets/css/pages/voronka.css?v=318f1626">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/icon-192.png?v=2" sizes="192x192" type="image/png">
@@ -294,7 +294,7 @@
         <span class="vf-ticket__lbl">Доступ к интенсиву</span>
         <p class="vf-ticket__price">3 333 <small>₽</small></p>
         <ul class="vf-ticket__list"><li>9 уроков + 2 бонусных</li><li>11 конспектов, 7 промптов, шаблоны</li><li>Месяц в канале за 100 ₽</li><li>Доступ навсегда, сразу после оплаты</li></ul>
-        <a class="vf-btn vf-btn--acc vf-btn--block" href="https://app.lava.top/products/9b3d312a-9917-4be9-b1ab-641613c46079/e23d5a28-afd2-4a6b-bf38-2ccc16ff87aa?currency=RUB" target="_blank" rel="noopener">Купить интенсив <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="vf-btn vf-btn--acc vf-btn--block" href="https://app.lava.top/products/9b3d312a-9917-4be9-b1ab-641613c46079/e23d5a28-afd2-4a6b-bf38-2ccc16ff87aa?currency=RUB" target="_blank" rel="noopener" data-buy>Купить интенсив <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="buy-note">Оплачивая интенсив, вы принимаете <a href="legal/voronka.html" target="_blank">оферту</a>.</p>
         <p class="vf-ticket__note">Одна цена, без скидок и таймера</p>
         <span class="vf-barcode" aria-hidden="true"></span>
@@ -323,7 +323,7 @@
       <img src="assets/img/voronka/life-wing.jpg" alt="" loading="lazy">
       <span class="vf-chip vf-chip--glass"><i></i>Интенсив «Воронка с нуля»</span>
       <p class="vf-final__q">Рилсы приводят людей.<br><b>Воронка превращает их в деньги.</b></p>
-      <a class="vf-btn vf-btn--acc" href="https://app.lava.top/products/9b3d312a-9917-4be9-b1ab-641613c46079/e23d5a28-afd2-4a6b-bf38-2ccc16ff87aa?currency=RUB" target="_blank" rel="noopener">Купить интенсив за 3 333 ₽ <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="vf-btn vf-btn--acc" href="https://app.lava.top/products/9b3d312a-9917-4be9-b1ab-641613c46079/e23d5a28-afd2-4a6b-bf38-2ccc16ff87aa?currency=RUB" target="_blank" rel="noopener" data-buy>Купить интенсив за 3 333 ₽ <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="buy-note">Оплачивая интенсив, вы принимаете <a href="legal/voronka.html" target="_blank">оферту</a>.</p>
       <p class="vf-final__small">Доступ сразу после оплаты и навсегда</p>
     </div>
@@ -336,6 +336,55 @@
   </div>
 </section>
 </div>
+<div class="pw" id="pw" aria-hidden="true">
+  <div class="pw__bg" data-close></div>
+  <form class="pw__box" data-s="form" role="dialog" aria-modal="true" aria-labelledby="pw1" tabindex="-1" novalidate>
+    <button class="pw__x" type="button" aria-label="Закрыть" data-close><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="pw__h" id="pw1">Интенсив<br><b>«Воронка с нуля»</b></h2>
+    <div class="pw__sum"><p class="pw__price" data-price>3 333 <small>₽</small></p><p>Один платёж,<br>доступ навсегда</p></div>
+    <fieldset>
+      <legend>Как удобнее заплатить</legend>
+      <label class="pw__m"><input type="radio" name="m" value="sbp" checked><span class="pw__dot"></span><span>СБП<small>Через приложение вашего банка</small></span></label>
+      <label class="pw__m"><input type="radio" name="m" value="card"><span class="pw__dot"></span><span>Карта российского банка</span></label>
+      <label class="pw__m"><input type="radio" name="m" value="world"><span class="pw__dot"></span><span>Карта другой страны</span><span class="pw__cur"><button type="button" data-cur="USD" aria-pressed="false">$33.33</button><button type="button" data-cur="EUR" aria-pressed="false">€33.33</button></span></label>
+    </fieldset>
+    <label class="pw__lbl" for="pwmail">Ваша почта</label>
+    <input class="pw__in" id="pwmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.com" aria-describedby="pwhint">
+    <p class="pw__hint" id="pwhint">По ней откроются уроки на lava.top</p>
+    <button class="vf-btn vf-btn--acc" type="submit" data-go>Перейти к оплате · 3 333 ₽</button>
+    <p class="pw__fine">Оплачивая интенсив, вы принимаете <a href="legal/voronka.html" target="_blank" rel="noopener">оферту</a>. Платёж проходит на lava.top, номер карты этот сайт не видит.</p>
+  </form>
+  <div class="pw__box" data-s="ok" role="dialog" aria-modal="true" aria-labelledby="pw3" tabindex="-1" hidden>
+    <button class="pw__x" type="button" aria-label="Закрыть" data-close><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="pw__h pw__big" id="pw3">Оплата прошла.<br><b>Интенсив ваш</b></h2>
+    <ol class="pw__steps">
+      <li><i>01</i><div><b>Проверьте почту</b><p>На<span data-mail></span> придут два письма от lava.top. Не видите — загляните в спам</p></div></li>
+      <li><i>02</i><div><b>Придумайте пароль</b><p>Кнопка в письме «Завершите регистрацию» работает 24 часа. Позже — <a href="https://app.lava.top/reset-password" target="_blank" rel="noopener">на этой странице</a></p></div></li>
+      <li><i>03</i><div><b>Откройте уроки</b><p>Кнопка «Перейти к контенту» во втором письме или раздел «Мои покупки»</p></div></li>
+    </ol>
+    <a class="vf-btn vf-btn--acc" href="https://app.lava.top/my-purchases" target="_blank" rel="noopener" data-lessons>Открыть уроки</a>
+    <a class="pw__alt" href="https://t.me/barvashin_work" target="_blank" rel="noopener">Не открылось? Напишите мне</a>
+  </div>
+  <div class="pw__box" data-s="fail" role="dialog" aria-modal="true" aria-labelledby="pw4" tabindex="-1" hidden>
+    <button class="pw__x" type="button" aria-label="Закрыть" data-close><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="pw__h pw__big" id="pw4">Оплата <b>не прошла</b></h2>
+    <p class="pw__txt">Банк не подтвердил платёж. Попробуйте ещё раз или выберите другой способ. Почту вводить заново не нужно.</p>
+    <button class="vf-btn vf-btn--acc" type="button" data-to="form">Попробовать ещё раз</button>
+    <a class="pw__alt" href="https://t.me/barvashin_work" target="_blank" rel="noopener">Написать мне в Telegram</a>
+  </div>
+  <div class="pw__box" data-s="check" role="dialog" aria-modal="true" aria-labelledby="pw5" tabindex="-1" hidden>
+    <h2 class="pw__h pw__big" id="pw5">Проверяем <b>оплату</b></h2>
+    <p class="pw__wait" role="status"><span class="pw__spin"></span>Обычно это несколько секунд</p>
+  </div>
+  <div class="pw__box" data-s="wait" role="dialog" aria-modal="true" aria-labelledby="pw6" tabindex="-1" hidden>
+    <button class="pw__x" type="button" aria-label="Закрыть" data-close><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 class="pw__h pw__big" id="pw6">Платёж <b>в обработке</b></h2>
+    <p class="pw__txt">Подтверждение от банка ещё идёт. Как только оно придёт, уроки откроются на lava.top, в разделе «Мои покупки», а на почту придёт письмо.</p>
+    <a class="vf-btn vf-btn--acc" href="https://app.lava.top/my-purchases" target="_blank" rel="noopener" data-lessons>Открыть «Мои покупки»</a>
+    <a class="pw__alt" href="https://t.me/barvashin_work" target="_blank" rel="noopener">Не открылось? Напишите мне</a>
+  </div>
+</div>
+<script src="assets/js/pay.js?v=b15540ea" data-api="https://barvashin-pay.lava-worker.workers.dev" defer></script>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -373,7 +422,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/ck.js?v=16f0a1fd" data-ga="G-0CPSXDGR15" data-fb="1158743857077285"></script>
+<script src="assets/js/ck.js?v=67e3f476" data-ga="G-0CPSXDGR15" data-fb="1158743857077285"></script>
 <script src="assets/js/main.js?v=3944de23"></script>
 </body>
 </html>
